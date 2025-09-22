@@ -18,7 +18,7 @@ const analyticsCardsData = [
     value: '987',
     icon: CheckCircle,
     description: '80% approval rate',
-    iconClass: 'text-green-500'
+    iconClass: 'text-blue-500'
   },
   {
     title: 'Pending Review',

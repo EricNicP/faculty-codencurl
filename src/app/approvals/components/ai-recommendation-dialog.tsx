@@ -81,7 +81,7 @@ export default function AiRecommendationDialog({
             <div className="space-y-2">
               <div
                 className={`flex items-center gap-2 text-lg font-semibold ${
-                  isApproved ? "text-green-600" : "text-red-600"
+                  isApproved ? "text-blue-600" : "text-red-600"
                 }`}
               >
                 {isApproved ? (

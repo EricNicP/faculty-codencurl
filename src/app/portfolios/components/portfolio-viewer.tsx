@@ -75,7 +75,7 @@ export default function PortfolioViewer() {
                   <li key={index} className="flex items-start gap-3">
                     <div className="flex-shrink-0 mt-1">
                         {activity.status === "Approved" ? (
-                            <CheckCircle className="h-5 w-5 text-green-500" />
+                            <CheckCircle className="h-5 w-5 text-blue-500" />
                         ) : (
                             <FileText className="h-5 w-5 text-muted-foreground" />
                         )}

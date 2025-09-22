@@ -24,7 +24,7 @@ import type { Activity } from "@/lib/types"
 const getStatusVariant = (status: Activity["status"]) => {
   switch (status) {
     case "Approved":
-      return "bg-green-100 text-green-800";
+      return "bg-blue-100 text-blue-800";
     case "Pending":
       return "bg-yellow-100 text-yellow-800";
     case "Rejected":
