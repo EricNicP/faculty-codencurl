@@ -43,13 +43,9 @@ export default function AnalyticsPage() {
       
       <AnalyticsCards />
       
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <AnalyticsCharts />
-        </div>
-        <div className="lg:col-span-2">
-           <AnalyticsTable />
-        </div>
+      <div className="space-y-8">
+        <AnalyticsCharts />
+        <AnalyticsTable />
       </div>
     </div>
   );
