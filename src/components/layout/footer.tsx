@@ -7,7 +7,7 @@ export default function AppFooter() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center md:flex-row">
         <div className="flex items-center gap-2">
           <University className="size-6 text-primary" />
-          <span className="text-lg font-semibold">Faculty Hub</span>
+          <span className="text-lg font-semibold text-foreground">Faculty Hub</span>
         </div>
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Faculty Hub. All rights reserved.
