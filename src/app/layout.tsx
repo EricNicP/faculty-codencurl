@@ -4,6 +4,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/layout/sidebar';
 import AppHeader from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
+import AppFooter from '@/components/layout/footer';
 
 export const metadata: Metadata = {
   title: 'Faculty Hub',
@@ -31,6 +32,7 @@ export default function RootLayout({
               <main className="flex-1 p-4 sm:p-6 lg:p-8">
                 {children}
               </main>
+              <AppFooter />
             </div>
           </div>
         </SidebarProvider>
