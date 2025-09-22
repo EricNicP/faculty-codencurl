@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -14,7 +16,17 @@ import { allActivities } from "@/lib/data";
 import type { Activity } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-export default function AnalyticsTable() {
+type AnalyticsTableProps = {
+  filter: string;
+};
+
+export default function AnalyticsTable({ filter }: AnalyticsTableProps) {
+  const filteredActivities = useMemo(() => {
+    if (filter === 'all') {
+      return allActivities;
+    }
+    return allActivities.filter(activity => activity.category === filter);
+  }, [filter]);
 
   const getStatusVariant = (status: Activity["status"]) => {
     switch (status) {
@@ -45,7 +57,7 @@ export default function AnalyticsTable() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {allActivities.map((activity) => (
+              {filteredActivities.map((activity) => (
                 <TableRow key={activity.activityTitle + activity.student.name}>
                   <TableCell>
                     <div className="font-medium">{activity.student.name}</div>

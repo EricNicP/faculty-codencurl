@@ -1,6 +1,8 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from 'next/navigation'
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -8,17 +10,42 @@ import { Search, Download, FileText, CheckCircle } from "lucide-react";
 import { students } from "@/lib/data";
 import type { Student } from "@/lib/types";
 import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
 
 export default function PortfolioViewer() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const router = useRouter();
+  const searchParams = useSearchParams()
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || "");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const { toast } = useToast();
 
   const handleSearch = () => {
     const student = students.find((s) =>
       s.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
     setSelectedStudent(student || null);
+    router.push(`/portfolios?q=${encodeURIComponent(searchTerm)}`);
   };
+
+  const handleDownloadPdf = () => {
+    if (selectedStudent) {
+      toast({
+        title: "Download Started",
+        description: `Portfolio for ${selectedStudent.name} is being generated.`,
+      });
+    }
+  };
+
+  useEffect(() => {
+    const query = searchParams.get('q');
+    if (query) {
+      setSearchTerm(query);
+      const student = students.find((s) =>
+        s.name.toLowerCase().includes(query.toLowerCase())
+      );
+      setSelectedStudent(student || null);
+    }
+  }, [searchParams]);
 
   return (
     <div className="space-y-6">
@@ -58,7 +85,7 @@ export default function PortfolioViewer() {
                 <CardDescription>{selectedStudent.email}</CardDescription>
               </div>
             </div>
-            <Button>
+            <Button onClick={handleDownloadPdf}>
               <Download className="mr-2 h-4 w-4" />
               Download PDF
             </Button>

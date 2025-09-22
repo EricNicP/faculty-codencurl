@@ -1,9 +1,29 @@
+
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
+  const { toast } = useToast();
+
+  const handleSaveChanges = () => {
+    toast({
+      title: "Profile Updated",
+      description: "Your profile information has been saved.",
+    });
+  };
+
+  const handleSavePreferences = () => {
+    toast({
+      title: "Preferences Saved",
+      description: "Your notification settings have been updated.",
+    });
+  };
+
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
@@ -21,7 +41,7 @@ export default function SettingsPage() {
             <Label htmlFor="email">Email</Label>
             <Input id="email" type="email" defaultValue="e.reed@university.edu" />
           </div>
-          <Button>Save Changes</Button>
+          <Button onClick={handleSaveChanges}>Save Changes</Button>
         </CardContent>
       </Card>
        <Card className="max-w-2xl rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
@@ -38,7 +58,7 @@ export default function SettingsPage() {
             <input type="checkbox" id="push-notifications" defaultChecked />
             <Label htmlFor="push-notifications">Push Notifications</Label>
           </div>
-          <Button>Save Preferences</Button>
+          <Button onClick={handleSavePreferences}>Save Preferences</Button>
         </CardContent>
       </Card>
     </div>

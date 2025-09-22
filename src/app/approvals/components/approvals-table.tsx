@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -24,11 +25,26 @@ import { allActivities } from "@/lib/data";
 import type { Activity } from "@/lib/types";
 import { MoreHorizontal, Check, X, FileText, Lightbulb } from "lucide-react";
 import AiRecommendationDialog from "./ai-recommendation-dialog";
+import { useToast } from "@/hooks/use-toast";
 
-export default function ApprovalsTable() {
+type ApprovalsTableProps = {
+  categoryFilter: string;
+  statusFilter: string;
+};
+
+export default function ApprovalsTable({ categoryFilter, statusFilter }: ApprovalsTableProps) {
   const [activities, setActivities] = useState<Activity[]>(allActivities);
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
   const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
+  const { toast } = useToast();
+
+  const filteredActivities = useMemo(() => {
+    return activities.filter(activity => {
+      const categoryMatch = categoryFilter === 'all' || activity.category === categoryFilter;
+      const statusMatch = statusFilter === 'all' || activity.status === statusFilter;
+      return categoryMatch && statusMatch;
+    });
+  }, [activities, categoryFilter, statusFilter]);
 
   const handleStatusChange = (activityTitle: string, newStatus: Activity["status"]) => {
     setActivities(
@@ -41,6 +57,14 @@ export default function ApprovalsTable() {
   const handleAiRecommendationClick = (activity: Activity) => {
     setSelectedActivity(activity);
     setIsAiDialogOpen(true);
+  };
+
+  const handleViewProof = () => {
+    toast({
+      title: "Viewing Proof",
+      description: "Proof document is being opened in a new tab.",
+    });
+    // In a real app, you would open a link here, e.g., window.open(activity.proofUrl, '_blank');
   };
 
   const getStatusVariant = (status: Activity["status"]) => {
@@ -71,7 +95,7 @@ export default function ApprovalsTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {activities.map((activity) => (
+            {filteredActivities.map((activity) => (
               <TableRow key={activity.activityTitle}>
                 <TableCell>
                   <div className="flex items-center gap-3">
@@ -110,7 +134,7 @@ export default function ApprovalsTable() {
                       <DropdownMenuItem onClick={() => handleStatusChange(activity.activityTitle, "Rejected")}>
                         <X className="mr-2 h-4 w-4" /> Reject
                       </DropdownMenuItem>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onClick={handleViewProof}>
                         <FileText className="mr-2 h-4 w-4" /> View Proof
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />

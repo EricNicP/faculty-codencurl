@@ -1,3 +1,7 @@
+
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -10,8 +14,20 @@ import AnalyticsCharts from "@/components/analytics/analytics-charts";
 import AnalyticsCards from "@/components/analytics/analytics-cards";
 import AnalyticsTable from "@/components/analytics/analytics-table";
 import { Download } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import type { Activity } from "@/lib/types";
 
 export default function AnalyticsPage() {
+  const [activityType, setActivityType] = useState<string>("all");
+  const { toast } = useToast();
+
+  const handleDownload = () => {
+    toast({
+      title: "Report Downloaded",
+      description: "Your analytics report has been successfully downloaded.",
+    });
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -20,21 +36,21 @@ export default function AnalyticsPage() {
             <p className="text-muted-foreground">Gain insights into student engagement and activity trends.</p>
         </div>
         <div className="flex items-center space-x-4">
-          <Select>
+          <Select value={activityType} onValueChange={setActivityType}>
             <SelectTrigger className="w-[180px] bg-card">
               <SelectValue placeholder="Filter by type" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value="seminar">Seminar</SelectItem>
-              <SelectItem value="workshop">Workshop</SelectItem>
-              <SelectItem value="internship">Internship</SelectItem>
-              <SelectItem value="certification">Certification</SelectItem>
-              <SelectItem value="conference">Conference</SelectItem>
-              <SelectItem value="volunteering">Volunteering</SelectItem>
+              <SelectItem value="Seminar">Seminar</SelectItem>
+              <SelectItem value="Workshop">Workshop</SelectItem>
+              <SelectItem value="Internship">Internship</SelectItem>
+              <SelectItem value="Certification">Certification</SelectItem>
+              <SelectItem value="Conference">Conference</SelectItem>
+              <SelectItem value="Volunteering">Volunteering</SelectItem>
             </SelectContent>
           </Select>
-          <Button>
+          <Button onClick={handleDownload}>
             <Download className="mr-2" />
             Download Report
           </Button>
@@ -43,9 +59,13 @@ export default function AnalyticsPage() {
       
       <AnalyticsCards />
       
-      <div className="space-y-8">
-        <AnalyticsCharts />
-        <AnalyticsTable />
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2 space-y-8">
+            <AnalyticsCharts />
+        </div>
+        <div className="lg:col-span-1">
+            <AnalyticsTable filter={activityType} />
+        </div>
       </div>
     </div>
   );
