@@ -49,7 +49,7 @@ export default function PortfolioViewer() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
+      <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <CardContent className="p-6">
           <div className="flex w-full max-w-lg items-center space-x-2">
             <div className="relative flex-1">
@@ -69,7 +69,7 @@ export default function PortfolioViewer() {
       </Card>
 
       {selectedStudent ? (
-        <Card className="rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
+        <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-4">
               <Image

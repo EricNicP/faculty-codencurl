@@ -82,7 +82,7 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
 
   return (
     <>
-      <div className="rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
+      <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <Table>
           <TableHeader>
             <TableRow>

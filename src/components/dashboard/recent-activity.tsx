@@ -36,7 +36,7 @@ const getStatusVariant = (status: Activity["status"]) => {
 
 export default function RecentActivity() {
   return (
-    <Card className="rounded-2xl border shadow-md h-full transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
+    <Card className="rounded-2xl border shadow-lg h-full transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
       <CardHeader className="flex flex-row items-center">
         <div className="grid gap-2">
             <CardTitle>Recent Activity</CardTitle>
