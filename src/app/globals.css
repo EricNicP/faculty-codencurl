@@ -26,13 +26,13 @@
     --radius: 0.75rem;
 
     /* Custom Sidebar colors */
-    --sidebar-background: 260 80% 95%;
+    --sidebar-background: 255 80% 95%;
     --sidebar-foreground: 260 10% 25%;
     --sidebar-primary: 260 90% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 80% 90%;
+    --sidebar-accent: 255 80% 92%;
     --sidebar-accent-foreground: 260 10% 15%;
-    --sidebar-border: 260 80% 85%;
+    --sidebar-border: 255 80% 88%;
     --sidebar-ring: 260 90% 55%;
   }
 
