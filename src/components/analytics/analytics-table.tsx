@@ -12,6 +12,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { allActivities } from "@/lib/data";
 import type { Activity } from "@/lib/types";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function AnalyticsTable() {
 
@@ -29,21 +30,18 @@ export default function AnalyticsTable() {
   };
 
   return (
-    <Card className="rounded-2xl shadow-md">
+    <Card className="rounded-2xl shadow-lg h-full">
       <CardHeader>
         <CardTitle>Detailed Activity Report</CardTitle>
-        <CardDescription>A comprehensive breakdown of all student activities logged in the system.</CardDescription>
+        <CardDescription>A comprehensive breakdown of all student activities.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="overflow-hidden rounded-lg border">
+        <ScrollArea className="h-[670px]">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/50">
                 <TableHead>Student</TableHead>
-                <TableHead className="hidden sm:table-cell">Activity Title</TableHead>
-                <TableHead className="hidden md:table-cell">Category</TableHead>
-                <TableHead className="hidden lg:table-cell">Date Submitted</TableHead>
-                <TableHead className="text-right">Status</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -51,11 +49,8 @@ export default function AnalyticsTable() {
                 <TableRow key={activity.activityTitle + activity.student.name}>
                   <TableCell>
                     <div className="font-medium">{activity.student.name}</div>
-                    <div className="text-sm text-muted-foreground sm:hidden">{activity.activityTitle}</div>
+                    <div className="text-sm text-muted-foreground">{activity.activityTitle}</div>
                   </TableCell>
-                  <TableCell className="hidden sm:table-cell">{activity.activityTitle}</TableCell>
-                  <TableCell className="hidden md:table-cell">{activity.category}</TableCell>
-                  <TableCell className="hidden lg:table-cell">{activity.date}</TableCell>
                   <TableCell className="text-right">
                     <Badge variant={getStatusVariant(activity.status)} className="capitalize">
                       {activity.status}
@@ -65,7 +60,7 @@ export default function AnalyticsTable() {
               ))}
             </TableBody>
           </Table>
-        </div>
+        </ScrollArea>
       </CardContent>
     </Card>
   );

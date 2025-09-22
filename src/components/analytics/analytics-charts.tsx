@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart, ResponsiveContainer } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart } from "recharts"
 import {
   Card,
   CardContent,
@@ -36,8 +36,8 @@ const lineChartConfig = {
 
 export default function AnalyticsCharts() {
   return (
-    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
-      <Card className="rounded-2xl shadow-md lg:col-span-4">
+    <div className="grid gap-8">
+      <Card className="rounded-2xl shadow-lg">
         <CardHeader>
           <CardTitle>Monthly Submissions</CardTitle>
           <CardDescription>Total student activity submissions per month</CardDescription>
@@ -62,7 +62,7 @@ export default function AnalyticsCharts() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-md lg:col-span-3">
+      <Card className="rounded-2xl shadow-lg">
         <CardHeader>
           <CardTitle>Approval Trends</CardTitle>
           <CardDescription>Monthly trends for approved vs. pending activities</CardDescription>
