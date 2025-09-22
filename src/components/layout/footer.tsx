@@ -3,16 +3,16 @@ import Link from 'next/link';
 
 export default function AppFooter() {
   return (
-    <footer className="mt-auto border-t bg-background px-4 py-6 sm:px-6">
+    <footer className="mt-auto border-t bg-violet-200 px-4 py-6 sm:px-6">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center md:flex-row">
         <div className="flex items-center gap-2">
           <University className="size-6 text-primary" />
-          <span className="text-lg font-semibold text-foreground">Faculty Hub</span>
+          <span className="text-lg font-semibold text-gray-800">Faculty Hub</span>
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-600">
           © {new Date().getFullYear()} Faculty Hub. All rights reserved.
         </p>
-        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+        <div className="flex items-center gap-1 text-sm text-gray-600">
           Made with <Heart className="size-4 text-red-500" /> by your AI assistant.
         </div>
       </div>
