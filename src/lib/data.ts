@@ -20,7 +20,7 @@ export const dashboardCardsData = [
     value: '1,234',
     description: '+150 this month',
     icon: 'activities',
-    link: '#',
+    link: '/analytics',
   },
   {
     title: 'Portfolios Generated',
@@ -32,12 +32,12 @@ export const dashboardCardsData = [
 ];
 
 export const monthlyParticipationData = [
-  { month: 'Jan', participants: 186 },
-  { month: 'Feb', participants: 305 },
-  { month: 'Mar', participants: 237 },
-  { month: 'Apr', participants: 273 },
-  { month: 'May', participants: 209 },
-  { month: 'Jun', participants: 214 },
+  { month: 'Jan', submissions: 186, approved: 150, pending: 20 },
+  { month: 'Feb', submissions: 305, approved: 250, pending: 35 },
+  { month: 'Mar', submissions: 237, approved: 200, pending: 25 },
+  { month: 'Apr', submissions: 273, approved: 220, pending: 40 },
+  { month: 'May', submissions: 209, approved: 180, pending: 15 },
+  { month: 'Jun', submissions: 214, approved: 190, pending: 12 },
 ];
 
 export const activityTypeData = [
