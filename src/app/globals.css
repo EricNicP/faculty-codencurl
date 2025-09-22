@@ -26,14 +26,14 @@
     --radius: 0.75rem;
 
     /* Custom Sidebar colors */
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 205 90% 45%;
+    --sidebar-background: 140 70% 12%;
+    --sidebar-foreground: 140 10% 95%;
+    --sidebar-primary: 145 63% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 205 90% 45%;
+    --sidebar-accent: 140 70% 16%;
+    --sidebar-accent-foreground: 140 10% 95%;
+    --sidebar-border: 140 70% 16%;
+    --sidebar-ring: 145 63% 42%;
   }
 
   .dark {
@@ -58,14 +58,14 @@
     --ring: 205 90% 45%;
 
     /* Custom Sidebar colors for dark theme */
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 205 90% 45%;
+    --sidebar-background: 140 70% 12%;
+    --sidebar-foreground: 140 10% 95%;
+    --sidebar-primary: 145 63% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 205 90% 45%;
+    --sidebar-accent: 140 70% 16%;
+    --sidebar-accent-foreground: 140 10% 95%;
+    --sidebar-border: 140 70% 16%;
+    --sidebar-ring: 145 63% 42%;
   }
 }
 
