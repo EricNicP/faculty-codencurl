@@ -6,7 +6,7 @@ import UserNav from './user-nav';
 
 export default function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-fuchsia-50 px-4 shadow-md sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-violet-200 px-4 shadow-md sm:px-6">
       <SidebarTrigger className="sm:hidden" />
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
