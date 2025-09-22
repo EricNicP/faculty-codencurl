@@ -38,7 +38,7 @@ const pieChartConfig = {
 export default function Charts() {
   return (
     <div className="grid gap-8">
-      <Card className="rounded-2xl shadow-md p-6">
+      <Card className="rounded-2xl border shadow-md p-6">
         <CardHeader className="p-0">
           <CardTitle>Student Participation</CardTitle>
           <CardDescription>Monthly student participation trends</CardDescription>
@@ -72,7 +72,7 @@ export default function Charts() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-md">
+      <Card className="rounded-2xl border shadow-md">
         <CardHeader>
           <CardTitle>Activity Distribution</CardTitle>
           <CardDescription>Distribution of various activity types</CardDescription>

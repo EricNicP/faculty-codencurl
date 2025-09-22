@@ -30,7 +30,7 @@ export default function AnalyticsTable() {
   };
 
   return (
-    <Card className="rounded-2xl shadow-lg h-full">
+    <Card className="rounded-2xl border shadow-lg h-full">
       <CardHeader>
         <CardTitle>Detailed Activity Report</CardTitle>
         <CardDescription>A comprehensive breakdown of all student activities.</CardDescription>

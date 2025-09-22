@@ -22,7 +22,7 @@ export default function PortfolioViewer() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-2xl shadow-lg">
+      <Card className="rounded-2xl border shadow-lg">
         <CardContent className="p-6">
           <div className="flex w-full max-w-lg items-center space-x-2">
             <div className="relative flex-1">
@@ -42,7 +42,7 @@ export default function PortfolioViewer() {
       </Card>
 
       {selectedStudent ? (
-        <Card className="rounded-2xl shadow-lg">
+        <Card className="rounded-2xl border shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-4">
               <Image

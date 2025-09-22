@@ -37,7 +37,7 @@ const lineChartConfig = {
 export default function AnalyticsCharts() {
   return (
     <div className="grid gap-8">
-      <Card className="rounded-2xl shadow-lg">
+      <Card className="rounded-2xl border shadow-lg">
         <CardHeader>
           <CardTitle>Monthly Submissions</CardTitle>
           <CardDescription>Total student activity submissions per month</CardDescription>
@@ -62,7 +62,7 @@ export default function AnalyticsCharts() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-lg">
+      <Card className="rounded-2xl border shadow-lg">
         <CardHeader>
           <CardTitle>Approval Trends</CardTitle>
           <CardDescription>Monthly trends for approved vs. pending activities</CardDescription>
