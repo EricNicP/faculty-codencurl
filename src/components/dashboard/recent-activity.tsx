@@ -24,19 +24,19 @@ import type { Activity } from "@/lib/types"
 const getStatusVariant = (status: Activity["status"]) => {
   switch (status) {
     case "Approved":
-      return "default";
+      return "bg-green-100 text-green-800";
     case "Pending":
-      return "secondary";
+      return "bg-yellow-100 text-yellow-800";
     case "Rejected":
-      return "destructive";
+      return "bg-red-100 text-red-800";
     default:
-      return "outline";
+      return "bg-gray-100 text-gray-800";
   }
 };
 
 export default function RecentActivity() {
   return (
-    <Card className="rounded-2xl shadow-lg h-full">
+    <Card className="rounded-2xl shadow-md h-full">
       <CardHeader className="flex flex-row items-center">
         <div className="grid gap-2">
             <CardTitle>Recent Activity</CardTitle>
@@ -55,14 +55,14 @@ export default function RecentActivity() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Student</TableHead>
-              <TableHead>Activity</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead className="text-xs font-semibold text-gray-400 uppercase">Student</TableHead>
+              <TableHead className="text-xs font-semibold text-gray-400 uppercase">Activity</TableHead>
+              <TableHead className="text-xs font-semibold text-gray-400 uppercase">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {recentActivities.map((activity, index) => (
-              <TableRow key={index}>
+              <TableRow key={index} className="odd:bg-gray-50">
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Image
@@ -81,7 +81,7 @@ export default function RecentActivity() {
                     <div className="text-sm text-muted-foreground">{activity.category}</div>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={getStatusVariant(activity.status)}>
+                  <Badge className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusVariant(activity.status)}`}>
                     {activity.status}
                   </Badge>
                 </TableCell>

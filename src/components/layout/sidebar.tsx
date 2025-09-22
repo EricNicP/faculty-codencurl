@@ -34,12 +34,12 @@ export default function AppSidebar() {
     <Sidebar
       side="left"
       collapsible="icon"
-      className="hidden border-r bg-sidebar text-sidebar-foreground sm:flex"
+      className="hidden border-r bg-gradient-to-b from-[#1E1B4B] to-[#111827] text-white sm:flex"
     >
       <SidebarHeader className="p-4">
         <Link href="/" className="flex items-center gap-2"
             aria-label="Faculty Hub Home">
-          <University className="size-7 text-sidebar-primary" />
+          <University className="size-7 text-primary" />
           <span className="text-lg font-semibold text-sidebar-foreground">Faculty Hub</span>
         </Link>
       </SidebarHeader>
@@ -51,6 +51,7 @@ export default function AppSidebar() {
                 asChild
                 isActive={pathname === href}
                 tooltip={{ children: label }}
+                className="rounded-lg text-white hover:bg-indigo-600 data-[active=true]:bg-primary data-[active=true]:text-white"
               >
                 <Link href={href}>
                   <Icon />

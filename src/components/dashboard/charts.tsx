@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, Pie, PieChart, Cell } from "recharts"
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, Pie, PieChart, Cell } from "recharts"
 import {
   Card,
   CardContent,
@@ -20,7 +20,7 @@ import { monthlyParticipationData, activityTypeData } from "@/lib/data"
 const barChartConfig = {
   participants: {
     label: "Participants",
-    color: "hsl(var(--primary))",
+    color: "#6366F1",
   },
 }
 
@@ -38,32 +38,41 @@ const pieChartConfig = {
 export default function Charts() {
   return (
     <div className="grid gap-8">
-      <Card className="rounded-2xl shadow-lg">
-        <CardHeader>
+      <Card className="rounded-2xl shadow-md p-6">
+        <CardHeader className="p-0">
           <CardTitle>Student Participation</CardTitle>
           <CardDescription>Monthly student participation trends</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-0 mt-4">
           <ChartContainer config={barChartConfig} className="h-[250px] w-full">
-            <BarChart accessibilityLayer data={monthlyParticipationData}>
+            <AreaChart accessibilityLayer data={monthlyParticipationData} margin={{
+              left: -20,
+            }}>
+              <defs>
+                  <linearGradient id="colorParticipants" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--color-participants)" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="var(--color-participants)" stopOpacity={0}/>
+                  </linearGradient>
+              </defs>
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="month"
                 tickLine={false}
                 tickMargin={10}
                 axisLine={false}
+                tick={{fill: 'rgb(107, 114, 128)'}}
               />
               <ChartTooltip
                 cursor={false}
-                content={<ChartTooltipContent hideLabel />}
+                content={<ChartTooltipContent indicator="dot" />}
               />
-              <Bar dataKey="participants" fill="var(--color-participants)" radius={8} />
-            </BarChart>
+              <Area type="monotone" dataKey="participants" stroke="var(--color-participants)" fill="url(#colorParticipants)" strokeWidth={2} />
+            </AreaChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-lg">
+      <Card className="rounded-2xl shadow-md">
         <CardHeader>
           <CardTitle>Activity Distribution</CardTitle>
           <CardDescription>Distribution of various activity types</CardDescription>
