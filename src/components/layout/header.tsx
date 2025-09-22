@@ -13,7 +13,7 @@ export default function AppHeader() {
         <Input
           type="search"
           placeholder="Search..."
-          className="w-full rounded-full bg-gray-100 pl-10 focus:ring-indigo-500 md:w-[200px] lg:w-[320px]"
+          className="w-full rounded-full bg-gray-100 pl-10 focus:ring-primary md:w-[200px] lg:w-[320px]"
         />
       </div>
       <div className="relative">

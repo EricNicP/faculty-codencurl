@@ -20,7 +20,7 @@ import { monthlyParticipationData, activityTypeData } from "@/lib/data"
 const barChartConfig = {
   participants: {
     label: "Participants",
-    color: "#6366F1",
+    color: "hsl(var(--primary))",
   },
 }
 

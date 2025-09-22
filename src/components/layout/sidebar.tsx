@@ -51,7 +51,7 @@ export default function AppSidebar() {
                 asChild
                 isActive={pathname === href}
                 tooltip={{ children: label }}
-                className="rounded-lg text-white hover:bg-indigo-600 data-[active=true]:bg-primary data-[active=true]:text-white"
+                className="rounded-lg text-white hover:bg-primary/80 data-[active=true]:bg-primary data-[active=true]:text-white"
               >
                 <Link href={href}>
                   <Icon />
