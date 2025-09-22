@@ -1,0 +1,66 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from '@/components/ui/sidebar';
+import {
+  LayoutDashboard,
+  CheckCircle,
+  BarChart3,
+  FileText,
+  Settings,
+  University,
+} from 'lucide-react';
+
+const menuItems = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/approvals', label: 'Student Approvals', icon: CheckCircle },
+  { href: '/analytics', label: 'Analytics & Reports', icon: BarChart3 },
+  { href: '/portfolios', label: 'Student Portfolios', icon: FileText },
+  { href: '/settings', label: 'Settings', icon: Settings },
+];
+
+export default function AppSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar
+      side="left"
+      collapsible="icon"
+      className="hidden border-r bg-sidebar text-sidebar-foreground sm:flex"
+    >
+      <SidebarHeader className="p-4">
+        <Link href="/" className="flex items-center gap-2"
+            aria-label="Faculty Hub Home">
+          <University className="size-7 text-primary" />
+          <span className="text-lg font-semibold">Faculty Hub</span>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent className="p-4">
+        <SidebarMenu>
+          {menuItems.map(({ href, label, icon: Icon }) => (
+            <SidebarMenuItem key={label}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === href}
+                tooltip={{ children: label }}
+              >
+                <Link href={href}>
+                  <Icon />
+                  <span>{label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+    </Sidebar>
+  );
+}
