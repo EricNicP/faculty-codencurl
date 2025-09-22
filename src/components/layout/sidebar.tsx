@@ -34,7 +34,7 @@ export default function AppSidebar() {
     <Sidebar
       side="left"
       collapsible="icon"
-      className="hidden border-r bg-gradient-to-b from-[#1E1B4B] to-[#111827] text-white sm:flex"
+      className="hidden border-r bg-sidebar text-sidebar-foreground sm:flex"
     >
       <SidebarHeader className="p-4">
         <Link href="/" className="flex items-center gap-2"
@@ -51,7 +51,7 @@ export default function AppSidebar() {
                 asChild
                 isActive={pathname === href}
                 tooltip={{ children: label }}
-                className="rounded-lg text-white hover:bg-primary/80 data-[active=true]:bg-primary data-[active=true]:text-white"
+                className="rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/80 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
               >
                 <Link href={href}>
                   <Icon />
