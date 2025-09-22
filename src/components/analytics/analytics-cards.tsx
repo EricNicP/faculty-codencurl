@@ -18,18 +18,21 @@ const analyticsCardsData = [
     value: '987',
     icon: CheckCircle,
     description: '80% approval rate',
+    iconClass: 'text-green-500'
   },
   {
     title: 'Pending Review',
     value: '125',
     icon: Clock,
     description: 'Waiting for faculty action',
+    iconClass: 'text-yellow-500'
   },
   {
     title: 'Rejection Rate',
     value: '5.8%',
     icon: XCircle,
     description: '-1.2% from last month',
+    iconClass: 'text-red-500'
   },
 ];
 
@@ -40,10 +43,10 @@ export default function AnalyticsCards() {
       {analyticsCardsData.map((card) => {
         const Icon = card.icon;
         return (
-          <Card key={card.title} className="rounded-2xl shadow-lg">
+          <Card key={card.title} className="rounded-2xl shadow-md transition-all hover:shadow-xl hover:-translate-y-1">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
-                <Icon className="h-4 w-4 text-muted-foreground" />
+                <Icon className={`h-4 w-4 text-muted-foreground ${card.iconClass ?? ''}`} />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{card.value}</div>

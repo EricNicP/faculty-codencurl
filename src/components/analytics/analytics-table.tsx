@@ -29,21 +29,21 @@ export default function AnalyticsTable() {
   };
 
   return (
-    <Card className="rounded-2xl shadow-lg">
+    <Card className="rounded-2xl shadow-md">
       <CardHeader>
-        <CardTitle>Detailed Report</CardTitle>
-        <CardDescription>A detailed breakdown of all student activities.</CardDescription>
+        <CardTitle>Detailed Activity Report</CardTitle>
+        <CardDescription>A comprehensive breakdown of all student activities logged in the system.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="rounded-2xl border">
+        <div className="overflow-hidden rounded-lg border">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="bg-muted/50">
                 <TableHead>Student</TableHead>
-                <TableHead>Activity Title</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Date Submitted</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="hidden sm:table-cell">Activity Title</TableHead>
+                <TableHead className="hidden md:table-cell">Category</TableHead>
+                <TableHead className="hidden lg:table-cell">Date Submitted</TableHead>
+                <TableHead className="text-right">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -51,12 +51,13 @@ export default function AnalyticsTable() {
                 <TableRow key={activity.activityTitle + activity.student.name}>
                   <TableCell>
                     <div className="font-medium">{activity.student.name}</div>
+                    <div className="text-sm text-muted-foreground sm:hidden">{activity.activityTitle}</div>
                   </TableCell>
-                  <TableCell>{activity.activityTitle}</TableCell>
-                  <TableCell>{activity.category}</TableCell>
-                  <TableCell>{activity.date}</TableCell>
-                  <TableCell>
-                    <Badge variant={getStatusVariant(activity.status)}>
+                  <TableCell className="hidden sm:table-cell">{activity.activityTitle}</TableCell>
+                  <TableCell className="hidden md:table-cell">{activity.category}</TableCell>
+                  <TableCell className="hidden lg:table-cell">{activity.date}</TableCell>
+                  <TableCell className="text-right">
+                    <Badge variant={getStatusVariant(activity.status)} className="capitalize">
                       {activity.status}
                     </Badge>
                   </TableCell>

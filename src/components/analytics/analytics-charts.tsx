@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart, ResponsiveContainer } from "recharts"
 import {
   Card,
   CardContent,
@@ -36,15 +36,15 @@ const lineChartConfig = {
 
 export default function AnalyticsCharts() {
   return (
-    <div className="grid gap-8 md:grid-cols-2">
-      <Card className="rounded-2xl shadow-lg">
+    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
+      <Card className="rounded-2xl shadow-md lg:col-span-4">
         <CardHeader>
           <CardTitle>Monthly Submissions</CardTitle>
           <CardDescription>Total student activity submissions per month</CardDescription>
         </CardHeader>
-        <CardContent>
-          <ChartContainer config={barChartConfig} className="h-[250px] w-full">
-            <BarChart accessibilityLayer data={monthlyParticipationData} margin={{ top: 20 }}>
+        <CardContent className="pl-2">
+          <ChartContainer config={barChartConfig} className="h-[300px] w-full">
+            <BarChart accessibilityLayer data={monthlyParticipationData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }}>
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="month"
@@ -56,20 +56,20 @@ export default function AnalyticsCharts() {
                 cursor={false}
                 content={<ChartTooltipContent indicator="line" />}
               />
-              <Bar dataKey="submissions" fill="var(--color-submissions)" radius={8} />
+              <Bar dataKey="submissions" fill="var(--color-submissions)" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-lg">
+      <Card className="rounded-2xl shadow-md lg:col-span-3">
         <CardHeader>
           <CardTitle>Approval Trends</CardTitle>
           <CardDescription>Monthly trends for approved vs. pending activities</CardDescription>
         </CardHeader>
-        <CardContent>
-            <ChartContainer config={lineChartConfig} className="h-[250px] w-full">
-                <LineChart accessibilityLayer data={monthlyParticipationData} margin={{ top: 20 }}>
+        <CardContent className="pl-2">
+            <ChartContainer config={lineChartConfig} className="h-[300px] w-full">
+                <LineChart accessibilityLayer data={monthlyParticipationData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }}>
                     <CartesianGrid vertical={false} />
                      <XAxis
                         dataKey="month"
@@ -78,8 +78,8 @@ export default function AnalyticsCharts() {
                         axisLine={false}
                     />
                     <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                    <Line dataKey="approved" type="monotone" stroke="var(--color-approved)" strokeWidth={2} dot={false} />
-                    <Line dataKey="pending" type="monotone" stroke="var(--color-pending)" strokeWidth={2} dot={false} />
+                    <Line dataKey="approved" type="monotone" stroke="var(--color-approved)" strokeWidth={2} dot={true} />
+                    <Line dataKey="pending" type="monotone" stroke="var(--color-pending)" strokeWidth={2} dot={true} />
                 </LineChart>
             </ChartContainer>
         </CardContent>
