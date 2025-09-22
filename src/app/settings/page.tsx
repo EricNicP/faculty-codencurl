@@ -7,7 +7,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-      <Card className="max-w-2xl rounded-2xl border shadow-lg">
+      <Card className="max-w-2xl rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
         <CardHeader>
           <CardTitle>Profile</CardTitle>
           <CardDescription>Manage your account settings.</CardDescription>
@@ -24,7 +24,7 @@ export default function SettingsPage() {
           <Button>Save Changes</Button>
         </CardContent>
       </Card>
-       <Card className="max-w-2xl rounded-2xl border shadow-lg">
+       <Card className="max-w-2xl rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
         <CardHeader>
           <CardTitle>Notifications</CardTitle>
           <CardDescription>Manage your notification preferences.</CardDescription>

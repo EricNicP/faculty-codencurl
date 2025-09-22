@@ -58,7 +58,7 @@ export default function ApprovalsTable() {
 
   return (
     <>
-      <div className="rounded-2xl border shadow-lg">
+      <div className="rounded-2xl border shadow-lg transition-shadow hover:shadow-lg hover:ring-2 hover:ring-primary">
         <Table>
           <TableHeader>
             <TableRow>

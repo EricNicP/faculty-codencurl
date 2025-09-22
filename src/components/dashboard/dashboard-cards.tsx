@@ -21,7 +21,7 @@ export default function DashboardCards() {
       {dashboardCardsData.map((card) => {
         const Icon = iconMap[card.icon as keyof typeof iconMap];
         return (
-          <Card key={card.title} className="rounded-2xl border p-6 shadow-lg transition-transform hover:scale-105 hover:shadow-primary/20">
+          <Card key={card.title} className="rounded-2xl border p-6 shadow-lg transition-transform hover:scale-105 hover:shadow-primary/20 hover:ring-2 hover:ring-primary">
             <Link href={card.link}>
                 <div className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <h3 className="text-sm font-medium text-gray-500">{card.title}</h3>

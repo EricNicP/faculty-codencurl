@@ -43,7 +43,7 @@ export default function AnalyticsCards() {
       {analyticsCardsData.map((card) => {
         const Icon = card.icon;
         return (
-          <Card key={card.title} className="rounded-2xl border shadow-md transition-all hover:shadow-xl hover:-translate-y-1">
+          <Card key={card.title} className="rounded-2xl border shadow-md transition-all hover:shadow-xl hover:-translate-y-1 hover:ring-2 hover:ring-primary">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
                 <Icon className={`h-4 w-4 text-muted-foreground ${card.iconClass ?? ''}`} />
