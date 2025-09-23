@@ -17,9 +17,10 @@ export const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
 
-  const signup = async (email: string, password: string, displayName: string) => {
+  const signup = async (email: string, password: string, firstName: string, lastName: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     if (userCredential.user) {
+      const displayName = `${firstName} ${lastName}`.trim();
       await updateProfile(userCredential.user, { displayName });
     }
     return userCredential;
