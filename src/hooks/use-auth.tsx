@@ -16,6 +16,7 @@ import {
 import { auth, db } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
 import { doc, setDoc, serverTimestamp, updateDoc, getDoc } from 'firebase/firestore';
+import { useToast } from './use-toast';
 
 interface UserProfileData {
   firstName: string;
@@ -25,6 +26,7 @@ interface UserProfileData {
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
+  const { toast } = useToast();
 
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');
@@ -34,36 +36,40 @@ export const useAuth = () => {
 
   // Handle the result of the redirect sign-in
   useEffect(() => {
-    if (!loading && !user) {
-      getRedirectResult(auth)
-        .then(async (userCredential) => {
-          if (userCredential && userCredential.user) {
-            const user = userCredential.user;
-            const userDocRef = doc(db, 'admins', user.uid);
-            const userDoc = await getDoc(userDocRef);
+    // This effect should only run once on initial load
+    getRedirectResult(auth)
+      .then(async (userCredential) => {
+        if (userCredential && userCredential.user) {
+          // User has successfully signed in via redirect.
+          const user = userCredential.user;
+          const userDocRef = doc(db, 'admins', user.uid);
+          const userDoc = await getDoc(userDocRef);
 
-            if (!userDoc.exists()) {
-              const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
-              const lastName = lastNameParts.join(' ');
-              
-              await setDoc(userDocRef, {
-                uid: user.uid,
-                firstName: firstName || 'New',
-                lastName: lastName || 'User',
-                email: user.email,
-                createdAt: serverTimestamp(),
-              });
-            }
+          // If it's a new user, create their profile in Firestore.
+          if (!userDoc.exists()) {
+            const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
+            const lastName = lastNameParts.join(' ');
+            
+            await setDoc(userDocRef, {
+              uid: user.uid,
+              firstName: firstName || 'New',
+              lastName: lastName || 'User',
+              email: user.email,
+              createdAt: serverTimestamp(),
+            });
           }
-        })
-        .catch((error) => {
-          // Errors can happen if the user cancels, etc.
-          // We can log them but typically don't need to show a user-facing error
-          // unless it's a pattern.
-          console.error("Redirect Sign-In Error:", error);
+        }
+      })
+      .catch((error) => {
+        // Errors can happen if the user cancels, etc.
+        console.error("Google Sign-In Redirect Error:", error);
+        toast({
+          title: "Sign-in Failed",
+          description: `Could not complete sign-in. ${error.message}`,
+          variant: "destructive",
         });
-    }
-  }, [loading, user]);
+      });
+  }, []);
 
 
   const signup = async (email: string, password: string, firstName: string, lastName: string, age: number, gender: string) => {
@@ -92,6 +98,7 @@ export const useAuth = () => {
   
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
+    // Use redirect which is more robust in different environments
     await signInWithRedirect(auth, provider);
   };
 
