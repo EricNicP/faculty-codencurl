@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -17,12 +18,15 @@ import { Label } from "@/components/ui/label";
 import Link from 'next/link';
 import { University } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function SignupPage() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [age, setAge] = useState('');
+  const [gender, setGender] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { signup } = useAuth();
   const router = useRouter();
@@ -31,7 +35,7 @@ export default function SignupPage() {
   const handleSignup = async () => {
     setIsLoading(true);
     try {
-      await signup(email, password, firstName, lastName);
+      await signup(email, password, firstName, lastName, Number(age), gender);
       router.push('/');
     } catch (error: any) {
       toast({
@@ -45,7 +49,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-lg">
         <CardHeader className="space-y-1 text-center">
             <div className="flex justify-center items-center gap-2 mb-4">
                <University className="size-8 text-primary" />
@@ -74,6 +78,33 @@ export default function SignupPage() {
                 onChange={(e) => setLastName(e.target.value)}
                 disabled={isLoading}
               />
+            </div>
+          </div>
+           <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="age">Age</Label>
+              <Input 
+                id="age"
+                type="number"
+                placeholder="25"
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="gender">Gender</Label>
+              <Select onValueChange={setGender} disabled={isLoading} value={gender}>
+                <SelectTrigger id="gender">
+                  <SelectValue placeholder="Select gender" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="male">Male</SelectItem>
+                  <SelectItem value="female">Female</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                  <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <div className="grid gap-2">
@@ -113,3 +144,4 @@ export default function SignupPage() {
     </div>
   );
 }
+

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useContext } from 'react';
@@ -17,11 +18,13 @@ export const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
 
-  const signup = async (email: string, password: string, firstName: string, lastName: string) => {
+  const signup = async (email: string, password: string, firstName: string, lastName: string, age: number, gender: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     if (userCredential.user) {
       const displayName = `${firstName} ${lastName}`.trim();
       await updateProfile(userCredential.user, { displayName });
+      // In a real app, you'd save age and gender to a database like Firestore
+      console.log(`User ${userCredential.user.uid} signed up with age: ${age} and gender: ${gender}`);
     }
     return userCredential;
   };
@@ -36,3 +39,4 @@ export const useAuth = () => {
 
   return { ...context, signup, login, logout };
 };
+
