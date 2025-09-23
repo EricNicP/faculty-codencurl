@@ -26,8 +26,8 @@
     --radius: 0.75rem;
 
     /* Custom Header/Footer colors */
-    --header-background: 350 100% 98%;
-    --header-foreground: 350 15% 25%;
+    --header-background: 30 50% 92%;
+    --header-foreground: 30 15% 25%;
 
     /* Custom Sidebar colors */
     --sidebar-background: 30 30% 25%;
@@ -62,8 +62,8 @@
     --ring: 30 76% 60%;
 
     /* Custom Header/Footer colors for dark theme */
-    --header-background: 350 20% 12%;
-    --header-foreground: 350 10% 85%;
+    --header-background: 30 10% 18%;
+    --header-foreground: 30 10% 85%;
 
     /* Custom Sidebar colors for dark theme */
     --sidebar-background: 30 10% 15%;
