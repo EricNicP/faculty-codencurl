@@ -1,4 +1,4 @@
-import { University, Heart } from 'lucide-react';
+import { University } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AppFooter() {
@@ -12,9 +12,6 @@ export default function AppFooter() {
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Faculty Hub. All rights reserved.
         </p>
-        <div className="flex items-center gap-1 text-sm text-muted-foreground">
-          Made with <Heart className="size-4 text-red-500" /> by your AI assistant.
-        </div>
       </div>
     </footer>
   );
