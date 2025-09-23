@@ -61,15 +61,18 @@ export const useAuth = () => {
         }
       })
       .catch((error) => {
-        // Errors can happen if the user cancels, etc.
-        console.error("Google Sign-In Redirect Error:", error);
-        toast({
-          title: "Sign-in Failed",
-          description: `Could not complete sign-in. ${error.message}`,
-          variant: "destructive",
-        });
+        // Errors can happen if the user cancels, etc. We can often ignore these.
+        // For debugging, we can log them.
+        if (error.code !== 'auth/cancelled-popup-request') {
+            console.error("Google Sign-In Redirect Error:", error);
+            toast({
+              title: "Sign-in Failed",
+              description: `Could not complete sign-in. ${error.message}`,
+              variant: "destructive",
+            });
+        }
       });
-  }, []);
+  }, [toast]);
 
 
   const signup = async (email: string, password: string, firstName: string, lastName: string, age: number, gender: string) => {
