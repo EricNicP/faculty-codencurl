@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Download, FileText, CheckCircle, Loader2 } from "lucide-react";
+import { Search, Download, FileText, CheckCircle, Loader2, User, ChevronRight } from "lucide-react";
 import type { Student } from "@/lib/types";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
@@ -20,7 +20,7 @@ export default function PortfolioViewer() {
   const searchParams = useSearchParams()
   const { students, loading: studentsLoading } = useStudents();
   const { activities, loading: activitiesLoading } = useActivities();
-  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || "");
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [departmentFilter, setDepartmentFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
@@ -32,25 +32,26 @@ export default function PortfolioViewer() {
 
   const filteredStudents = useMemo(() => {
     return students.filter(student => {
+        const nameMatch = student.name.toLowerCase().includes(searchTerm.toLowerCase());
         const departmentMatch = departmentFilter === 'all' || student.department === departmentFilter;
         const yearMatch = yearFilter === 'all' || student.year.toString() === yearFilter;
-        return departmentMatch && yearMatch;
+        return nameMatch && departmentMatch && yearMatch;
     });
-  }, [students, departmentFilter, yearFilter]);
+  }, [students, searchTerm, departmentFilter, yearFilter]);
 
-  const handleSearch = () => {
-    const student = filteredStudents.find((s) =>
-      s.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    setSelectedStudent(student || null);
-    
-    const params = new URLSearchParams();
-    if (searchTerm) params.set('q', searchTerm);
-    if (departmentFilter !== 'all') params.set('department', departmentFilter);
-    if (yearFilter !== 'all') params.set('year', yearFilter);
-
+  const handleSelectStudent = (student: Student) => {
+    setSelectedStudent(student);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('studentId', student.id);
     router.push(`/portfolios?${params.toString()}`);
   };
+
+  const handleBackToList = () => {
+    setSelectedStudent(null);
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('studentId');
+    router.push(`/portfolios?${params.toString()}`);
+  }
 
   const handleDownloadPdf = () => {
     if (selectedStudent) {
@@ -62,23 +63,22 @@ export default function PortfolioViewer() {
   };
 
   useEffect(() => {
-    const query = searchParams.get('q');
+    const studentId = searchParams.get('studentId');
     const department = searchParams.get('department');
     const year = searchParams.get('year');
+    const query = searchParams.get('q');
 
+    if(query) setSearchTerm(query);
     if (department) setDepartmentFilter(department);
     if (year) setYearFilter(year);
 
-    if (query && students.length > 0) {
-      setSearchTerm(query);
-      const student = filteredStudents.find((s) =>
-        s.name.toLowerCase().includes(query.toLowerCase())
-      );
+    if (studentId && students.length > 0) {
+      const student = students.find(s => s.id === studentId);
       setSelectedStudent(student || null);
     } else {
         setSelectedStudent(null);
     }
-  }, [searchParams, students, filteredStudents]);
+  }, [searchParams, students]);
 
 
   useEffect(() => {
@@ -87,6 +87,28 @@ export default function PortfolioViewer() {
       setSelectedStudent(prev => prev ? { ...prev, portfolio: { ...prev.portfolio, activities: studentActivities } } : null);
     }
   }, [activities, selectedStudent]);
+  
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (searchTerm) {
+        params.set('q', searchTerm);
+    } else {
+        params.delete('q');
+    }
+    if (departmentFilter !== 'all') {
+        params.set('department', departmentFilter)
+    } else {
+        params.delete('department');
+    }
+    if (yearFilter !== 'all') {
+        params.set('year', yearFilter)
+    } else {
+        params.delete('year');
+    }
+
+    router.replace(`/portfolios?${params.toString()}`, {scroll: false});
+  }, [searchTerm, departmentFilter, yearFilter, router, searchParams]);
+
 
   const isLoading = studentsLoading || activitiesLoading;
 
@@ -106,7 +128,6 @@ export default function PortfolioViewer() {
                     className="pl-10"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                     />
                 </div>
               </div>
@@ -133,10 +154,6 @@ export default function PortfolioViewer() {
                     </SelectContent>
                 </Select>
             </div>
-            <Button onClick={handleSearch} className="w-full md:w-auto">
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Search
-            </Button>
           </div>
         </CardContent>
       </Card>
@@ -152,6 +169,7 @@ export default function PortfolioViewer() {
         <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-4">
+               <Button variant="outline" size="sm" onClick={handleBackToList}>Back to list</Button>
               <Image
                 src={selectedStudent.avatarUrl}
                 width={64}
@@ -200,11 +218,50 @@ export default function PortfolioViewer() {
           </CardContent>
         </Card>
       ) : !isLoading && (
-        <div className="flex flex-col items-center justify-center text-center py-16 border-2 border-dashed rounded-2xl">
-            <Search className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-xl font-semibold">No Student Selected</h3>
-            <p className="text-muted-foreground">Search for a student or use the filters to find a portfolio.</p>
-        </div>
+        <Card className="rounded-2xl border shadow-lg">
+          <CardHeader>
+            <CardTitle>Students</CardTitle>
+            <CardDescription>
+              Showing {filteredStudents.length} of {students.length} students. Select a student to view their portfolio.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="divide-y divide-border">
+              {filteredStudents.length > 0 ? (
+                filteredStudents.map(student => (
+                  <li key={student.id}>
+                    <button 
+                      className="flex items-center justify-between w-full p-4 hover:bg-muted/50 rounded-lg transition-colors"
+                      onClick={() => handleSelectStudent(student)}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Image
+                          src={student.avatarUrl}
+                          width={40}
+                          height={40}
+                          alt={student.name}
+                          className="rounded-full"
+                          data-ai-hint="student avatar"
+                        />
+                        <div>
+                          <p className="font-medium text-left">{student.name}</p>
+                          <p className="text-sm text-muted-foreground text-left">{student.department} - Year {student.year}</p>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    </button>
+                  </li>
+                ))
+              ) : (
+                <li className="text-center py-12 text-muted-foreground">
+                    <User className="mx-auto h-12 w-12" />
+                    <h3 className="mt-4 text-lg font-semibold">No Students Found</h3>
+                    <p>Try adjusting your search or filter criteria.</p>
+                </li>
+              )}
+            </ul>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
