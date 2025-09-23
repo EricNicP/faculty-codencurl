@@ -17,11 +17,13 @@ import {
   FileText,
   Settings,
   University,
+  CalendarPlus,
 } from 'lucide-react';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/approvals', label: 'Student Approvals', icon: CheckCircle },
+  { href: '/add-events', label: 'Add Events', icon: CalendarPlus },
   { href: '/analytics', label: 'Analytics & Reports', icon: BarChart3 },
   { href: '/portfolios', label: 'Student Portfolios', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },
