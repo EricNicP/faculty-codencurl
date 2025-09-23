@@ -33,7 +33,7 @@ export type Student = {
   portfolio: {
     activities: Activity[];
     summary: string;
-
+    awardedBadges?: AwardedBadge[];
   };
 };
 
@@ -43,4 +43,11 @@ export type Badge = {
     name: string;
     description: string;
     icon: "Star" | "Award" | "Trophy";
+};
+
+export type AwardedBadge = {
+    id: string;
+    badge: Badge;
+    studentId: string;
+    awardedAt: string;
 };

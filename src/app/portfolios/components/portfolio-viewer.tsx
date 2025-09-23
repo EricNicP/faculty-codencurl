@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Download, FileText, CheckCircle, Loader2, User, ChevronRight } from "lucide-react";
+import { Search, Download, FileText, CheckCircle, User, ChevronRight, Award as AwardIcon } from "lucide-react";
 import type { Student } from "@/lib/types";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
@@ -14,6 +14,9 @@ import { useStudents } from "@/hooks/useStudents";
 import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { iconMap } from "@/app/gamification/page";
+import { db } from "@/lib/firebase";
+import { collection, query, where, getDocs } from "firebase/firestore";
 
 export default function PortfolioViewer() {
   const router = useRouter();
@@ -84,9 +87,20 @@ export default function PortfolioViewer() {
   useEffect(() => {
     if (selectedStudent) {
       const studentActivities = activities.filter(a => a.student.id === selectedStudent.id);
-      setSelectedStudent(prev => prev ? { ...prev, portfolio: { ...prev.portfolio, activities: studentActivities } } : null);
+      
+      const fetchAwardedBadges = async () => {
+        const badgesQuery = query(collection(db, "awarded_badges"), where("studentId", "==", selectedStudent.id));
+        const querySnapshot = await getDocs(badgesQuery);
+        const awardedBadges: any[] = [];
+        querySnapshot.forEach(doc => {
+          awardedBadges.push({ id: doc.id, ...doc.data() });
+        });
+        setSelectedStudent(prev => prev ? { ...prev, portfolio: { ...prev.portfolio, activities: studentActivities, awardedBadges } } : null);
+      }
+      
+      fetchAwardedBadges();
     }
-  }, [activities, selectedStudent]);
+  }, [activities, selectedStudent, db]);
   
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -188,33 +202,56 @@ export default function PortfolioViewer() {
               Download PDF
             </Button>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Portfolio Summary</h3>
-              <p className="text-muted-foreground">{selectedStudent.portfolio.summary}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Verified Activities</h3>
-              <ul className="space-y-3">
-                {selectedStudent.portfolio.activities.map((activity) => (
-                  <li key={activity.id} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 mt-1">
-                        {activity.status === "Approved" ? (
-                            <CheckCircle className="h-5 w-5 text-blue-500" />
-                        ) : (
-                            <FileText className="h-5 w-5 text-muted-foreground" />
-                        )}
+          <CardContent className="grid gap-6 md:grid-cols-3">
+              <div className="md:col-span-2 space-y-6">
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Portfolio Summary</h3>
+                  <p className="text-muted-foreground">{selectedStudent.portfolio.summary}</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Verified Activities</h3>
+                  <ul className="space-y-3">
+                    {selectedStudent.portfolio.activities.map((activity) => (
+                      <li key={activity.id} className="flex items-start gap-3">
+                        <div className="flex-shrink-0 mt-1">
+                            {activity.status === "Approved" ? (
+                                <CheckCircle className="h-5 w-5 text-blue-500" />
+                            ) : (
+                                <FileText className="h-5 w-5 text-muted-foreground" />
+                            )}
+                        </div>
+                        <div>
+                          <p className="font-medium">{activity.activityTitle}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {activity.category} - {activity.date}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="md:col-span-1">
+                 <h3 className="font-semibold text-lg mb-2">Awarded Badges</h3>
+                  {selectedStudent.portfolio.awardedBadges && selectedStudent.portfolio.awardedBadges.length > 0 ? (
+                    <ul className="space-y-3">
+                      {selectedStudent.portfolio.awardedBadges.map(awarded => (
+                        <li key={awarded.id} className="flex items-center gap-3 rounded-lg border p-3">
+                            {iconMap[awarded.badge.icon as keyof typeof iconMap]}
+                          <div>
+                            <p className="font-semibold">{awarded.badge.name}</p>
+                            <p className="text-xs text-muted-foreground">Awarded on {new Date(awarded.awardedAt).toLocaleDateString()}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="text-center py-10 border rounded-lg">
+                        <AwardIcon className="mx-auto h-10 w-10 text-muted-foreground" />
+                        <p className="mt-2 text-sm text-muted-foreground">No badges awarded yet.</p>
                     </div>
-                    <div>
-                      <p className="font-medium">{activity.activityTitle}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {activity.category} - {activity.date}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  )}
+              </div>
           </CardContent>
         </Card>
       ) : !isLoading && (
