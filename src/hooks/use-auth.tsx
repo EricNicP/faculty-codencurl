@@ -56,6 +56,12 @@ export const useAuth = () => {
   
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
+    // Explicitly setting the auth domain for the provider.
+    // This can help resolve issues in specific hosting environments.
+    provider.setCustomParameters({
+      'auth_domain': 'studio-4085586342-b0a88.firebaseapp.com'
+    });
+    
     const userCredential = await signInWithPopup(auth, provider);
     const user = userCredential.user;
 
