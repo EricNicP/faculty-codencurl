@@ -25,14 +25,18 @@
     --ring: 30 76% 60%; /* Brown */
     --radius: 0.75rem;
 
+    /* Custom Header/Footer colors */
+    --header-background: 350 100% 98%;
+    --header-foreground: 350 15% 25%;
+
     /* Custom Sidebar colors */
-    --sidebar-background: 30 50% 98%;
-    --sidebar-foreground: 30 15% 25%;
+    --sidebar-background: 30 30% 25%;
+    --sidebar-foreground: 30 15% 95%;
     --sidebar-primary: 30 76% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 30 70% 92%;
-    --sidebar-accent-foreground: 30 15% 15%;
-    --sidebar-border: 30 60% 88%;
+    --sidebar-accent: 30 30% 35%;
+    --sidebar-accent-foreground: 30 15% 98%;
+    --sidebar-border: 30 30% 30%;
     --sidebar-ring: 30 76% 60%;
   }
 
@@ -56,6 +60,10 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 30 76% 60%;
+
+    /* Custom Header/Footer colors for dark theme */
+    --header-background: 350 20% 12%;
+    --header-foreground: 350 10% 85%;
 
     /* Custom Sidebar colors for dark theme */
     --sidebar-background: 30 10% 15%;
