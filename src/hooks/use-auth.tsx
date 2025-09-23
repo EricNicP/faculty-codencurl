@@ -8,8 +8,9 @@ import {
   signOut,
   updateProfile
 } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
+import { doc, setDoc } from 'firebase/firestore';
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
@@ -20,11 +21,19 @@ export const useAuth = () => {
 
   const signup = async (email: string, password: string, firstName: string, lastName: string, age: number, gender: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    if (userCredential.user) {
+    const user = userCredential.user;
+    if (user) {
       const displayName = `${firstName} ${lastName}`.trim();
-      await updateProfile(userCredential.user, { displayName });
-      // In a real app, you'd save age and gender to a database like Firestore
-      console.log(`User ${userCredential.user.uid} signed up with age: ${age} and gender: ${gender}`);
+      await updateProfile(user, { displayName });
+      
+      // Store additional user info in Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        firstName,
+        lastName,
+        email: user.email,
+        age,
+        gender,
+      });
     }
     return userCredential;
   };
@@ -39,4 +48,3 @@ export const useAuth = () => {
 
   return { ...context, signup, login, logout };
 };
-
