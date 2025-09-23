@@ -27,7 +27,7 @@ export const useAuth = () => {
       await updateProfile(user, { displayName });
       
       // Store additional user info in Firestore
-      await setDoc(doc(db, "users", user.uid), {
+      await setDoc(doc(db, "admins", user.uid), {
         firstName,
         lastName,
         email: user.email,
