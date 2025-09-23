@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { Skeleton } from "@/components/ui/skeleton";
+import SeedDatabase from "./components/seed-database";
 
 export default function SettingsPage() {
   const { user, loading, updateUserProfile } = useAuth();
@@ -145,7 +146,8 @@ export default function SettingsPage() {
           <Button onClick={handleSavePreferences}>Save Preferences</Button>
         </CardContent>
       </Card>
+
+      <SeedDatabase />
     </div>
   );
 }
-
