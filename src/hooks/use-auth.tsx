@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
@@ -10,6 +10,8 @@ import {
   updateEmail,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
 } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
@@ -28,7 +30,41 @@ export const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   
-  const { user } = context;
+  const { user, loading } = context;
+
+  // Handle the result of the redirect sign-in
+  useEffect(() => {
+    if (!loading && !user) {
+      getRedirectResult(auth)
+        .then(async (userCredential) => {
+          if (userCredential && userCredential.user) {
+            const user = userCredential.user;
+            const userDocRef = doc(db, 'admins', user.uid);
+            const userDoc = await getDoc(userDocRef);
+
+            if (!userDoc.exists()) {
+              const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
+              const lastName = lastNameParts.join(' ');
+              
+              await setDoc(userDocRef, {
+                uid: user.uid,
+                firstName: firstName || 'New',
+                lastName: lastName || 'User',
+                email: user.email,
+                createdAt: serverTimestamp(),
+              });
+            }
+          }
+        })
+        .catch((error) => {
+          // Errors can happen if the user cancels, etc.
+          // We can log them but typically don't need to show a user-facing error
+          // unless it's a pattern.
+          console.error("Redirect Sign-In Error:", error);
+        });
+    }
+  }, [loading, user]);
+
 
   const signup = async (email: string, password: string, firstName: string, lastName: string, age: number, gender: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -55,35 +91,8 @@ export const useAuth = () => {
   };
   
   const signInWithGoogle = async () => {
-    try {
-      const provider = new GoogleAuthProvider();
-      const userCredential = await signInWithPopup(auth, provider);
-      const user = userCredential.user;
-
-      // Check if user already exists in Firestore
-      const userDocRef = doc(db, 'admins', user.uid);
-      const userDoc = await getDoc(userDocRef);
-
-      if (!userDoc.exists()) {
-        // New user, create a document in 'admins'
-        const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
-        const lastName = lastNameParts.join(' ');
-        
-        await setDoc(userDocRef, {
-          uid: user.uid,
-          firstName: firstName || 'New',
-          lastName: lastName || 'User',
-          email: user.email,
-          createdAt: serverTimestamp(),
-        });
-      }
-      return userCredential;
-    } catch (error: any) {
-      // This will now catch any error from the popup or Firestore and throw it
-      console.error("Google Sign-In Error:", error);
-      // Re-throw the error so the calling component can handle it (e.g., show a toast)
-      throw new Error(error.message || "An unknown error occurred during Google sign-in.");
-    }
+    const provider = new GoogleAuthProvider();
+    await signInWithRedirect(auth, provider);
   };
 
   const logout = () => {
