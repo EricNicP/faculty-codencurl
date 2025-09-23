@@ -7,11 +7,13 @@ import {
   signInWithEmailAndPassword, 
   signOut,
   updateProfile,
-  updateEmail
+  updateEmail,
+  GoogleAuthProvider,
+  signInWithPopup,
 } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
-import { doc, setDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, updateDoc, getDoc } from 'firebase/firestore';
 
 interface UserProfileData {
   firstName: string;
@@ -51,6 +53,31 @@ export const useAuth = () => {
   const login = (email: string, password: string) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
+  
+  const signInWithGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    const userCredential = await signInWithPopup(auth, provider);
+    const user = userCredential.user;
+
+    // Check if user already exists in Firestore
+    const userDocRef = doc(db, 'admins', user.uid);
+    const userDoc = await getDoc(userDocRef);
+
+    if (!userDoc.exists()) {
+      // New user, create a document in 'admins'
+      const [firstName, ...lastNameParts] = user.displayName?.split(' ') || ['', ''];
+      const lastName = lastNameParts.join(' ');
+      
+      await setDoc(userDocRef, {
+        uid: user.uid,
+        firstName,
+        lastName,
+        email: user.email,
+        createdAt: serverTimestamp(),
+      });
+    }
+    return userCredential;
+  };
 
   const logout = () => {
     return signOut(auth);
@@ -81,5 +108,5 @@ export const useAuth = () => {
     });
   };
 
-  return { ...context, signup, login, logout, updateUserProfile };
+  return { ...context, signup, login, logout, updateUserProfile, signInWithGoogle };
 };
