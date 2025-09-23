@@ -1,4 +1,6 @@
 
+"use client";
+
 import {
   Avatar,
   AvatarFallback,
@@ -16,8 +18,18 @@ import {
 } from "@/components/ui/dropdown-menu"
 import Image from "next/image"
 import Link from "next/link"
+import { useAuth } from "@/hooks/use-auth"
+import { useRouter } from "next/navigation"
 
 export default function UserNav() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logout();
+    router.push('/login');
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -31,16 +43,16 @@ export default function UserNav() {
               className="rounded-full"
               data-ai-hint="teacher portrait" 
             />
-            <AvatarFallback>ER</AvatarFallback>
+            <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Dr. Evelyn Reed</p>
+            <p className="text-sm font-medium leading-none">{user?.displayName || "User"}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              e.reed@university.edu
+              {user?.email || "No email"}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -58,7 +70,7 @@ export default function UserNav() {
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
