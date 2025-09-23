@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -16,12 +17,43 @@ import AnalyticsTable from "@/components/analytics/analytics-table";
 import { Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { Activity } from "@/lib/types";
+import { useActivities } from "@/hooks/useActivities";
+import { convertToCsv, downloadCsv } from "@/lib/csv-utils";
+
 
 export default function AnalyticsPage() {
   const [activityType, setActivityType] = useState<string>("all");
   const { toast } = useToast();
+  const { activities } = useActivities();
+
+  const filteredActivities = useMemo(() => {
+    if (activityType === "all") {
+      return activities;
+    }
+    return activities.filter((activity) => activity.category === activityType);
+  }, [activities, activityType]);
 
   const handleDownload = () => {
+    if (filteredActivities.length === 0) {
+      toast({
+        title: "No Data to Export",
+        description: "There are no activities matching the current filter.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const dataForCsv = filteredActivities.map(activity => ({
+      studentName: activity.student.name,
+      activityTitle: activity.activityTitle,
+      category: activity.category,
+      date: activity.date,
+      status: activity.status,
+    }));
+    
+    const csvData = convertToCsv(dataForCsv);
+    downloadCsv(csvData, `analytics-report-${activityType}.csv`);
+
     toast({
       title: "Report Downloaded",
       description: "Your analytics report has been successfully downloaded.",

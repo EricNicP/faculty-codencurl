@@ -9,23 +9,21 @@ import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import UserNav from './user-nav';
 import { useToast } from "@/hooks/use-toast";
+import Notifications from './notifications';
+import { useActivities } from '@/hooks/useActivities';
 
 export default function AppHeader() {
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
   const { toast } = useToast();
+  const { activities } = useActivities();
+  
+  const pendingActivities = activities.filter(a => a.status === 'Pending');
 
   const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchQuery.trim()) {
       router.push(`/portfolios?q=${encodeURIComponent(searchQuery.trim())}`);
     }
-  };
-
-  const handleNotificationClick = () => {
-    toast({
-      title: "No New Notifications",
-      description: "You're all caught up!",
-    });
   };
 
   return (
@@ -42,13 +40,9 @@ export default function AppHeader() {
           onKeyDown={handleSearch}
         />
       </div>
-      <div className="relative">
-        <Button variant="ghost" size="icon" className="rounded-full" onClick={handleNotificationClick}>
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Toggle notifications</span>
-        </Button>
-        <span className="absolute right-2 top-2 block h-2 w-2 rounded-full bg-red-500" />
-      </div>
+      
+      <Notifications pendingActivities={pendingActivities} />
+
       <UserNav />
     </header>
   );
