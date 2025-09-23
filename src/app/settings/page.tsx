@@ -1,28 +1,88 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SettingsPage() {
+  const { user, loading, updateUserProfile } = useAuth();
   const { toast } = useToast();
+  
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
-  const handleSaveChanges = () => {
-    toast({
-      title: "Profile Updated",
-      description: "Your profile information has been saved.",
-    });
+  useEffect(() => {
+    if (user) {
+      const nameParts = user.displayName?.split(" ") || ["", ""];
+      setFirstName(nameParts[0] || "");
+      setLastName(nameParts.slice(1).join(" ") || "");
+      setEmail(user.email || "");
+    }
+  }, [user]);
+
+  const handleSaveChanges = async () => {
+    if (!user) return;
+    setIsSaving(true);
+    try {
+      await updateUserProfile({
+        firstName,
+        lastName,
+        email,
+      });
+      toast({
+        title: "Profile Updated",
+        description: "Your profile information has been successfully saved.",
+      });
+    } catch (error) {
+      toast({
+        title: "Update Failed",
+        description: "Could not save your profile. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
-
+  
   const handleSavePreferences = () => {
     toast({
       title: "Preferences Saved",
       description: "Your notification settings have been updated.",
     });
   };
+
+  if (loading) {
+    return (
+        <div className="space-y-8">
+            <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+            <Card className="max-w-2xl rounded-2xl border shadow-lg">
+                <CardHeader>
+                    <CardTitle><Skeleton className="h-7 w-24" /></CardTitle>
+                    <CardDescription><Skeleton className="h-4 w-48" /></CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="name">Name</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <Skeleton className="h-10 w-28" />
+                </CardContent>
+            </Card>
+        </div>
+    )
+  }
 
   return (
     <div className="space-y-8">
@@ -33,15 +93,39 @@ export default function SettingsPage() {
           <CardDescription>Manage your account settings.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" defaultValue="Dr. Evelyn Reed" />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="first-name">First Name</Label>
+              <Input 
+                id="first-name" 
+                value={firstName} 
+                onChange={(e) => setFirstName(e.target.value)}
+                disabled={isSaving}
+              />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="last-name">Last Name</Label>
+              <Input 
+                id="last-name" 
+                value={lastName} 
+                onChange={(e) => setLastName(e.target.value)}
+                disabled={isSaving}
+              />
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" defaultValue="e.reed@university.edu" />
+            <Input 
+                id="email" 
+                type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isSaving}
+             />
           </div>
-          <Button onClick={handleSaveChanges}>Save Changes</Button>
+          <Button onClick={handleSaveChanges} disabled={isSaving}>
+            {isSaving ? "Saving..." : "Save Changes"}
+            </Button>
         </CardContent>
       </Card>
        <Card className="max-w-2xl rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
@@ -64,3 +148,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+
