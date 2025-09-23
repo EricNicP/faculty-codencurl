@@ -1,3 +1,4 @@
+
 export type Activity = {
   id: string;
   student: {
@@ -27,6 +28,8 @@ export type Student = {
   name: string;
   avatarUrl: string;
   email: string;
+  department: string;
+  year: number;
   portfolio: {
     activities: Activity[];
     summary: string;

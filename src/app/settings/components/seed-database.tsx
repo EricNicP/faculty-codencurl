@@ -17,6 +17,8 @@ const studentsData = [
     email: "alex.j@example.com",
     avatarUrl: "https://picsum.photos/seed/3/40/40",
     summary: "Proactive and engaged student with a strong interest in technology and leadership roles. Consistently participates in workshops and seminars to build skills.",
+    department: "Computer Science",
+    year: 3,
   },
   {
     id: "student-2",
@@ -24,6 +26,8 @@ const studentsData = [
     email: "maria.g@example.com",
     avatarUrl: "https://picsum.photos/seed/4/40/40",
     summary: "Creative student passionate about social causes and community service. Actively seeks out volunteering opportunities and has a good academic record.",
+    department: "Social Work",
+    year: 2,
   },
   {
     id: "student-3",
@@ -31,6 +35,8 @@ const studentsData = [
     email: "chen.w@example.com",
     avatarUrl: "https://picsum.photos/seed/5/40/40",
     summary: "Detail-oriented and analytical student with a focus on research and certifications. Strong academic performer with an interest in data science.",
+    department: "Data Science",
+    year: 4,
   },
   {
     id: "student-4",
@@ -38,6 +44,8 @@ const studentsData = [
     email: "ben.c@example.com",
     avatarUrl: "https://picsum.photos/seed/6/40/40",
     summary: "Ambitious student with a keen interest in entrepreneurship and business. Actively participates in internships and networking events.",
+    department: "Business Administration",
+    year: 3,
   },
   {
     id: "student-5",
@@ -45,6 +53,8 @@ const studentsData = [
     email: "priya.p@example.com",
     avatarUrl: "https://picsum.photos/seed/7/40/40",
     summary: "Dedicated student with a passion for software development. Focuses on certifications and workshops to enhance technical skills.",
+    department: "Computer Science",
+    year: 4,
   },
 ];
 
@@ -97,6 +107,8 @@ export default function SeedDatabase() {
             name: student.name,
             email: student.email,
             avatarUrl: student.avatarUrl,
+            department: student.department,
+            year: student.year,
             portfolio: {
                 summary: student.summary,
                 activities: []
