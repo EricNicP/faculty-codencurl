@@ -12,21 +12,24 @@ import {
 } from "@/components/ui/table";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { allActivities } from "@/lib/data";
 import type { Activity } from "@/lib/types";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useActivities } from "@/hooks/useActivities";
+import { Skeleton } from "../ui/skeleton";
 
 type AnalyticsTableProps = {
   filter: string;
 };
 
 export default function AnalyticsTable({ filter }: AnalyticsTableProps) {
+  const { activities, loading } = useActivities();
+
   const filteredActivities = useMemo(() => {
     if (filter === 'all') {
-      return allActivities;
+      return activities;
     }
-    return allActivities.filter(activity => activity.category === filter);
-  }, [filter]);
+    return activities.filter(activity => activity.category === filter);
+  }, [activities, filter]);
 
   const getStatusVariant = (status: Activity["status"]) => {
     switch (status) {
@@ -57,8 +60,14 @@ export default function AnalyticsTable({ filter }: AnalyticsTableProps) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredActivities.map((activity) => (
-                <TableRow key={activity.activityTitle + activity.student.name}>
+              {loading && Array.from({length: 10}).map((_, i) => (
+                <TableRow key={`skeleton-${i}`}>
+                    <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                    <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                </TableRow>
+              ))}
+              {!loading && filteredActivities.map((activity) => (
+                <TableRow key={activity.id}>
                   <TableCell>
                     <div className="font-medium">{activity.student.name}</div>
                     <div className="text-sm text-muted-foreground">{activity.activityTitle}</div>

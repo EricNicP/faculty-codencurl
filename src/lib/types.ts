@@ -1,8 +1,11 @@
 export type Activity = {
+  id: string;
   student: {
+    id: string;
     name: string;
     avatarUrl: string;
   };
+  adminId: string;
   activityTitle: string;
   category:
     | "Seminar"
@@ -20,6 +23,7 @@ export type Activity = {
 
 export type Student = {
   id: string;
+  adminId: string;
   name: string;
   avatarUrl: string;
   email: string;

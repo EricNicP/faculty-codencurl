@@ -10,7 +10,7 @@ import {
 } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
@@ -28,11 +28,13 @@ export const useAuth = () => {
       
       // Store additional user info in Firestore
       await setDoc(doc(db, "admins", user.uid), {
+        uid: user.uid,
         firstName,
         lastName,
         email: user.email,
         age,
         gender,
+        createdAt: serverTimestamp(),
       });
     }
     return userCredential;

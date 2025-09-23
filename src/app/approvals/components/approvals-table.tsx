@@ -21,11 +21,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
-import { allActivities } from "@/lib/data";
 import type { Activity } from "@/lib/types";
 import { MoreHorizontal, Check, X, FileText, Lightbulb } from "lucide-react";
 import AiRecommendationDialog from "./ai-recommendation-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useActivities } from "@/hooks/useActivities";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type ApprovalsTableProps = {
   categoryFilter: string;
@@ -33,7 +34,7 @@ type ApprovalsTableProps = {
 };
 
 export default function ApprovalsTable({ categoryFilter, statusFilter }: ApprovalsTableProps) {
-  const [activities, setActivities] = useState<Activity[]>(allActivities);
+  const { activities, loading, updateActivityStatus } = useActivities();
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
   const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
@@ -46,12 +47,14 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
     });
   }, [activities, categoryFilter, statusFilter]);
 
-  const handleStatusChange = (activityTitle: string, newStatus: Activity["status"]) => {
-    setActivities(
-      activities.map((act) =>
-        act.activityTitle === activityTitle ? { ...act, status: newStatus } : act
-      )
-    );
+  const handleStatusChange = (activityId: string, newStatus: Activity["status"]) => {
+    if (newStatus === 'Approved' || newStatus === 'Rejected') {
+      updateActivityStatus(activityId, newStatus);
+      toast({
+        title: `Activity ${newStatus}`,
+        description: `The activity has been successfully ${newStatus.toLowerCase()}.`,
+      });
+    }
   };
   
   const handleAiRecommendationClick = (activity: Activity) => {
@@ -95,8 +98,18 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredActivities.map((activity) => (
-              <TableRow key={activity.activityTitle}>
+            {loading && Array.from({length: 5}).map((_, i) => (
+                <TableRow key={`skeleton-${i}`}>
+                    <TableCell><Skeleton className="h-10 w-32" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                    <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                    <TableCell className="text-right"><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+            ))}
+            {!loading && filteredActivities.map((activity) => (
+              <TableRow key={activity.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Image
@@ -128,10 +141,10 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => handleStatusChange(activity.activityTitle, "Approved")}>
+                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Approved")}>
                         <Check className="mr-2 h-4 w-4" /> Approve
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleStatusChange(activity.activityTitle, "Rejected")}>
+                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Rejected")}>
                         <X className="mr-2 h-4 w-4" /> Reject
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={handleViewProof}>
