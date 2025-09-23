@@ -55,28 +55,35 @@ export const useAuth = () => {
   };
   
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    const userCredential = await signInWithPopup(auth, provider);
-    const user = userCredential.user;
+    try {
+      const provider = new GoogleAuthProvider();
+      const userCredential = await signInWithPopup(auth, provider);
+      const user = userCredential.user;
 
-    // Check if user already exists in Firestore
-    const userDocRef = doc(db, 'admins', user.uid);
-    const userDoc = await getDoc(userDocRef);
+      // Check if user already exists in Firestore
+      const userDocRef = doc(db, 'admins', user.uid);
+      const userDoc = await getDoc(userDocRef);
 
-    if (!userDoc.exists()) {
-      // New user, create a document in 'admins'
-      const [firstName, ...lastNameParts] = user.displayName?.split(' ') || ['', ''];
-      const lastName = lastNameParts.join(' ');
-      
-      await setDoc(userDocRef, {
-        uid: user.uid,
-        firstName,
-        lastName,
-        email: user.email,
-        createdAt: serverTimestamp(),
-      });
+      if (!userDoc.exists()) {
+        // New user, create a document in 'admins'
+        const [firstName, ...lastNameParts] = (user.displayName || '').split(' ');
+        const lastName = lastNameParts.join(' ');
+        
+        await setDoc(userDocRef, {
+          uid: user.uid,
+          firstName: firstName || 'New',
+          lastName: lastName || 'User',
+          email: user.email,
+          createdAt: serverTimestamp(),
+        });
+      }
+      return userCredential;
+    } catch (error: any) {
+      // This will now catch any error from the popup or Firestore and throw it
+      console.error("Google Sign-In Error:", error);
+      // Re-throw the error so the calling component can handle it (e.g., show a toast)
+      throw new Error(error.message || "An unknown error occurred during Google sign-in.");
     }
-    return userCredential;
   };
 
   const logout = () => {
