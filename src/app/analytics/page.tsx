@@ -58,21 +58,12 @@ export default function AnalyticsPage() {
       const semesters = Object.keys(studentGpa).filter(k => k.startsWith('sem-'));
       const currentSemester = semesters.length > 0 ? Math.max(...semesters.map(s => parseInt(s.split('-')[1]))) : 'N/A';
 
-      // Placeholder data for fields not in the database
-      const categoryOptions = ['General', 'SC', 'ST', 'OBC', 'EWS'];
-      const studentCategory = categoryOptions[Math.floor(Math.random() * categoryOptions.length)];
-      const dept = "Computer Science";
-      const year = "Third Year";
-
       return {
         "Student ID": student.id,
-        "Category": studentCategory,
         "Attendance (%)": studentAttendance.avg_percentage || 'N/A',
-        "current semester": currentSemester,
+        "Current Semester": currentSemester,
         "CGPA": studentGpa.gpa || 'N/A',
         "Academic Achievements": academicAchievements || 'None',
-        "dept": dept,
-        "year": year
       };
     });
     
