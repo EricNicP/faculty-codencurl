@@ -33,7 +33,7 @@ export type Student = {
 export type Badge = {
     id: string;
     adminId: string;
-    name: string;
+    name:string;
     description: string;
     icon: "Star" | "Award" | "Trophy";
 };

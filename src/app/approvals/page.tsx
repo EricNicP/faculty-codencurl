@@ -41,7 +41,7 @@ export default function ApprovalsPage() {
               <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
               <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
               <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
-              <SelectItem value="Community services don">Community services don</SelectItem>
+              <SelectItem value="Community services done">Community services done</SelectItem>
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>

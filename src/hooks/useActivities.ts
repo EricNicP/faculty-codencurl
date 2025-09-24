@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { rtdb } from '@/lib/firebase';
 import { ref, onValue, update, get } from 'firebase/database';
-import type { Activity, Student } from '@/lib/types';
+import type { Activity } from '@/lib/types';
 import { useAuth } from './use-auth';
 
 export function useActivities() {
@@ -20,7 +20,7 @@ export function useActivities() {
     };
 
     setLoading(true);
-    const activitiesRef = ref(rtdb, `events`);
+    const activitiesRef = ref(rtdb, `participated_events`);
     const usersRef = ref(rtdb, 'users');
 
     const unsubscribe = onValue(activitiesRef, async (snapshot) => {
@@ -34,7 +34,7 @@ export function useActivities() {
               const activity = data[id];
               // Ensure activity and activity.uid exist before processing
               if (activity && activity.uid) {
-                const studentData = usersData[activity.uid] || { fullName: 'Unknown Student', email: 'Unknown email' };
+                const studentData = Object.values(usersData).find((u: any) => u.email === activity.email) || { fullName: 'Unknown Student', email: 'Unknown email' };
                 
                 activitiesData.push({ 
                   id, 
