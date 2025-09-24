@@ -6,7 +6,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { rtdb } from "@/lib/firebase";
-import { ref, push, serverTimestamp } from "firebase/database";
+import { ref, push, set } from "firebase/database";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,14 +38,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { CalendarIcon, Loader2, Users } from "lucide-react";
+import { CalendarIcon, Loader2 } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { Student } from "@/lib/types";
 import { useStudents } from "@/hooks/useStudents";
-import Image from "next/image";
+import EventsList from "./components/events-list";
 
 const eventSchema = z.object({
   type: z.string().min(1, "Category is required"),
@@ -61,7 +61,6 @@ export default function AddEventsPage() {
   const { toast } = useToast();
   const { students } = useStudents();
   const [isLoading, setIsLoading] = useState(false);
-  const [matchedStudents, setMatchedStudents] = useState<Student[]>([]);
 
   const form = useForm<z.infer<typeof eventSchema>>({
     resolver: zodResolver(eventSchema),
@@ -74,7 +73,7 @@ export default function AddEventsPage() {
     },
   });
 
-  const findInterestedStudents = (eventKeywords: string[]) => {
+  const findAndSaveInterestedStudents = async (eventKeywords: string[], eventId: string) => {
     const matched: Student[] = [];
     const lowerCaseKeywords = eventKeywords.map(k => k.toLowerCase().trim());
 
@@ -89,7 +88,21 @@ export default function AddEventsPage() {
       }
     });
 
-    setMatchedStudents(matched);
+    if (matched.length > 0) {
+      const studentIds = matched.map(s => s.id);
+      const eventInterestsRef = ref(rtdb, `event_interests/${eventId}`);
+      await set(eventInterestsRef, studentIds);
+
+      toast({
+        title: "Students Matched",
+        description: `${matched.length} interested students found and saved for this event.`,
+      });
+    } else {
+        toast({
+            title: "No Matches Found",
+            description: "No students were found with interests matching this event's keywords.",
+        });
+    }
   };
 
 
@@ -104,16 +117,22 @@ export default function AddEventsPage() {
     }
 
     setIsLoading(true);
-    setMatchedStudents([]);
     try {
       const eventsRef = ref(rtdb, `events`);
+      const newEventRef = push(eventsRef);
+      const eventId = newEventRef.key;
+      
+      if (!eventId) {
+        throw new Error("Failed to generate a unique event ID.");
+      }
+      
       const eventKeywords = values.keywords.split(',').map(k => k.trim());
       
-      await push(eventsRef, {
+      await set(newEventRef, {
         ...values,
         date: format(values.date, "yyyy-MM-dd"),
         keywords: eventKeywords,
-        image: "" // Image field is in the structure, but we don't have an upload mechanism
+        image: ""
       });
 
       toast({
@@ -121,7 +140,7 @@ export default function AddEventsPage() {
         description: "The event has been successfully added.",
       });
 
-      findInterestedStudents(eventKeywords);
+      await findAndSaveInterestedStudents(eventKeywords, eventId);
       form.reset();
     } catch (error) {
       console.error("Error adding event: ", error);
@@ -137,9 +156,12 @@ export default function AddEventsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold tracking-tight">Add New Event</h1>
-      <div className="grid gap-8 md:grid-cols-2">
-        <Card className="max-w-2xl rounded-2xl border shadow-lg">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Add New Event</h1>
+        <p className="text-muted-foreground">Create events and see which students are likely to be interested.</p>
+      </div>
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <Card className="max-w-2xl rounded-2xl border shadow-lg lg:col-span-1">
           <CardHeader>
             <CardTitle>Event Details</CardTitle>
             <CardDescription>
@@ -288,48 +310,10 @@ export default function AddEventsPage() {
             </Form>
           </CardContent>
         </Card>
-
-        {matchedStudents.length > 0 && (
-          <Card className="rounded-2xl border shadow-lg">
-            <CardHeader>
-              <CardTitle>Interested Students</CardTitle>
-              <CardDescription>
-                These students may be interested in this event based on their profiles.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-4">
-                {matchedStudents.map(student => (
-                  <li key={student.id} className="flex items-center gap-4">
-                    <Image
-                      src={student.avatarUrl}
-                      width={40}
-                      height={40}
-                      alt={student.name}
-                      className="rounded-full"
-                      data-ai-hint="student avatar"
-                    />
-                    <div>
-                      <p className="font-medium">{student.name}</p>
-                      <p className="text-sm text-muted-foreground">{student.email}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        )}
-        {matchedStudents.length === 0 && !isLoading && form.formState.isSubmitSuccessful && (
-           <Card className="rounded-2xl border shadow-lg">
-            <CardHeader>
-              <CardTitle>Interested Students</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center h-64 text-center">
-                <Users className="w-12 h-12 text-muted-foreground" />
-                <p className="mt-4 text-muted-foreground">No students found with matching interests for this event.</p>
-            </CardContent>
-           </Card>
-        )}
+        
+        <div className="lg:col-span-2">
+            <EventsList />
+        </div>
       </div>
     </div>
   );
