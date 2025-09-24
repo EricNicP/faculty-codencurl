@@ -3,80 +3,102 @@
 
 import { useState } from "react";
 import { rtdb } from "@/lib/firebase";
-import { ref, set, serverTimestamp } from "firebase/database";
+import { ref, set } from "firebase/database";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 
-const studentsData = [
-  {
-    id: "student-1",
-    name: "Alex Johnson",
-    email: "alex.j@example.com",
-    avatarUrl: "https://picsum.photos/seed/3/40/40",
-    summary: "Proactive and engaged student with a strong interest in technology and leadership roles. Consistently participates in workshops and seminars to build skills.",
-    department: "Computer Science",
-    year: 3,
+// New data structure provided by user
+const dbData = {
+  "events": {
+    "-O_qtY4J148vLP32fr5P": {
+      "description": "A workshop on AI and Machine Learning.",
+      "image": "",
+      "keywords": [ "AI", "ML" ],
+      "noOfAttendees": 3,
+      "title": "AI Workshop 2025",
+      "type": "Conferences and workshops attended"
+    }
   },
-  {
-    id: "student-2",
-    name: "Maria Garcia",
-    email: "maria.g@example.com",
-    avatarUrl: "https://picsum.photos/seed/4/40/40",
-    summary: "Creative student passionate about social causes and community service. Actively seeks out volunteering opportunities and has a good academic record.",
-    department: "Social Work",
-    year: 2,
+  "participated_events": {
+    "-O_quwOqHMZo4lwVUQn_": {
+      "date": "2025-09-24",
+      "description": "A workshop on AI and Machine Learning.",
+      "image": "",
+      "keywords": [ "AI", "ML" ],
+      "status": "Verified",
+      "title": "AI Workshop 2025",
+      "type": "Conferences and workshops attended",
+      "uid": "NUxHmVwkAghPP9nGKBbqYDJUD6k1"
+    },
+    "-O_rqO8XD-EygP05V3EM": {
+      "date": "2025-09-09",
+      "description": "cds",
+      "image": "",
+      "keywords": [ "csd" ],
+      "status": "Not-Verified",
+      "title": "xyz",
+      "type": "Conferences and workshops attended",
+      "uid": "NUxHmVwkAghPP9nGKBbqYDJUD6k1"
+    }
   },
-  {
-    id: "student-3",
-    name: "Chen Wei",
-    email: "chen.w@example.com",
-    avatarUrl: "https://picsum.photos/seed/5/40/40",
-    summary: "Detail-oriented and analytical student with a focus on research and certifications. Strong academic performer with an interest in data science.",
-    department: "Data Science",
-    year: 4,
+  "users": {
+    "DILh67zpVAbhChmohSB9zD83mNW2": {
+      "email": "xyz@gmail.com",
+      "fullName": "xyz",
+      "interests": [ "AI Ml" ],
+      "phone": "1234567899"
+    },
+    "NUxHmVwkAghPP9nGKBbqYDJUD6k1": {
+      "email": "abc@gmail.com",
+      "fullName": "abc",
+      "interests": [ "AI", "ML", "Web Tech" ],
+      "phone": "1234567899"
+    },
+    "bfTp6HMoOddlFvmrGhEUxaADdG02": {
+      "email": "raj@gmail.com",
+      "fullName": "raj",
+      "interests": [ "AIML", "Web3", "Blockchain" ],
+      "phone": "1234567899"
+    }
   },
-  {
-    id: "student-4",
-    name: "Ben Carter",
-    email: "ben.c@example.com",
-    avatarUrl: "https://picsum.photos/seed/6/40/40",
-    summary: "Ambitious student with a keen interest in entrepreneurship and business. Actively participates in internships and networking events.",
-    department: "Business Administration",
-    year: 3,
-  },
-  {
-    id: "student-5",
-    name: "Priya Patel",
-    email: "priya.p@example.com",
-    avatarUrl: "https://picsum.photos/seed/7/40/40",
-    summary: "Dedicated student with a passion for software development. Focuses on certifications and workshops to enhance technical skills.",
-    department: "Computer Science",
-    year: 4,
-  },
-];
-
-const activitiesData = [
-    // Alex Johnson's Activities
-    { id: "activity-1", studentId: "student-1", studentName: "Alex Johnson", studentAvatar: "https://picsum.photos/seed/3/40/40", activityTitle: "AI & Machine Learning Workshop", category: "Workshop", status: "Approved", date: "2023-11-15" },
-    { id: "activity-2", studentId: "student-1", studentName: "Alex Johnson", studentAvatar: "https://picsum.photos/seed/3/40/40", activityTitle: "Summer Tech Internship", category: "Internship", status: "Pending", date: "2023-12-01" },
-
-    // Maria Garcia's Activities
-    { id: "activity-3", studentId: "student-2", studentName: "Maria Garcia", studentAvatar: "https://picsum.photos/seed/4/40/40", activityTitle: "Community Cleanup Drive", category: "Volunteering", status: "Approved", date: "2023-10-20" },
-    { id: "activity-4", studentId: "student-2", studentName: "Maria Garcia", studentAvatar: "https://picsum.photos/seed/4/40/40", activityTitle: "Digital Marketing Seminar", category: "Seminar", status: "Rejected", date: "2023-11-05" },
-
-    // Chen Wei's Activities
-    { id: "activity-5", studentId: "student-3", studentName: "Chen Wei", studentAvatar: "https://picsum.photos/seed/5/40/40", activityTitle: "Data Science Certification", category: "Certification", status: "Approved", date: "2023-09-30" },
-    { id: "activity-6", studentId: "student-3", studentName: "Chen Wei", studentAvatar: "https://picsum.photos/seed/5/40/40", activityTitle: "National Tech Conference", category: "Conference", status: "Pending", date: "2023-11-25" },
-
-    // Ben Carter's Activities
-    { id: "activity-7", studentId: "student-4", studentName: "Ben Carter", studentAvatar: "https://picsum.photos/seed/6/40/40", activityTitle: "Startup Pitch Competition", category: "Workshop", status: "Pending", date: "2023-12-05" },
-
-    // Priya Patel's Activities
-    { id: "activity-8", studentId: "student-5", studentName: "Priya Patel", studentAvatar: "https://picsum.photos/seed/7/40/40", activityTitle: "Advanced Java Certification", category: "Certification", status: "Approved", date: "2023-11-10" },
-];
+ "attendance":{
+		"s1":{
+        "name": "abc",
+        "email": "abc@gmail.com",
+        "sub1": 85,
+        "sub2": 87,
+        "sub3": 52,
+        "sub4": 96,
+        "sub5": 81,
+        "avg_percentage": 80.2
+    },
+    "s2":{
+        "name": "xyz",
+        "email": "xyz@gmail.com",
+        "sub1": 84,
+        "sub2": 72,
+        "sub3": 97,
+        "sub4": 99,
+        "sub5": 96,
+        "avg_percentage": 89.6
+    }
+	},
+  "gpa":{
+    "s1": {
+      "sem-1": 8.2, "sem-2": 7.8, "sem-3": 8.5, "sem-4": 8.0, "sem-5": 8.8, "sem-6": 9.0, "sem-7": 8.7, "sem-8": 9.1,
+      "gpa": 8.5,
+      "email": "abc@gmail.com"
+    },
+    "s2": {
+      "sem-1": 7.5, "sem-2": 7.2, "sem-3": 7.9, "sem-4": 7.7, "sem-5": 8.1, "sem-6": 8.5, "sem-7": 8.3, "sem-8": 8.8,
+      "gpa": 7.9,
+      "email": "xyz@gmail.com"
+    }
+  }
+};
 
 
 export default function SeedDatabase() {
@@ -96,56 +118,14 @@ export default function SeedDatabase() {
     setIsSeeding(true);
 
     try {
-      const updates: { [key: string]: any } = {};
-
-      // Seed Students
-      studentsData.forEach((student) => {
-        const studentIdWithAdmin = `${user.uid}-${student.id}`;
-        const studentRefPath = `students/${user.uid}/${studentIdWithAdmin}`;
-        updates[studentRefPath] = {
-            id: studentIdWithAdmin,
-            adminId: user.uid,
-            name: student.name,
-            email: student.email,
-            avatarUrl: student.avatarUrl,
-            department: student.department,
-            year: student.year,
-            portfolio: {
-                summary: student.summary,
-                activities: []
-            },
-            createdAt: serverTimestamp(),
-        };
-      });
-
-      // Seed Activities
-      activitiesData.forEach((activity) => {
-        const activityIdWithAdmin = `${user.uid}-${activity.id}`;
-        const activityRefPath = `activities/${user.uid}/${activityIdWithAdmin}`;
-        updates[activityRefPath] = {
-            id: activityIdWithAdmin,
-            adminId: user.uid,
-            student: {
-                id: `${user.uid}-${activity.studentId}`,
-                name: activity.studentName,
-                avatarUrl: activity.studentAvatar,
-            },
-            activityTitle: activity.activityTitle,
-            category: activity.category,
-            status: activity.status,
-            date: activity.date,
-            studentPerformance: "Good academic standing.",
-            historicalData: "Similar activities have been approved in the past."
-        };
-      });
-      
       const dbRef = ref(rtdb);
-      await set(dbRef, updates);
-
+      // We will set the data at the root level as per the new structure.
+      // The user ID context is removed.
+      await set(dbRef, dbData);
 
       toast({
         title: "Database Seeded",
-        description: "Sample students and activities have been added.",
+        description: "Sample data has been added based on the new structure.",
       });
     } catch (error) {
       console.error("Error seeding database:", error);
@@ -167,7 +147,7 @@ export default function SeedDatabase() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground mb-4">
-            Click the button below to populate your Realtime Database with sample students and activities. This is useful for testing the dashboard, approvals, and analytics pages.
+            Click the button below to populate your Realtime Database with the new sample data structure. This will overwrite all existing data.
           </p>
           <Button onClick={handleSeed} disabled={isSeeding}>
             {isSeeding ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}

@@ -24,11 +24,10 @@ import {
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/approvals', label: 'Student Approvals', icon: CheckCircle },
+  { href: '/approvals', label: 'Verification', icon: CheckCircle },
   { href: '/add-events', label: 'Add Events', icon: CalendarPlus },
-  { href: '/analytics', label: 'Analytics & Reports', icon: BarChart3 },
-  { href: '/portfolios', label: 'Student Portfolios', icon: FileText },
-  { href: '/gamification', label: 'Gamification', icon: Star },
+  { href: '/analytics', label: 'Analytics', icon: BarChart3 },
+  { href: '/portfolios', label: 'Student Details', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -54,7 +53,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={label}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === href}
+                isActive={pathname === href || (href !== '/' && pathname.startsWith(href))}
                 tooltip={{ children: label }}
                 className="rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/80 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
               >

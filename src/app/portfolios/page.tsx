@@ -5,7 +5,7 @@ import PortfolioViewer from "./components/portfolio-viewer";
 function PortfolioPageContent() {
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold tracking-tight">Student Portfolios</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Student Details</h1>
       <PortfolioViewer />
     </div>
   );

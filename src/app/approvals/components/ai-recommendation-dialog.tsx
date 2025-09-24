@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -35,12 +36,13 @@ export default function AiRecommendationDialog({
         setIsLoading(true);
         setRecommendation(null);
         try {
+          // AI flow expects different keys, so we provide dummy data
           const result = await activityApprovalRecommendations({
             studentName: activity.student.name,
             activityTitle: activity.activityTitle,
             activityType: activity.category,
-            studentPerformance: activity.studentPerformance || "No data available.",
-            historicalData: activity.historicalData || "No historical data on similar activities.",
+            studentPerformance: "No data available.",
+            historicalData: "No historical data on similar activities.",
           });
           setRecommendation(result.recommendation);
         } catch (error) {

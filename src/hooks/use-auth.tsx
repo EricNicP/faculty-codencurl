@@ -83,8 +83,6 @@ export const useAuth = () => {
     password: string, 
     firstName: string, 
     lastName: string, 
-    age?: number, 
-    gender?: string
   ) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
@@ -99,8 +97,6 @@ export const useAuth = () => {
         firstName: firstName || "New",
         lastName: lastName || "User",
         email: user.email || email || "no-email@unknown.com",
-        age: age ?? null,
-        gender: gender ?? "Not Specified",
         createdAt: serverTimestamp(),
       });
     }

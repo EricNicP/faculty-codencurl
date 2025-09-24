@@ -18,7 +18,6 @@ import { useToast } from "@/hooks/use-toast";
 import { rtdb } from "@/lib/firebase";
 import { ref, push, serverTimestamp } from "firebase/database";
 import { Loader2 } from "lucide-react";
-import { iconMap } from "../page";
 import { useAuth } from "@/hooks/use-auth";
 
 type AwardBadgeDialogProps = {
@@ -83,7 +82,6 @@ export default function AwardBadgeDialog({ open, onOpenChange, badge }: AwardBad
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
-            {badge && iconMap[badge.icon]}
             Award "{badge?.name}"
           </DialogTitle>
           <DialogDescription>

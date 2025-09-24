@@ -48,11 +48,11 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
   }, [activities, categoryFilter, statusFilter]);
 
   const handleStatusChange = (activityId: string, newStatus: Activity["status"]) => {
-    if (newStatus === 'Approved' || newStatus === 'Rejected') {
+    if (newStatus === 'Verified' || newStatus === 'Not-Verified') {
       updateActivityStatus(activityId, newStatus);
       toast({
         title: `Activity ${newStatus}`,
-        description: `The activity has been successfully ${newStatus.toLowerCase()}.`,
+        description: `The activity has been successfully updated.`,
       });
     }
   };
@@ -65,21 +65,18 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
   const handleViewProof = () => {
     toast({
       title: "Viewing Proof",
-      description: "Proof document is being opened in a new tab.",
+      description: "This feature is not available in the current data structure.",
     });
-    // In a real app, you would open a link here, e.g., window.open(activity.proofUrl, '_blank');
   };
 
   const getStatusVariant = (status: Activity["status"]) => {
     switch (status) {
-      case "Approved":
+      case "Verified":
         return "default";
-      case "Pending":
-        return "secondary";
-      case "Rejected":
+      case "Not-Verified":
         return "destructive";
       default:
-        return "outline";
+        return "secondary";
     }
   };
 
@@ -141,11 +138,11 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Approved")}>
-                        <Check className="mr-2 h-4 w-4" /> Approve
+                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Verified")}>
+                        <Check className="mr-2 h-4 w-4" /> Verify
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Rejected")}>
-                        <X className="mr-2 h-4 w-4" /> Reject
+                      <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Not-Verified")}>
+                        <X className="mr-2 h-4 w-4" /> Un-verify
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={handleViewProof}>
                         <FileText className="mr-2 h-4 w-4" /> View Proof

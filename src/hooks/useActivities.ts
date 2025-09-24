@@ -3,8 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { rtdb } from '@/lib/firebase';
-import { ref, onValue, update } from 'firebase/database';
-import type { Activity } from '@/lib/types';
+import { ref, onValue, update, get } from 'firebase/database';
+import type { Activity, Student } from '@/lib/types';
 import { useAuth } from './use-auth';
 
 export function useActivities() {
@@ -20,14 +20,32 @@ export function useActivities() {
     };
 
     setLoading(true);
-    const activitiesRef = ref(rtdb, `activities/${user.uid}`);
+    const activitiesRef = ref(rtdb, `participated_events`);
+    const usersRef = ref(rtdb, 'users');
 
-    const unsubscribe = onValue(activitiesRef, (snapshot) => {
+    const unsubscribe = onValue(activitiesRef, async (snapshot) => {
+      const usersSnapshot = await get(usersRef);
+      const usersData = usersSnapshot.val() || {};
+
       const activitiesData: Activity[] = [];
       const data = snapshot.val();
       if (data) {
           for (const id in data) {
-              activitiesData.push({ id, ...data[id] });
+              const activity = data[id];
+              const studentData = usersData[activity.uid] || { fullName: 'Unknown Student', email: 'Unknown email' };
+              
+              activitiesData.push({ 
+                id, 
+                ...activity,
+                // Remapping to match the old Activity type for component compatibility
+                activityTitle: activity.title,
+                category: activity.type,
+                student: {
+                  id: activity.uid,
+                  name: studentData.fullName,
+                  avatarUrl: `https://picsum.photos/seed/${activity.uid.substring(0,5)}/40/40`,
+                },
+             });
           }
       }
       setActivities(activitiesData);
@@ -37,9 +55,9 @@ export function useActivities() {
     return () => unsubscribe();
   }, [user]);
 
-  const updateActivityStatus = async (activityId: string, status: 'Approved' | 'Rejected') => {
+  const updateActivityStatus = async (activityId: string, status: 'Verified' | 'Not-Verified') => {
     if (!user) return;
-    const activityRef = ref(rtdb, `activities/${user.uid}/${activityId}`);
+    const activityRef = ref(rtdb, `participated_events/${activityId}`);
     await update(activityRef, { status });
   };
 

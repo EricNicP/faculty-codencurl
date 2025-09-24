@@ -6,34 +6,27 @@ export type Activity = {
     name: string;
     avatarUrl: string;
   };
-  adminId: string;
+  uid: string;
   activityTitle: string;
-  category:
-    | "Seminar"
-    | "Certification"
-    | "Internship"
-    | "Workshop"
-    | "Volunteering"
-    | "Conference";
+  category: string;
+  type: string;
   date: string;
-  status: "Pending" | "Approved" | "Rejected";
-  proofUrl?: string;
-  studentPerformance?: string;
-  historicalData?: string;
+  description: string;
+  status: "Verified" | "Not-Verified";
+  keywords?: string[];
+  image?: string;
+  noOfAttendees?: number;
 };
 
 export type Student = {
   id: string;
-  adminId: string;
   name: string;
   avatarUrl: string;
   email: string;
-  department: string;
-  year: number;
-  portfolio: {
+  interests: string[];
+  phone: string;
+  portfolio?: {
     activities: Activity[];
-    summary: string;
-    awardedBadges?: AwardedBadge[];
   };
 };
 
