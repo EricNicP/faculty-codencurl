@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import PortfolioViewer from "./components/portfolio-viewer";
 import AttendanceUploader from "./components/attendance-uploader";
+import GpaUploader from './components/gpa-uploader';
 
 function PortfolioPageContent() {
   return (
@@ -10,7 +11,10 @@ function PortfolioPageContent() {
         <h1 className="text-3xl font-bold tracking-tight">Student Details</h1>
         <p className="text-muted-foreground">Search for students and manage attendance records.</p>
       </div>
-      <AttendanceUploader />
+      <div className='space-y-8'>
+        <AttendanceUploader />
+        <GpaUploader />
+      </div>
       <PortfolioViewer />
     </div>
   );
