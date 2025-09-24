@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { rtdb } from '@/lib/firebase';
 import { ref, onValue, update, get } from 'firebase/database';
-import type { Activity } from '@/lib/types';
+import type { Activity, Student } from '@/lib/types';
 import { useAuth } from './use-auth';
 
 export function useActivities() {
@@ -28,18 +28,18 @@ export function useActivities() {
       const usersData = usersSnapshot.val() || {};
 
       const activitiesData: Activity[] = [];
-      const data = snapshot.val();
-      if (data) {
-          for (const id in data) {
-              const activity = data[id];
+      const eventsData = snapshot.val();
+      
+      if (eventsData) {
+          for (const id in eventsData) {
+              const activity = eventsData[id];
               // Ensure activity and activity.uid exist before processing
               if (activity && activity.uid) {
-                const studentData = Object.values(usersData).find((u: any) => u.email === activity.email) || { fullName: 'Unknown Student', email: 'Unknown email' };
+                const studentData = usersData[activity.uid] || { fullName: 'Unknown Student' };
                 
                 activitiesData.push({ 
                   id, 
                   ...activity,
-                  // Remapping to match the old Activity type for component compatibility
                   activityTitle: activity.title,
                   category: activity.type,
                   student: {
@@ -51,7 +51,7 @@ export function useActivities() {
               }
           }
       }
-      setActivities(activitiesData);
+      setActivities(activitiesData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
       setLoading(false);
     });
 
