@@ -44,3 +44,27 @@ export type AwardedBadge = {
     studentId: string;
     awardedAt: string;
 };
+
+export type GpaData = {
+    [key: `sem-${number}`]: number;
+    gpa: number;
+    email: string;
+}
+
+export type AttendanceData = {
+    name: string;
+    email: string;
+    avg_percentage: number;
+    [key: `sub${number}`]: number | string;
+}
+
+export type Event = {
+  id: string;
+  type: string;
+  title: string;
+  date: string;
+  description: string;
+  keywords: string[];
+  noOfAttendees: number;
+  image: string;
+};
