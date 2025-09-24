@@ -30,7 +30,7 @@ export function useEvents() {
                eventsData.push({ id, ...data[id] });
            }
        }
-      setEvents(eventsData);
+      setEvents(eventsData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
       setLoading(false);
     });
 
