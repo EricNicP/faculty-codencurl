@@ -45,7 +45,7 @@ export default function AwardBadgeDialog({ open, onOpenChange, badge }: AwardBad
 
     setIsAwarding(true);
     try {
-      const awardedBadgesRef = ref(rtdb, `awarded_badges/${user.uid}`);
+      const awardedBadgesRef = ref(rtdb, `awarded_badges`);
       await push(awardedBadgesRef, {
         adminId: user.uid,
         studentId: selectedStudentId,
