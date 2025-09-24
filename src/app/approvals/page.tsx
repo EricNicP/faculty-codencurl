@@ -31,13 +31,17 @@ export default function ApprovalsPage() {
         <h1 className="text-3xl font-bold tracking-tight">Activity Verification</h1>
         <div className="flex items-center space-x-4">
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-[220px]">
+            <SelectTrigger className="w-[240px]">
               <SelectValue placeholder="Filter by category" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Categories</SelectItem>
-              <SelectItem value="Conferences and workshops attended">Conferences and workshops</SelectItem>
-              <SelectItem value="Certifications earned">Certifications</SelectItem>
+              <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
+              <SelectItem value="Certifications earned">Certifications earned</SelectItem>
+              <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
+              <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
+              <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
+              <SelectItem value="Community services don">Community services don</SelectItem>
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
