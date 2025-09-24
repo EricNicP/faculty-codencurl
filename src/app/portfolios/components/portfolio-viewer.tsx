@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Download, User, ChevronRight } from "lucide-react";
+import { Search, Download, User, ChevronRight, Lightbulb } from "lucide-react";
 import type { Student, Activity } from "@/lib/types";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
@@ -15,6 +15,7 @@ import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import jsPDF from 'jspdf';
+import AiRecommendationDialog from "./ai-recommendation-dialog";
 
 
 export default function PortfolioViewer() {
@@ -24,6 +25,7 @@ export default function PortfolioViewer() {
   const { activities, loading: activitiesLoading } = useActivities();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const filteredStudents = useMemo(() => {
@@ -147,6 +149,12 @@ export default function PortfolioViewer() {
 
 
   const isLoading = studentsLoading || activitiesLoading;
+  
+  const studentActivities = useMemo(() => {
+    if (!selectedStudent) return [];
+    return activities.filter(activity => activity.uid === selectedStudent.id);
+  }, [selectedStudent, activities]);
+
 
   return (
     <div className="space-y-6">
@@ -181,46 +189,60 @@ export default function PortfolioViewer() {
       )}
 
       {!isLoading && selectedStudent ? (
-        <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div className="flex items-center gap-4">
-               <Button variant="outline" size="sm" onClick={handleBackToList}>Back to list</Button>
-              <Image
-                src={selectedStudent.avatarUrl}
-                width={64}
-                height={64}
-                alt={selectedStudent.name}
-                className="rounded-full"
-                data-ai-hint="student portrait"
-              />
-              <div>
-                <CardTitle className="text-2xl">{selectedStudent.name}</CardTitle>
-                <CardDescription>{selectedStudent.email}</CardDescription>
-              </div>
-            </div>
-            <Button onClick={handleDownloadPdf} disabled={isLoading}>
-              <Download className="mr-2 h-4 w-4" />
-              {isLoading ? "Loading Data..." : "Download PDF"}
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-6">
-              <div>
-                <h3 className="font-semibold text-lg mb-2">Interests</h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedStudent.interests?.map((interest, index) => (
-                    <Badge key={index} variant="secondary">{interest}</Badge>
-                  ))}
-                  {(!selectedStudent.interests || selectedStudent.interests.length === 0) && (
-                    <p className="text-muted-foreground text-sm">No interests listed.</p>
-                  )}
+        <>
+          <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Button variant="outline" size="sm" onClick={handleBackToList}>Back to list</Button>
+                <Image
+                  src={selectedStudent.avatarUrl}
+                  width={64}
+                  height={64}
+                  alt={selectedStudent.name}
+                  className="rounded-full"
+                  data-ai-hint="student portrait"
+                />
+                <div>
+                  <CardTitle className="text-2xl">{selectedStudent.name}</CardTitle>
+                  <CardDescription>{selectedStudent.email}</CardDescription>
                 </div>
               </div>
-              <div>
-                  <h3 className="font-semibold text-lg mb-2">Contact Information</h3>
-                  <p className="text-muted-foreground">Phone: {selectedStudent.phone || 'Not available'}</p>
+              <div className="flex items-center gap-2">
+                  <Button onClick={() => setIsAiDialogOpen(true)}>
+                    <Lightbulb className="mr-2 h-4 w-4" />
+                    Get AI Recommendations
+                  </Button>
+                  <Button onClick={handleDownloadPdf} disabled={isLoading}>
+                    <Download className="mr-2 h-4 w-4" />
+                    {isLoading ? "Loading Data..." : "Download PDF"}
+                  </Button>
               </div>
-          </CardContent>
-        </Card>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Interests</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedStudent.interests?.map((interest, index) => (
+                      <Badge key={index} variant="secondary">{interest}</Badge>
+                    ))}
+                    {(!selectedStudent.interests || selectedStudent.interests.length === 0) && (
+                      <p className="text-muted-foreground text-sm">No interests listed.</p>
+                    )}
+                  </div>
+                </div>
+                <div>
+                    <h3 className="font-semibold text-lg mb-2">Contact Information</h3>
+                    <p className="text-muted-foreground">Phone: {selectedStudent.phone || 'Not available'}</p>
+                </div>
+            </CardContent>
+          </Card>
+           <AiRecommendationDialog
+            open={isAiDialogOpen}
+            onOpenChange={setIsAiDialogOpen}
+            student={selectedStudent}
+            activities={studentActivities}
+          />
+        </>
       ) : !isLoading && (
         <Card className="rounded-2xl border shadow-lg">
           <CardHeader>
