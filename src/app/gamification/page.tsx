@@ -7,6 +7,7 @@ import type { Badge as BadgeType } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import AwardBadgeDialog from "./components/award-badge-dialog";
+import AwardedBadgesList from "./components/awarded-badges-list";
 
 const availableBadges: BadgeType[] = [
   { id: "star-student", adminId: "", name: "Star Student", description: "Awarded for outstanding academic performance.", icon: "Star" },
@@ -57,6 +58,9 @@ export default function GamificationPage() {
             </Card>
           ))}
         </div>
+        
+        <AwardedBadgesList />
+
       </div>
       
       <AwardBadgeDialog

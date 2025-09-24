@@ -1,4 +1,5 @@
 
+
 export type Activity = {
   id: string;
   student: {
@@ -40,8 +41,14 @@ export type Badge = {
 
 export type AwardedBadge = {
     id: string;
-    badge: Badge;
+    badge: {
+        id: string;
+        name: string;
+        description: string;
+        icon: "Star" | "Award" | "Trophy";
+    };
     studentId: string;
+    adminId: string;
     awardedAt: string;
 };
 
