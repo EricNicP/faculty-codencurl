@@ -15,8 +15,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useStudents } from "@/hooks/useStudents";
 import type { Badge as BadgeType } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { rtdb } from "@/lib/firebase";
+import { ref, push, serverTimestamp } from "firebase/database";
 import { Loader2 } from "lucide-react";
 import { iconMap } from "../page";
 import { useAuth } from "@/hooks/use-auth";
@@ -46,7 +46,8 @@ export default function AwardBadgeDialog({ open, onOpenChange, badge }: AwardBad
 
     setIsAwarding(true);
     try {
-      await addDoc(collection(db, "awarded_badges"), {
+      const awardedBadgesRef = ref(rtdb, `awarded_badges/${user.uid}`);
+      await push(awardedBadgesRef, {
         adminId: user.uid,
         studentId: selectedStudentId,
         badge: {

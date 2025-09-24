@@ -15,8 +15,8 @@ import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { iconMap } from "@/app/gamification/page";
-import { db } from "@/lib/firebase";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { rtdb } from "@/lib/firebase";
+import { ref, query, orderByChild, equalTo, get } from "firebase/database";
 
 export default function PortfolioViewer() {
   const router = useRouter();
@@ -89,18 +89,25 @@ export default function PortfolioViewer() {
       const studentActivities = activities.filter(a => a.student.id === selectedStudent.id);
       
       const fetchAwardedBadges = async () => {
-        const badgesQuery = query(collection(db, "awarded_badges"), where("studentId", "==", selectedStudent.id));
-        const querySnapshot = await getDocs(badgesQuery);
+        if (!selectedStudent.adminId) return;
+        const badgesQuery = query(
+          ref(rtdb, `awarded_badges/${selectedStudent.adminId}`),
+          orderByChild('studentId'),
+          equalTo(selectedStudent.id)
+        );
+        const snapshot = await get(badgesQuery);
         const awardedBadges: any[] = [];
-        querySnapshot.forEach(doc => {
-          awardedBadges.push({ id: doc.id, ...doc.data() });
-        });
+        if (snapshot.exists()) {
+          snapshot.forEach(childSnapshot => {
+            awardedBadges.push({ id: childSnapshot.key, ...childSnapshot.val() });
+          });
+        }
         setSelectedStudent(prev => prev ? { ...prev, portfolio: { ...prev.portfolio, activities: studentActivities, awardedBadges } } : null);
       }
       
       fetchAwardedBadges();
     }
-  }, [activities, selectedStudent, db]);
+  }, [activities, selectedStudent]);
   
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());

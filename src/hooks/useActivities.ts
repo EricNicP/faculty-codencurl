@@ -2,8 +2,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { db } from '@/lib/firebase';
-import { collection, query, where, onSnapshot, doc, updateDoc } from 'firebase/firestore';
+import { rtdb } from '@/lib/firebase';
+import { ref, onValue, update } from 'firebase/database';
 import type { Activity } from '@/lib/types';
 import { useAuth } from './use-auth';
 
@@ -20,13 +20,16 @@ export function useActivities() {
     };
 
     setLoading(true);
-    const q = query(collection(db, 'activities'), where('adminId', '==', user.uid));
+    const activitiesRef = ref(rtdb, `activities/${user.uid}`);
 
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const unsubscribe = onValue(activitiesRef, (snapshot) => {
       const activitiesData: Activity[] = [];
-      querySnapshot.forEach((doc) => {
-        activitiesData.push({ id: doc.id, ...doc.data() } as Activity);
-      });
+      const data = snapshot.val();
+      if (data) {
+          for (const id in data) {
+              activitiesData.push({ id, ...data[id] });
+          }
+      }
       setActivities(activitiesData);
       setLoading(false);
     });
@@ -36,8 +39,8 @@ export function useActivities() {
 
   const updateActivityStatus = async (activityId: string, status: 'Approved' | 'Rejected') => {
     if (!user) return;
-    const activityRef = doc(db, 'activities', activityId);
-    await updateDoc(activityRef, { status });
+    const activityRef = ref(rtdb, `activities/${user.uid}/${activityId}`);
+    await update(activityRef, { status });
   };
 
   return { activities, loading, updateActivityStatus };

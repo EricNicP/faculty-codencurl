@@ -5,8 +5,8 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, onSnapshot, query, where } from "firebase/firestore";
+import { rtdb } from "@/lib/firebase";
+import { ref, push, onValue } from "firebase/database";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,12 +61,15 @@ export default function GamificationPage() {
         return;
     };
 
-    const q = query(collection(db, 'badges'), where('adminId', '==', user.uid));
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const badgesRef = ref(rtdb, `badges/${user.uid}`);
+    const unsubscribe = onValue(badgesRef, (snapshot) => {
         const badgesData: BadgeType[] = [];
-        querySnapshot.forEach((doc) => {
-            badgesData.push({ id: doc.id, ...doc.data() } as BadgeType);
-        });
+        const data = snapshot.val();
+        if (data) {
+            for (const id in data) {
+                badgesData.push({ id, ...data[id] } as BadgeType);
+            }
+        }
         setBadges(badgesData);
         setLoadingBadges(false);
     });
@@ -86,7 +89,8 @@ export default function GamificationPage() {
 
     setIsLoading(true);
     try {
-      await addDoc(collection(db, "badges"), {
+      const badgesRef = ref(rtdb, `badges/${user.uid}`);
+      await push(badgesRef, {
         ...values,
         adminId: user.uid,
       });

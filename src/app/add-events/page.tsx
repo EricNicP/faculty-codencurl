@@ -5,8 +5,8 @@ import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { rtdb } from "@/lib/firebase";
+import { ref, push, serverTimestamp } from "firebase/database";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import {
@@ -79,7 +79,10 @@ export default function AddEventsPage() {
 
     setIsLoading(true);
     try {
-      await addDoc(collection(db, "events"), {
+      const eventsRef = ref(rtdb, `events/${user.uid}`);
+      const newEventRef = push(eventsRef);
+      
+      await push(eventsRef, {
         ...values,
         date: format(values.date, "yyyy-MM-dd"),
         adminId: user.uid,

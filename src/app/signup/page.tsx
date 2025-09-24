@@ -25,8 +25,6 @@ export default function SignupPage() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [age, setAge] = useState('');
-  const [gender, setGender] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { signup } = useAuth();
   const router = useRouter();
@@ -35,7 +33,7 @@ export default function SignupPage() {
   const handleSignup = async () => {
     setIsLoading(true);
     try {
-      await signup(email, password, firstName, lastName, Number(age), gender);
+      await signup(email, password, firstName, lastName);
       router.push('/');
     } catch (error: any) {
       toast({
@@ -78,33 +76,6 @@ export default function SignupPage() {
                 onChange={(e) => setLastName(e.target.value)}
                 disabled={isLoading}
               />
-            </div>
-          </div>
-           <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="age">Age</Label>
-              <Input 
-                id="age"
-                type="number"
-                placeholder="25"
-                value={age}
-                onChange={(e) => setAge(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="gender">Gender</Label>
-              <Select onValueChange={setGender} disabled={isLoading} value={gender}>
-                <SelectTrigger id="gender">
-                  <SelectValue placeholder="Select gender" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                  <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
           </div>
           <div className="grid gap-2">

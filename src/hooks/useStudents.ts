@@ -2,8 +2,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { db } from '@/lib/firebase';
-import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { rtdb } from '@/lib/firebase';
+import { ref, onValue } from 'firebase/database';
 import type { Student } from '@/lib/types';
 import { useAuth } from './use-auth';
 
@@ -20,13 +20,16 @@ export function useStudents() {
     };
 
     setLoading(true);
-    const q = query(collection(db, 'students'), where('adminId', '==', user.uid));
+    const studentsRef = ref(rtdb, `students/${user.uid}`);
 
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const unsubscribe = onValue(studentsRef, (snapshot) => {
       const studentsData: Student[] = [];
-      querySnapshot.forEach((doc) => {
-        studentsData.push({ id: doc.id, ...doc.data() } as Student);
-      });
+       const data = snapshot.val();
+       if (data) {
+           for (const id in data) {
+               studentsData.push({ id, ...data[id] });
+           }
+       }
       setStudents(studentsData);
       setLoading(false);
     });

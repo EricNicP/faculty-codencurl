@@ -57,8 +57,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await signInWithGoogle();
-      console.log("Sign in attempt completed: success");
-      router.push('/');
+      // router.push('/');
     } catch (error: any) {
       toast({
         title: "Sign-in Failed",
