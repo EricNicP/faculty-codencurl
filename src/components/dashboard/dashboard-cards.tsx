@@ -7,6 +7,7 @@ import { Bell, Users, FileText, CheckSquare } from "lucide-react";
 import Link from "next/link";
 import { useActivities } from '@/hooks/useActivities';
 import { useStudents } from '@/hooks/useStudents';
+import { useEvents } from '@/hooks/useEvents';
 import { Skeleton } from '../ui/skeleton';
 
 const iconMap: {[key: string]: React.ElementType} = {
@@ -19,28 +20,28 @@ const iconMap: {[key: string]: React.ElementType} = {
 const dashboardCardsData = [
   {
     title: 'Pending Verification',
-    valueKey: 'pending',
+    valueKey: 'pendingActivities',
     description: 'Activities awaiting your review',
     icon: 'approvals',
     link: '/approvals',
   },
   {
     title: 'Total Students',
-    valueKey: 'students',
+    valueKey: 'totalStudents',
     description: 'Across all departments',
     icon: 'students',
     link: '/portfolios',
   },
   {
     title: 'Events Logged',
-    valueKey: 'total',
-    description: 'All activities this semester',
+    valueKey: 'totalEvents',
+    description: 'All events this semester',
     icon: 'activities',
-    link: '/analytics',
+    link: '/add-events',
   },
   {
     title: 'Verified Activities',
-    valueKey: 'verified',
+    valueKey: 'verifiedActivities',
     description: 'Total verified activities',
     icon: 'portfolios',
     link: '/portfolios',
@@ -51,25 +52,27 @@ const dashboardCardsData = [
 export default function DashboardCards() {
   const { activities, loading: activitiesLoading } = useActivities();
   const { students, loading: studentsLoading } = useStudents();
+  const { events, loading: eventsLoading } = useEvents();
+
+  const isLoading = activitiesLoading || studentsLoading || eventsLoading;
 
   const dynamicCardValues = useMemo(() => {
-    if (activitiesLoading || studentsLoading) {
+    if (isLoading) {
       return {
-        pending: 0,
-        students: 0,
-        total: 0,
-        verified: 0,
+        pendingActivities: 0,
+        totalStudents: 0,
+        totalEvents: 0,
+        verifiedActivities: 0,
       };
     }
     return {
-      pending: activities.filter(a => a.status === 'Not-Verified').length,
-      students: students.length,
-      total: activities.length,
-      verified: activities.filter(a => a.status === 'Verified').length,
+      pendingActivities: activities.filter(a => a.status === 'Not-Verified').length,
+      totalStudents: students.length,
+      totalEvents: events.length,
+      verifiedActivities: activities.filter(a => a.status === 'Verified').length,
     };
-  }, [activities, students, activitiesLoading, studentsLoading]);
+  }, [activities, students, events, isLoading]);
 
-  const isLoading = activitiesLoading || studentsLoading;
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

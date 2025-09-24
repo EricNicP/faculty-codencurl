@@ -20,7 +20,7 @@ export function useActivities() {
     };
 
     setLoading(true);
-    const activitiesRef = ref(rtdb, `participated_events`);
+    const activitiesRef = ref(rtdb, `events`);
     const usersRef = ref(rtdb, 'users');
 
     const unsubscribe = onValue(activitiesRef, async (snapshot) => {
