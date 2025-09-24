@@ -7,18 +7,21 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Search, Download, User, ChevronRight } from "lucide-react";
-import type { Student } from "@/lib/types";
+import type { Student, Activity } from "@/lib/types";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { useStudents } from "@/hooks/useStudents";
+import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import jsPDF from 'jspdf';
 
 
 export default function PortfolioViewer() {
   const router = useRouter();
   const searchParams = useSearchParams()
   const { students, loading: studentsLoading } = useStudents();
+  const { activities, loading: activitiesLoading } = useActivities();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const { toast } = useToast();
@@ -44,13 +47,79 @@ export default function PortfolioViewer() {
   }
 
   const handleDownloadPdf = () => {
-    if (selectedStudent) {
-      toast({
-        title: "Feature Not Available",
-        description: `PDF download for ${selectedStudent.name} is not supported.`,
-      });
+    if (!selectedStudent) {
+        toast({
+            title: "Error",
+            description: "No student selected.",
+            variant: "destructive"
+        });
+        return;
     }
-  };
+
+    const studentActivities = activities.filter(activity => activity.uid === selectedStudent.id);
+
+    const doc = new jsPDF();
+
+    // Add header
+    doc.setFontSize(22);
+    doc.text("Student Portfolio", 105, 20, { align: 'center' });
+
+    // Student Information
+    doc.setFontSize(16);
+    doc.text("Student Details", 20, 40);
+    doc.setFontSize(12);
+    doc.text(`Name: ${selectedStudent.name}`, 20, 50);
+    doc.text(`Email: ${selectedStudent.email}`, 20, 58);
+    doc.text(`Phone: ${selectedStudent.phone || 'N/A'}`, 20, 66);
+    doc.text(`Interests: ${(selectedStudent.interests || []).join(', ') || 'N/A'}`, 20, 74);
+    
+    // Participated Events
+    doc.setFontSize(16);
+    doc.text("Participated Events", 20, 90);
+    doc.setFontSize(10);
+
+    let yPos = 100;
+    const tableHeaders = ["Title", "Date", "Type"];
+    const colWidths = [100, 30, 40];
+
+    // Table Header
+    doc.setFont("helvetica", "bold");
+    doc.text(tableHeaders[0], 20, yPos);
+    doc.text(tableHeaders[1], 20 + colWidths[0], yPos);
+    doc.text(tableHeaders[2], 20 + colWidths[0] + colWidths[1], yPos);
+    yPos += 2; // space after header
+    doc.line(20, yPos, 190, yPos); // a line under headers
+    yPos += 8;
+
+    doc.setFont("helvetica", "normal");
+    
+    if (studentActivities.length > 0) {
+        studentActivities.forEach(activity => {
+            if (yPos > 280) { // check for page break
+                doc.addPage();
+                yPos = 20;
+            }
+            const titleLines = doc.splitTextToSize(activity.activityTitle, colWidths[0] - 5);
+            const titleLineHeight = titleLines.length * 5;
+
+            doc.text(titleLines, 20, yPos);
+            doc.text(activity.date, 20 + colWidths[0], yPos);
+            doc.text(activity.type, 20 + colWidths[0] + colWidths[1], yPos);
+
+            yPos += Math.max(titleLineHeight, 10);
+        });
+    } else {
+        doc.text("No participated events found.", 20, yPos);
+    }
+    
+    doc.save(`${selectedStudent.name.replace(/\s/g, '_')}_portfolio.pdf`);
+    
+    toast({
+        title: "PDF Generated",
+        description: `Portfolio for ${selectedStudent.name} has been downloaded.`,
+    });
+};
+
 
   useEffect(() => {
     const studentId = searchParams.get('studentId');
@@ -77,7 +146,7 @@ export default function PortfolioViewer() {
   }, [searchTerm, router, searchParams]);
 
 
-  const isLoading = studentsLoading;
+  const isLoading = studentsLoading || activitiesLoading;
 
   return (
     <div className="space-y-6">
@@ -98,10 +167,16 @@ export default function PortfolioViewer() {
         </CardContent>
       </Card>
 
-      {isLoading && (
+      {isLoading && !selectedStudent && (
           <Card className="rounded-2xl border shadow-lg">
               <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
-              <CardContent><Skeleton className="h-40 w-full" /></CardContent>
+              <CardContent>
+                <div className="space-y-2">
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                </div>
+              </CardContent>
           </Card>
       )}
 
@@ -123,9 +198,9 @@ export default function PortfolioViewer() {
                 <CardDescription>{selectedStudent.email}</CardDescription>
               </div>
             </div>
-            <Button onClick={handleDownloadPdf}>
+            <Button onClick={handleDownloadPdf} disabled={isLoading}>
               <Download className="mr-2 h-4 w-4" />
-              Download PDF
+              {isLoading ? "Loading Data..." : "Download PDF"}
             </Button>
           </CardHeader>
           <CardContent className="space-y-6">
