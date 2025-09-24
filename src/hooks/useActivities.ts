@@ -32,20 +32,23 @@ export function useActivities() {
       if (data) {
           for (const id in data) {
               const activity = data[id];
-              const studentData = usersData[activity.uid] || { fullName: 'Unknown Student', email: 'Unknown email' };
-              
-              activitiesData.push({ 
-                id, 
-                ...activity,
-                // Remapping to match the old Activity type for component compatibility
-                activityTitle: activity.title,
-                category: activity.type,
-                student: {
-                  id: activity.uid,
-                  name: studentData.fullName,
-                  avatarUrl: `https://picsum.photos/seed/${activity.uid.substring(0,5)}/40/40`,
-                },
-             });
+              // Ensure activity and activity.uid exist before processing
+              if (activity && activity.uid) {
+                const studentData = usersData[activity.uid] || { fullName: 'Unknown Student', email: 'Unknown email' };
+                
+                activitiesData.push({ 
+                  id, 
+                  ...activity,
+                  // Remapping to match the old Activity type for component compatibility
+                  activityTitle: activity.title,
+                  category: activity.type,
+                  student: {
+                    id: activity.uid,
+                    name: studentData.fullName,
+                    avatarUrl: `https://picsum.photos/seed/${activity.uid.substring(0,5)}/40/40`,
+                  },
+                });
+              }
           }
       }
       setActivities(activitiesData);
