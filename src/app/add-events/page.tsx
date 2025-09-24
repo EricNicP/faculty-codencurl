@@ -135,6 +135,10 @@ export default function AddEventsPage() {
                       <SelectContent>
                         <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
                         <SelectItem value="Certifications earned">Certifications earned</SelectItem>
+                        <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
+                        <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
+                        <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
+                        <SelectItem value="Community services done">Community services done</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
