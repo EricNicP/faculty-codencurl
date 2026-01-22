@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useContext, useEffect } from 'react';
+import { useContext } from 'react';
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
@@ -10,8 +10,6 @@ import {
   updateEmail,
   GoogleAuthProvider,
   signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
 } from 'firebase/auth';
 import { auth, rtdb } from '@/lib/firebase';
 import { AuthContext } from '@/context/auth-context';
@@ -33,50 +31,6 @@ export const useAuth = () => {
   }
   
   const { user, loading } = context;
-
-  // Handle the result of the redirect sign-in
-  useEffect(() => {
-    getRedirectResult(auth)
-      .then(async (userCredential) => {
-        if (userCredential?.user) {
-          const user = userCredential.user;
-          const userRef = ref(rtdb, 'admins/' + user.uid);
-          const userSnapshot = await get(userRef);
-
-          if (!userSnapshot.exists()) {
-            const [firstName, ...lastNameParts] = (user.displayName || "New User").split(" ");
-            const lastName = lastNameParts.join(" ");
-
-            await set(userRef, {
-              uid: user.uid,
-              firstName: firstName || "New",
-              lastName: lastName || "User",
-              email: user.email || "no-email@unknown.com",
-              createdAt: serverTimestamp(),
-            });
-          }
-
-          toast({
-            title: "Sign-in Successful",
-            description: "You are now logged in.",
-          });
-        }
-      })
-      .catch((error) => {
-        if (
-          error.code !== 'auth/cancelled-popup-request' &&
-          error.code !== 'auth/popup-closed-by-user'
-        ) {
-          console.error("Google Sign-In Redirect Error:", error);
-          toast({
-            title: "Sign-in Failed",
-            description: `Could not complete sign-in. ${error.message}`,
-            variant: "destructive",
-          });
-        }
-      });
-  }, [toast]);
-
 
   const signup = async (
     email: string, 
@@ -110,20 +64,40 @@ export const useAuth = () => {
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      // First try with redirect, as it's more reliable in iframes
-      await signInWithRedirect(auth, provider);
+      const userCredential = await signInWithPopup(auth, provider);
+      const user = userCredential.user;
+      
+      const userRef = ref(rtdb, 'admins/' + user.uid);
+      const userSnapshot = await get(userRef);
+
+      if (!userSnapshot.exists()) {
+        const [firstName, ...lastNameParts] = (user.displayName || 'New User').split(' ');
+        const lastName = lastNameParts.join(' ');
+        
+        await set(userRef, {
+          uid: user.uid,
+          firstName: firstName || 'New',
+          lastName: lastName || 'User',
+          email: user.email || 'no-email@unknown.com',
+          createdAt: serverTimestamp(),
+        });
+      }
+
+      toast({
+        title: 'Sign-in Successful',
+        description: 'You are now logged in.',
+      });
     } catch (error: any) {
-      console.error("Google Sign-In Redirect Initiation Error:", error);
-      // Fallback to popup if redirect fails to initiate
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (popupError: any) {
-         console.error("Google Sign-In Popup Error:", popupError);
-         toast({
-            title: "Sign-in Failed",
-            description: popupError.message,
-            variant: "destructive",
-          });
+      if (
+        error.code !== 'auth/cancelled-popup-request' &&
+        error.code !== 'auth/popup-closed-by-user'
+      ) {
+        console.error("Google Sign-In Popup Error:", error);
+        toast({
+          title: "Sign-in Failed",
+          description: error.message || "Could not sign in with Google.",
+          variant: "destructive",
+        });
       }
     }
   };
