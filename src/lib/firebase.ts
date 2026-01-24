@@ -11,7 +11,8 @@ const firebaseConfig = {
   projectId: "studio-4085586342-b0a88",
   storageBucket: "studio-4085586342-b0a88.firebasestorage.app",
   messagingSenderId: "82115685177",
-  appId: "1:82115685177:web:b56dd5c96c9f52276d56e8"
+  appId: "1:82115685177:web:b56dd5c96c9f52276d56e8",
+  databaseURL: "https://studio-4085586342-b0a88-default-rtdb.firebaseio.com"
 };
 
 // Initialize Firebase
