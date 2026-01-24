@@ -16,6 +16,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import jsPDF from 'jspdf';
 import AiRecommendationDialog from "./ai-recommendation-dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 
 export default function PortfolioViewer() {
@@ -156,6 +164,18 @@ export default function PortfolioViewer() {
   }, [selectedStudent, activities]);
 
 
+  const getStatusVariant = (status: Activity["status"]) => {
+    switch (status) {
+      case "Verified":
+        return "default";
+      case "Not-Verified":
+        return "destructive";
+      default:
+        return "secondary";
+    }
+  };
+
+
   return (
     <div className="space-y-6">
       <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
@@ -189,7 +209,7 @@ export default function PortfolioViewer() {
       )}
 
       {!isLoading && selectedStudent ? (
-        <>
+        <div className="space-y-6">
           <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-4">
@@ -236,13 +256,55 @@ export default function PortfolioViewer() {
                 </div>
             </CardContent>
           </Card>
+          
+          <Card className="rounded-2xl border shadow-lg">
+            <CardHeader>
+                <CardTitle>Participated Activities</CardTitle>
+                <CardDescription>A list of all activities this student has participated in.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Activity Title</TableHead>
+                            <TableHead>Category</TableHead>
+                            <TableHead>Date</TableHead>
+                            <TableHead>Status</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {studentActivities.length > 0 ? (
+                            studentActivities.map(activity => (
+                                <TableRow key={activity.id}>
+                                    <TableCell className="font-medium">{activity.activityTitle}</TableCell>
+                                    <TableCell>{activity.category}</TableCell>
+                                    <TableCell>{activity.date}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={getStatusVariant(activity.status)}>
+                                            {activity.status}
+                                        </Badge>
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                        ) : (
+                            <TableRow>
+                                <TableCell colSpan={4} className="h-24 text-center">
+                                    This student has not participated in any activities yet.
+                                </TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
+                </Table>
+            </CardContent>
+          </Card>
+
            <AiRecommendationDialog
             open={isAiDialogOpen}
             onOpenChange={setIsAiDialogOpen}
             student={selectedStudent}
             activities={studentActivities}
           />
-        </>
+        </div>
       ) : !isLoading && (
         <Card className="rounded-2xl border shadow-lg">
           <CardHeader>
