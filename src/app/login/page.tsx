@@ -62,15 +62,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await signInWithGoogle();
-      // Auth state change will handle redirect.
-    } catch (error: any) {
-       if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
-        toast({
-            title: "Sign-in Failed",
-            description: error.message || "An unexpected error occurred with Google Sign-in.",
-            variant: "destructive",
-        });
-      }
+      // Auth state change will handle redirect on success.
     } finally {
       setIsLoading(false);
     }

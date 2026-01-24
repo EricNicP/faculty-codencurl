@@ -89,16 +89,25 @@ export const useAuth = () => {
       });
     } catch (error: any) {
       if (
-        error.code !== 'auth/cancelled-popup-request' &&
-        error.code !== 'auth/popup-closed-by-user'
+        error.code === 'auth/cancelled-popup-request' ||
+        error.code === 'auth/popup-closed-by-user'
       ) {
-        console.error("Google Sign-In Popup Error:", error);
-        toast({
-          title: "Sign-in Failed",
-          description: error.message || "Could not sign in with Google.",
-          variant: "destructive",
-        });
+        // User intentionally closed the popup, so we don't show an error.
+        return;
       }
+      
+      let description = "An unexpected error occurred with Google Sign-in.";
+      if (error.code === 'auth/unauthorized-domain') {
+        description = "This app's domain is not authorized for sign-in. Please add it to the authorized domains in your Firebase project's authentication settings.";
+      } else {
+        description = error.message || description;
+      }
+      
+      toast({
+        title: "Sign-in Failed",
+        description: description,
+        variant: "destructive",
+      });
     }
   };
 
