@@ -31,7 +31,8 @@ const dbData = {
       "status": "Verified",
       "title": "AI Workshop 2025",
       "type": "Conferences and workshops attended",
-      "uid": "NUxHmVwkAghPP9nGKBbqYDJUD6k1"
+      "uid": "NUxHmVwkAghPP9nGKBbqYDJUD6k1",
+      "proofUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
     },
     "-O_rqO8XD-EygP05V3EM": {
       "date": "2025-09-09",

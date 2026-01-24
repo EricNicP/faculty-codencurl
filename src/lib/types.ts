@@ -14,6 +14,7 @@ export type Activity = {
   date: string;
   description: string;
   status: "Verified" | "Not-Verified";
+  proofUrl?: string;
   keywords?: string[];
   image?: string;
   noOfAttendees?: number;

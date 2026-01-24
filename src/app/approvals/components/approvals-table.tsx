@@ -62,11 +62,16 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
     setIsAiDialogOpen(true);
   };
 
-  const handleViewProof = () => {
-    toast({
-      title: "Viewing Proof",
-      description: "This feature is not available in the current data structure.",
-    });
+  const handleViewProof = (activity: Activity) => {
+    if (activity.proofUrl) {
+      window.open(activity.proofUrl, "_blank", "noopener,noreferrer");
+    } else {
+      toast({
+        title: "No Proof Available",
+        description: "A proof of completion was not uploaded for this activity.",
+        variant: "destructive"
+      });
+    }
   };
 
   const getStatusVariant = (status: Activity["status"]) => {
@@ -144,7 +149,7 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
                       <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Not-Verified")}>
                         <X className="mr-2 h-4 w-4" /> Un-verify
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={handleViewProof}>
+                      <DropdownMenuItem onClick={() => handleViewProof(activity)}>
                         <FileText className="mr-2 h-4 w-4" /> View Proof
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
