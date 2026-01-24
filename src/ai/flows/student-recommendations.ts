@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const StudentRecommendationsInputSchema = z.object({
+const StudentRecommendationsInputSchema = z.object({
   studentName: z.string().describe("The name of the student."),
   interests: z.array(z.string()).describe("A list of the student's interests."),
   activities: z.array(z.object({
@@ -21,7 +21,7 @@ export const StudentRecommendationsInputSchema = z.object({
 });
 export type StudentRecommendationsInput = z.infer<typeof StudentRecommendationsInputSchema>;
 
-export const StudentRecommendationsOutputSchema = z.object({
+const StudentRecommendationsOutputSchema = z.object({
   recommendations: z.array(z.string()).describe("A list of 5-7 specific and actionable opportunities for the student."),
   reasoning: z.string().describe("A brief explanation for why these recommendations were suggested."),
 });
