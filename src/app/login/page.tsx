@@ -44,11 +44,16 @@ export default function LoginPage() {
       await login(email, password);
       router.push('/');
     } catch (error: any) {
+      let description = "An unexpected error occurred. Please try again.";
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+          description = "Invalid email or password. Please double-check your credentials.";
+      }
       toast({
         title: "Login Failed",
-        description: error.message || "An unexpected error occurred.",
+        description: description,
         variant: "destructive",
       });
+    } finally {
       setIsLoading(false);
     }
   };
@@ -57,13 +62,16 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await signInWithGoogle();
-      // router.push('/');
+      // Auth state change will handle redirect.
     } catch (error: any) {
-      toast({
-        title: "Sign-in Failed",
-        description: error.message || "Could not sign in with Google.",
-        variant: "destructive",
-      });
+       if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
+        toast({
+            title: "Sign-in Failed",
+            description: error.message || "An unexpected error occurred with Google Sign-in.",
+            variant: "destructive",
+        });
+      }
+    } finally {
       setIsLoading(false);
     }
   };

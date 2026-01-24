@@ -36,12 +36,22 @@ export default function SignupPage() {
       await signup(email, password, firstName, lastName);
       router.push('/');
     } catch (error: any) {
-      toast({
-        title: "Signup Failed",
-        description: error.message || "An unexpected error occurred.",
-        variant: "destructive",
-      });
-      setIsLoading(false);
+        let description = "An unexpected error occurred. Please try again.";
+        if (error.code === 'auth/email-already-in-use') {
+            description = "This email address is already in use by another account.";
+        } else if (error.code === 'auth/weak-password') {
+            description = "The password is too weak. It should be at least 6 characters long.";
+        } else if (error.code === 'auth/invalid-email') {
+            description = "The email address is not valid.";
+        }
+        
+        toast({
+            title: "Signup Failed",
+            description: description,
+            variant: "destructive",
+        });
+    } finally {
+        setIsLoading(false);
     }
   };
 
@@ -115,4 +125,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
