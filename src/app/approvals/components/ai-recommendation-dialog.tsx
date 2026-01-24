@@ -29,12 +29,14 @@ export default function AiRecommendationDialog({
 }: AiRecommendationDialogProps) {
   const [recommendation, setRecommendation] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (open && activity) {
       const fetchRecommendation = async () => {
         setIsLoading(true);
         setRecommendation(null);
+        setError(null);
         try {
           // AI flow expects different keys, so we provide dummy data
           const result = await activityApprovalRecommendations({
@@ -45,9 +47,9 @@ export default function AiRecommendationDialog({
             historicalData: "No historical data on similar activities.",
           });
           setRecommendation(result.recommendation);
-        } catch (error) {
-          console.error("Failed to get AI recommendation:", error);
-          setRecommendation("Could not fetch a recommendation at this time.");
+        } catch (err) {
+          console.error("Failed to get AI recommendation:", err);
+          setError("Could not fetch a recommendation at this time.");
         } finally {
           setIsLoading(false);
         }
@@ -79,7 +81,16 @@ export default function AiRecommendationDialog({
               <Skeleton className="h-4 w-3/4 rounded-md" />
             </div>
           )}
-          {recommendation && !isLoading && (
+          {error && !isLoading && (
+             <div className="flex items-start gap-3 text-destructive">
+                <ThumbsDown className="h-5 w-5 mt-1" />
+                <div>
+                    <p className="font-semibold">{error}</p>
+                    <p className="text-sm text-destructive/80">There was an issue generating the AI suggestion. Please try again later.</p>
+                </div>
+            </div>
+          )}
+          {recommendation && !isLoading && !error && (
             <div className="space-y-2">
               <div
                 className={`flex items-center gap-2 text-lg font-semibold ${
