@@ -50,7 +50,7 @@ export type AwardedBadge = {
     };
     studentId: string;
     adminId: string;
-    awardedAt: string;
+    awardedAt: string | number;
 };
 
 export type GpaData = {

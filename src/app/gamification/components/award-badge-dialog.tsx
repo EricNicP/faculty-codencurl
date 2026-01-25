@@ -55,7 +55,7 @@ export default function AwardBadgeDialog({ open, onOpenChange, badge }: AwardBad
           description: badge.description,
           icon: badge.icon,
         },
-        awardedAt: new Date().toISOString(),
+        awardedAt: serverTimestamp(),
       });
 
       const student = students.find(s => s.id === selectedStudentId);
