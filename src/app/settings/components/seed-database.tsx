@@ -133,13 +133,31 @@ export default function SeedDatabase() {
 
     try {
       const dbRef = ref(rtdb);
-      // We will set the data at the root level as per the new structure.
-      // The user ID context is removed.
-      await set(dbRef, dbData);
+      
+      // Create a deep copy to avoid modifying the original dbData object
+      const dataToSeed = JSON.parse(JSON.stringify(dbData));
+
+      // Ensure the 'admins' node exists
+      if (!dataToSeed.admins) {
+        dataToSeed.admins = {};
+      }
+
+      // Add the current logged-in user as an admin to the data being seeded
+      const [firstName, ...lastNameParts] = (user.displayName || 'Admin User').split(' ');
+      const lastName = lastNameParts.join(' ');
+      
+      dataToSeed.admins[user.uid] = {
+        uid: user.uid,
+        email: user.email,
+        firstName: firstName,
+        lastName: lastName,
+      };
+
+      await set(dbRef, dataToSeed);
 
       toast({
         title: "Database Seeded",
-        description: "Sample data has been added based on the new structure.",
+        description: "Sample data has been added and your admin permissions are preserved.",
       });
     } catch (error) {
       console.error("Error seeding database:", error);
