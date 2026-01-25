@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -19,14 +18,12 @@ import {
   Settings,
   University,
   CalendarPlus,
-  Star,
 } from 'lucide-react';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/approvals', label: 'Verification', icon: CheckCircle },
   { href: '/add-events', label: 'Add Events', icon: CalendarPlus },
-  { href: '/gamification', label: 'Gamification', icon: Star },
   { href: '/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/portfolios', label: 'Student Details', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },

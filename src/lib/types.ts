@@ -32,27 +32,6 @@ export type Student = {
   };
 };
 
-export type Badge = {
-    id: string;
-    adminId: string;
-    name:string;
-    description: string;
-    icon: "Star" | "Award" | "Trophy";
-};
-
-export type AwardedBadge = {
-    id: string;
-    badge: {
-        id: string;
-        name: string;
-        description: string;
-        icon: "Star" | "Award" | "Trophy";
-    };
-    studentId: string;
-    adminId: string;
-    awardedAt: string | number;
-};
-
 export type GpaData = {
     [key: `sem-${number}`]: number;
     gpa: number;
