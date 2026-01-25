@@ -9,8 +9,14 @@
  * - ActivityApprovalRecommendationsOutput - The return type for the activityApprovalRecommendations function.
  */
 
-import {ai} from '@/ai/genkit';
+import { configureGenkit, ai } from '@genkit-ai/core';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'zod';
+
+// Configure Genkit directly in the flow file to avoid module initialization issues.
+configureGenkit({
+  plugins: [googleAI()],
+});
 
 const ActivityApprovalRecommendationsInputSchema = z.object({
   studentName: z.string().describe('The name of the student submitting the activity.'),

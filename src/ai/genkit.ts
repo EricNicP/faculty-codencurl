@@ -1,8 +1,3 @@
-import { configureGenkit, ai } from '@genkit-ai/core';
-import { googleAI } from '@genkit-ai/googleai';
-
-configureGenkit({
-  plugins: [googleAI()],
-});
-
-export { ai };
+// This file is intentionally left blank.
+// The AI configuration has been moved directly into the flow files 
+// to prevent module initialization errors in the Next.js environment.
