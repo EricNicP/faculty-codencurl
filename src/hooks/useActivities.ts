@@ -63,6 +63,17 @@ export function useActivities() {
     const activityRef = ref(rtdb, `participated_events/${activityId}`);
     await update(activityRef, { status });
   };
+  
+  const bulkUpdateActivityStatus = async (activityIds: string[], status: 'Verified' | 'Not-Verified') => {
+    if (!user) return;
+    const updates: { [key: string]: any } = {};
+    activityIds.forEach(id => {
+      updates[`/participated_events/${id}/status`] = status;
+    });
+    if (Object.keys(updates).length > 0) {
+      await update(ref(rtdb), updates);
+    }
+  };
 
-  return { activities, loading, updateActivityStatus };
+  return { activities, loading, updateActivityStatus, bulkUpdateActivityStatus };
 }

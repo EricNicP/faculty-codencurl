@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -25,28 +25,40 @@ import type { Activity } from "@/lib/types";
 import { MoreHorizontal, Check, X, FileText, Lightbulb } from "lucide-react";
 import AiRecommendationDialog from "./ai-recommendation-dialog";
 import { useToast } from "@/hooks/use-toast";
-import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Checkbox } from "@/components/ui/checkbox";
 
 type ApprovalsTableProps = {
-  categoryFilter: string;
-  statusFilter: string;
+  activities: Activity[];
+  loading: boolean;
+  selectedIds: string[];
+  setSelectedIds: (ids: string[] | ((prev: string[]) => string[])) => void;
+  updateActivityStatus: (activityId: string, newStatus: Activity["status"]) => void;
 };
 
-export default function ApprovalsTable({ categoryFilter, statusFilter }: ApprovalsTableProps) {
-  const { activities, loading, updateActivityStatus } = useActivities();
+export default function ApprovalsTable({ activities, loading, selectedIds, setSelectedIds, updateActivityStatus }: ApprovalsTableProps) {
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
   const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
 
-  const filteredActivities = useMemo(() => {
-    return activities.filter(activity => {
-      const categoryMatch = categoryFilter === 'all' || activity.category === categoryFilter;
-      const statusMatch = statusFilter === 'all' || activity.status === statusFilter;
-      return categoryMatch && statusMatch;
-    });
-  }, [activities, categoryFilter, statusFilter]);
+  const unverifiedActivities = activities.filter(activity => activity.status === "Not-Verified");
 
+  const handleSelectAll = (checked: boolean | 'indeterminate') => {
+    if (checked === true) {
+      setSelectedIds(unverifiedActivities.map(a => a.id));
+    } else {
+      setSelectedIds([]);
+    }
+  };
+
+  const handleSelectOne = (id: string, checked: boolean) => {
+    if (checked) {
+      setSelectedIds(prev => [...prev, id]);
+    } else {
+      setSelectedIds(prev => prev.filter(selectedId => selectedId !== id));
+    }
+  };
+  
   const handleStatusChange = (activityId: string, newStatus: Activity["status"]) => {
     if (newStatus === 'Verified' || newStatus === 'Not-Verified') {
       updateActivityStatus(activityId, newStatus);
@@ -54,6 +66,8 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
         title: `Activity ${newStatus}`,
         description: `The activity has been successfully updated.`,
       });
+      // Deselect if it was selected
+      setSelectedIds(prev => prev.filter(id => id !== activityId));
     }
   };
   
@@ -85,12 +99,23 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
     }
   };
 
+  const isAllSelected = unverifiedActivities.length > 0 && selectedIds.length === unverifiedActivities.length;
+  const isSomeSelected = selectedIds.length > 0 && selectedIds.length < unverifiedActivities.length;
+
   return (
     <>
       <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <Table>
           <TableHeader>
             <TableRow>
+               <TableHead className="w-[50px]">
+                 <Checkbox
+                  checked={isAllSelected ? true : isSomeSelected ? 'indeterminate' : false}
+                  onCheckedChange={handleSelectAll}
+                  aria-label="Select all unverified"
+                  disabled={unverifiedActivities.length === 0}
+                />
+              </TableHead>
               <TableHead>Student</TableHead>
               <TableHead>Activity Title</TableHead>
               <TableHead>Category</TableHead>
@@ -102,6 +127,7 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
           <TableBody>
             {loading && Array.from({length: 5}).map((_, i) => (
                 <TableRow key={`skeleton-${i}`}>
+                    <TableCell><Skeleton className="h-5 w-5" /></TableCell>
                     <TableCell><Skeleton className="h-10 w-32" /></TableCell>
                     <TableCell><Skeleton className="h-5 w-40" /></TableCell>
                     <TableCell><Skeleton className="h-5 w-24" /></TableCell>
@@ -110,8 +136,17 @@ export default function ApprovalsTable({ categoryFilter, statusFilter }: Approva
                     <TableCell className="text-right"><Skeleton className="h-8 w-8" /></TableCell>
                 </TableRow>
             ))}
-            {!loading && filteredActivities.map((activity) => (
-              <TableRow key={activity.id}>
+            {!loading && activities.map((activity) => (
+              <TableRow key={activity.id} data-state={selectedIds.includes(activity.id) ? "selected" : "unselected"}>
+                <TableCell>
+                  {activity.status === 'Not-Verified' ? (
+                    <Checkbox
+                      checked={selectedIds.includes(activity.id)}
+                      onCheckedChange={(checked) => handleSelectOne(activity.id, !!checked)}
+                      aria-label={`Select activity for ${activity.student.name}`}
+                    />
+                  ) : null}
+                </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Image
