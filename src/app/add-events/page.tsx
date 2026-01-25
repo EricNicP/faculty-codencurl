@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { Student } from "@/lib/types";
 import { useStudents } from "@/hooks/useStudents";
+import { ACTIVITY_CATEGORIES } from "@/lib/constants";
 
 const eventSchema = z.object({
   type: z.string().min(1, "Category is required"),
@@ -196,12 +197,9 @@ export default function AddEventsPage() {
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
-                                <SelectItem value="Certifications earned">Certifications earned</SelectItem>
-                                <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
-                                <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
-                                <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
-                                <SelectItem value="Community services done">Community services done</SelectItem>
+                                  {ACTIVITY_CATEGORIES.map(category => (
+                                    <SelectItem key={category} value={category}>{category}</SelectItem>
+                                  ))}
                                 </SelectContent>
                             </Select>
                             <FormMessage />

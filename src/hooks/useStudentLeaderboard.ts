@@ -4,16 +4,7 @@ import { useMemo } from 'react';
 import { useActivities } from './useActivities';
 import { useStudents } from './useStudents';
 import type { Activity, StudentLeaderboardData } from '@/lib/types';
-
-// 1. A clear and simple scoring system for each activity category.
-const SCORE_MAP: { [key: string]: number } = {
-  "Leadership roles and internships": 10,
-  "Competitions and academic contests": 8,
-  "Conferences and workshops attended": 6,
-  "Certifications earned": 5,
-  "Club activities and volunteering efforts": 4,
-  "Community services done": 2,
-};
+import { ACTIVITY_SCORE_MAP } from '@/lib/constants';
 
 // Helper function to determine a student's "Employability Index" based on their score.
 const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabilityIndex'] => {
@@ -23,7 +14,7 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
   return 'N/A';
 };
 
-// 2. Simplified logic to calculate the score for a single activity.
+// Simplified logic to calculate the score for a single activity.
 const calculateActivityScore = (activity: Activity): number => {
   // Ensure we have a category to work with, trim whitespace, and convert to lower case for consistent matching.
   const activityCategory = (activity.category || '').trim().toLowerCase();
@@ -33,10 +24,10 @@ const calculateActivityScore = (activity: Activity): number => {
   }
   
   // Find the matching category key from our score map, ignoring case.
-  const matchedKey = Object.keys(SCORE_MAP).find(key => key.toLowerCase() === activityCategory);
+  const matchedKey = Object.keys(ACTIVITY_SCORE_MAP).find(key => key.toLowerCase() === activityCategory);
 
   // If a matching category is found in our map, return its score. Otherwise, return 0.
-  return matchedKey ? SCORE_MAP[matchedKey] : 0;
+  return matchedKey ? ACTIVITY_SCORE_MAP[matchedKey] : 0;
 };
 
 export function useStudentLeaderboard() {
@@ -61,24 +52,24 @@ export function useStudentLeaderboard() {
         studentScores[student.id] = { score: 0, categoryPoints: {} };
     });
 
-    // 3. Loop through each verified activity to calculate and assign points.
+    // Loop through each verified activity to calculate and assign points.
     verifiedActivities.forEach(activity => {
       // Ensure the student for this activity exists in our records.
       if (studentScores[activity.uid]) {
         const activityScore = calculateActivityScore(activity);
         studentScores[activity.uid].score += activityScore;
-
-        const categoryKey = Object.keys(SCORE_MAP).find(key => key.toLowerCase() === (activity.category || '').trim().toLowerCase()) || 'Other';
+        
+        const category = activity.category || 'Other';
 
         // Track points per category to find the student's top strength.
-        if (!studentScores[activity.uid].categoryPoints[categoryKey]) {
-          studentScores[activity.uid].categoryPoints[categoryKey] = 0;
+        if (!studentScores[activity.uid].categoryPoints[category]) {
+          studentScores[activity.uid].categoryPoints[category] = 0;
         }
-        studentScores[activity.uid].categoryPoints[categoryKey] += activityScore;
+        studentScores[activity.uid].categoryPoints[category] += activityScore;
       }
     });
 
-    // 4. Transform the raw scores into the final leaderboard data structure.
+    // Transform the raw scores into the final leaderboard data structure.
     const rankedStudents: Omit<StudentLeaderboardData, 'rank'>[] = Object.keys(studentScores).map(studentId => {
       const studentData = students.find(s => s.id === studentId);
       // This should always find a student, but it's a good safeguard.
@@ -99,7 +90,7 @@ export function useStudentLeaderboard() {
       };
     }).filter((s): s is Omit<StudentLeaderboardData, 'rank'> => s !== null);
 
-    // 5. Sort students by score in descending order and assign a rank.
+    // Sort students by score in descending order and assign a rank.
     return rankedStudents
       .sort((a, b) => b.score - a.score)
       .map((student, index) => ({

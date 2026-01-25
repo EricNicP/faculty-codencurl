@@ -34,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Activity } from "@/lib/types";
+import { ACTIVITY_CATEGORIES } from "@/lib/constants";
 
 export default function AnalyticsPage() {
   const [activityType, setActivityType] = useState<string>("all");
@@ -119,12 +120,9 @@ export default function AnalyticsPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Categories</SelectItem>
-              <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
-              <SelectItem value="Certifications earned">Certifications earned</SelectItem>
-              <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
-              <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
-              <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
-              <SelectItem value="Community services done">Community services done</SelectItem>
+              {ACTIVITY_CATEGORIES.map(category => (
+                <SelectItem key={category} value={category}>{category}</SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Button onClick={handleDownload}>
