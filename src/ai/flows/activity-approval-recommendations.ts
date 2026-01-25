@@ -44,41 +44,34 @@ export type ActivityApprovalRecommendationsOutput = z.infer<
 export async function activityApprovalRecommendations(
   input: ActivityApprovalRecommendationsInput
 ): Promise<ActivityApprovalRecommendationsOutput> {
-  return activityApprovalRecommendationsFlow(input);
-}
-
-const activityApprovalRecommendationsPrompt = ai.definePrompt({
-  name: 'activityApprovalRecommendationsPrompt',
-  input: {schema: ActivityApprovalRecommendationsInputSchema},
-  output: {schema: ActivityApprovalRecommendationsOutputSchema},
-  model: 'gemini-1.0-pro',
-  prompt: `You are an AI assistant that provides recommendations for teachers on whether to approve or reject student activities.
+  const prompt = `You are an AI assistant that provides recommendations for teachers on whether to approve or reject student activities.
 
   Based on the following information, provide a recommendation with a brief justification:
 
-  Student Name: {{{studentName}}}
-  Activity Title: {{{activityTitle}}}
-  Activity Type: {{{activityType}}}
-  Student Performance: {{{studentPerformance}}}
-  Historical Data: {{{historicalData}}}
+  Student Name: ${input.studentName}
+  Activity Title: ${input.activityTitle}
+  Activity Type: ${input.activityType}
+  Student Performance: ${input.studentPerformance}
+  Historical Data: ${input.historicalData}
 
   Provide a clear recommendation (Approve or Reject) and a 1-2 sentence justification for your decision.
-  `,
-});
+  Respond with a JSON object that conforms to this schema: ${JSON.stringify(ActivityApprovalRecommendationsOutputSchema.jsonSchema)}
+  `;
 
-const activityApprovalRecommendationsFlow = ai.defineFlow(
-  {
-    name: 'activityApprovalRecommendationsFlow',
-    inputSchema: ActivityApprovalRecommendationsInputSchema,
-    outputSchema: ActivityApprovalRecommendationsOutputSchema,
-  },
-  async input => {
-    const {output} = await activityApprovalRecommendationsPrompt(input);
-    if (!output) {
+  const { output } = await ai.generate({
+    model: 'gemini-1.0-pro',
+    prompt: prompt,
+    output: {
+        format: 'json',
+        schema: ActivityApprovalRecommendationsOutputSchema,
+    }
+  });
+
+  if (!output) {
       throw new Error(
         'AI failed to generate a recommendation in the expected format.'
       );
-    }
-    return output;
   }
-);
+  
+  return output;
+}
