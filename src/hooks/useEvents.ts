@@ -23,14 +23,16 @@ export function useEvents() {
     const eventsRef = ref(rtdb, 'events');
     
     const unsubscribe = onValue(eventsRef, (snapshot) => {
-      const eventsData: Event[] = [];
-      const data = snapshot.val();
-      if (data) {
-          for (const id in data) {
-              eventsData.push({ id, ...data[id] });
-          }
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        const eventsData: Event[] = Object.keys(data).map(id => ({
+          id,
+          ...data[id]
+        }));
+        setEvents(eventsData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
+      } else {
+        setEvents([]);
       }
-      setEvents(eventsData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()));
       setLoading(false);
     }, (error) => {
       console.error("Error fetching events: ", error);
