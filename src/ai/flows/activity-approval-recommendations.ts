@@ -66,6 +66,11 @@ const activityApprovalRecommendationsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await activityApprovalRecommendationsPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error(
+        'AI failed to generate a recommendation in the expected format.'
+      );
+    }
+    return output;
   }
 );
