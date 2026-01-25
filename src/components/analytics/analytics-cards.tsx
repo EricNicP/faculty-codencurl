@@ -20,8 +20,8 @@ const analyticsCardsData = [
     description: 'All activities recorded',
   },
   {
-    title: 'Approved Activities',
-    valueKey: 'approved',
+    title: 'Verified Activities',
+    valueKey: 'verified',
     icon: CheckCircle,
     descriptionKey: 'approvalRate',
     iconClass: 'text-blue-500'
@@ -36,8 +36,8 @@ const analyticsCardsData = [
   {
     title: 'Rejection Rate',
     valueKey: 'rejectionRate',
+    description: 'This is not tracked',
     icon: XCircle,
-    description: 'Percentage of rejected activities',
     iconClass: 'text-red-500'
   },
 ];
@@ -48,17 +48,17 @@ export default function AnalyticsCards() {
 
   const cardData = useMemo(() => {
     const total = activities.length;
-    const approved = activities.filter(a => a.status === 'Approved').length;
-    const pending = activities.filter(a => a.status === 'Pending').length;
-    const rejected = activities.filter(a => a.status === 'Rejected').length;
-    const approvalRate = total > 0 ? `${Math.round((approved / total) * 100)}% approval rate` : 'N/A';
-    const rejectionRate = total > 0 ? `${((rejected / total) * 100).toFixed(1)}%` : '0%';
+    const verified = activities.filter(a => a.status === 'Verified').length;
+    const pending = activities.filter(a => a.status === 'Not-Verified').length;
+    const approvalRate = total > 0 ? `${Math.round((verified / total) * 100)}% approval rate` : 'N/A';
+    
+    // There is no "rejected" status, so this will be 0.
+    const rejectionRate = '0%';
 
     return {
       total,
-      approved,
+      verified,
       pending,
-      rejected,
       approvalRate,
       rejectionRate
     };

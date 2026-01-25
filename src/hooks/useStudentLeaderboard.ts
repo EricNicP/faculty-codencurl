@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -23,11 +22,12 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
 };
 
 const calculateActivityScore = (activity: Activity): number => {
-  let score = SCORE_MAP[activity.category] || 0;
+  const category = activity.category.trim();
+  let score = SCORE_MAP[category] || 0;
   const title = activity.activityTitle.toLowerCase();
 
   // Override score for Seminars to 3 points as requested
-  if (activity.category === 'Conferences and workshops attended' && title.includes('seminar')) {
+  if (category === 'Conferences and workshops attended' && title.includes('seminar')) {
     score = 3;
   }
 

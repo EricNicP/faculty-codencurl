@@ -33,11 +33,9 @@ export default function AnalyticsTable({ filter }: AnalyticsTableProps) {
 
   const getStatusVariant = (status: Activity["status"]) => {
     switch (status) {
-      case "Approved":
+      case "Verified":
         return "default";
-      case "Pending":
-        return "secondary";
-      case "Rejected":
+      case "Not-Verified":
         return "destructive";
       default:
         return "outline";
@@ -56,14 +54,14 @@ export default function AnalyticsTable({ filter }: AnalyticsTableProps) {
             <TableHeader>
               <TableRow className="bg-muted/50">
                 <TableHead>Student</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading && Array.from({length: 10}).map((_, i) => (
                 <TableRow key={`skeleton-${i}`}>
                     <TableCell><Skeleton className="h-5 w-32" /></TableCell>
-                    <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                    <TableCell className="text-right"><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
                 </TableRow>
               ))}
               {!loading && filteredActivities.map((activity) => (

@@ -27,8 +27,8 @@ const barChartConfig = {
 }
 
 const lineChartConfig = {
-  approved: {
-    label: "Approved",
+  verified: {
+    label: "Verified",
     color: "hsl(var(--chart-2))",
   },
   pending: {
@@ -46,9 +46,9 @@ export default function AnalyticsCharts() {
     activities.forEach(activity => {
       const monthIndex = new Date(activity.date).getMonth();
       data[monthIndex].submissions += 1;
-      if (activity.status === 'Approved') {
-        data[monthIndex].approved += 1;
-      } else if (activity.status === 'Pending') {
+      if (activity.status === 'Verified') {
+        data[monthIndex].verified += 1;
+      } else if (activity.status === 'Not-Verified') {
         data[monthIndex].pending += 1;
       }
     });
@@ -86,8 +86,8 @@ export default function AnalyticsCharts() {
 
       <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
         <CardHeader>
-          <CardTitle>Approval Trends</CardTitle>
-          <CardDescription>Monthly trends for approved vs. pending activities</CardDescription>
+          <CardTitle>Verification Trends</CardTitle>
+          <CardDescription>Monthly trends for verified vs. pending activities</CardDescription>
         </CardHeader>
         <CardContent className="pl-2">
             {loading ? <Skeleton className="h-[300px] w-full" /> : (
@@ -101,7 +101,7 @@ export default function AnalyticsCharts() {
                           axisLine={false}
                       />
                       <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                      <Line dataKey="approved" type="monotone" stroke="var(--color-approved)" strokeWidth={2} dot={true} />
+                      <Line dataKey="verified" type="monotone" stroke="var(--color-verified)" strokeWidth={2} dot={true} />
                       <Line dataKey="pending" type="monotone" stroke="var(--color-pending)" strokeWidth={2} dot={true} />
                   </LineChart>
               </ChartContainer>

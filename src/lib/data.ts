@@ -31,18 +31,18 @@ export const dashboardCardsData = [
 ];
 
 export const monthlyParticipationDataTemplate = [
-  { month: 'Jan', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Feb', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Mar', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Apr', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'May', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Jun', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Jul', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Aug', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Sep', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Oct', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Nov', participants: 0, submissions: 0, approved: 0, pending: 0 },
-  { month: 'Dec', participants: 0, submissions: 0, approved: 0, pending: 0 },
+  { month: 'Jan', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Feb', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Mar', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Apr', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'May', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Jun', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Jul', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Aug', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Sep', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Oct', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Nov', participants: 0, submissions: 0, verified: 0, pending: 0 },
+  { month: 'Dec', participants: 0, submissions: 0, verified: 0, pending: 0 },
 ];
 
 export const activityTypeDataTemplate = [
