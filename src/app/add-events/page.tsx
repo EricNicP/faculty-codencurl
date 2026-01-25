@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -45,7 +44,6 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { Student } from "@/lib/types";
 import { useStudents } from "@/hooks/useStudents";
-import EventsList from "./components/events-list";
 
 const eventSchema = z.object({
   type: z.string().min(1, "Category is required"),
@@ -310,8 +308,6 @@ export default function AddEventsPage() {
               </Form>
           </CardContent>
       </Card>
-      
-      <EventsList />
     </div>
   );
 }
