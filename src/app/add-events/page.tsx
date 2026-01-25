@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { rtdb } from "@/lib/firebase";
@@ -154,160 +154,161 @@ export default function AddEventsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Add New Event</h1>
-        <p className="text-muted-foreground">Create events and see which students are likely to be interested.</p>
-      </div>
+        <div>
+            <h1 className="text-3xl font-bold tracking-tight">Add New Event</h1>
+            <p className="text-muted-foreground">Create events and see which students are likely to be interested.</p>
+        </div>
 
-      <Card className="max-w-3xl mx-auto rounded-2xl border shadow-lg">
-          <CardHeader>
-              <CardTitle>Event Details</CardTitle>
-              <CardDescription>
-              Fill out the form below to create a new event.
-              </CardDescription>
-          </CardHeader>
-          <CardContent>
-              <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                  control={form.control}
-                  name="type"
-                  render={({ field }) => (
-                      <FormItem>
-                      <FormLabel>Type</FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
-                          <FormControl>
-                          <SelectTrigger>
-                              <SelectValue placeholder="Select a type" />
-                          </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                          <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
-                          <SelectItem value="Certifications earned">Certifications earned</SelectItem>
-                          <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
-                          <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
-                          <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
-                          <SelectItem value="Community services done">Community services done</SelectItem>
-                          </SelectContent>
-                      </Select>
-                      <FormMessage />
-                      </FormItem>
-                  )}
-                  />
+        <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+            <CardHeader>
+                <CardTitle>Event Details</CardTitle>
+                <CardDescription>
+                Fill out the form below to create a new event.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <FormField
+                        control={form.control}
+                        name="title"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Event Title</FormLabel>
+                            <FormControl>
+                                <Input placeholder="e.g., Introduction to AI" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="type"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Type</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select a type" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                <SelectItem value="Conferences and workshops attended">Conferences and workshops attended</SelectItem>
+                                <SelectItem value="Certifications earned">Certifications earned</SelectItem>
+                                <SelectItem value="Club activities and volunteering efforts">Club activities and volunteering efforts</SelectItem>
+                                <SelectItem value="Competitions and academic contests">Competitions and academic contests</SelectItem>
+                                <SelectItem value="Leadership roles and internships">Leadership roles and internships</SelectItem>
+                                <SelectItem value="Community services done">Community services done</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </div>
+                    
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <FormField
+                            control={form.control}
+                            name="date"
+                            render={({ field }) => (
+                            <FormItem className="flex flex-col">
+                                <FormLabel>Date</FormLabel>
+                                <Popover>
+                                <PopoverTrigger asChild>
+                                    <FormControl>
+                                    <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                        "pl-3 text-left font-normal",
+                                        !field.value && "text-muted-foreground"
+                                        )}
+                                    >
+                                        {field.value ? (
+                                        format(field.value, "PPP")
+                                        ) : (
+                                        <span>Pick a date</span>
+                                        )}
+                                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                    </Button>
+                                    </FormControl>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="start">
+                                    <Calendar
+                                    mode="single"
+                                    selected={field.value}
+                                    onSelect={field.onChange}
+                                    disabled={(date) =>
+                                        date < new Date(new Date().setHours(0,0,0,0))
+                                    }
+                                    initialFocus
+                                    />
+                                </PopoverContent>
+                                </Popover>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="noOfAttendees"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Number of Attendees</FormLabel>
+                                <FormControl>
+                                <Input type="number" placeholder="e.g., 50" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                    </div>
 
-                  <FormField
-                  control={form.control}
-                  name="title"
-                  render={({ field }) => (
-                      <FormItem>
-                      <FormLabel>Event Title</FormLabel>
-                      <FormControl>
-                          <Input placeholder="e.g., Introduction to AI" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                      </FormItem>
-                  )}
-                  />
+                    <FormField
+                    control={form.control}
+                    name="keywords"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Keywords</FormLabel>
+                        <FormControl>
+                            <Input placeholder="AI, ML, Data Science (comma-separated)" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
 
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  <FormField
-                      control={form.control}
-                      name="date"
-                      render={({ field }) => (
-                      <FormItem className="flex flex-col">
-                          <FormLabel>Date</FormLabel>
-                          <Popover>
-                          <PopoverTrigger asChild>
-                              <FormControl>
-                              <Button
-                                  variant={"outline"}
-                                  className={cn(
-                                  "pl-3 text-left font-normal",
-                                  !field.value && "text-muted-foreground"
-                                  )}
-                              >
-                                  {field.value ? (
-                                  format(field.value, "PPP")
-                                  ) : (
-                                  <span>Pick a date</span>
-                                  )}
-                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                              </Button>
-                              </FormControl>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
-                              <Calendar
-                              mode="single"
-                              selected={field.value}
-                              onSelect={field.onChange}
-                              disabled={(date) =>
-                                  date < new Date(new Date().setHours(0,0,0,0))
-                              }
-                              initialFocus
-                              />
-                          </PopoverContent>
-                          </Popover>
-                          <FormMessage />
-                      </FormItem>
-                      )}
-                  />
-                  <FormField
-                      control={form.control}
-                      name="noOfAttendees"
-                      render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>Number of Attendees</FormLabel>
-                          <FormControl>
-                          <Input type="number" placeholder="e.g., 50" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                      </FormItem>
-                      )}
-                  />
-                  </div>
+                    <FormField
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Description</FormLabel>
+                        <FormControl>
+                            <Textarea
+                            placeholder="Provide a detailed description of the event..."
+                            className="min-h-[120px]"
+                            {...field}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
 
-                  <FormField
-                  control={form.control}
-                  name="keywords"
-                  render={({ field }) => (
-                      <FormItem>
-                      <FormLabel>Keywords</FormLabel>
-                      <FormControl>
-                          <Input placeholder="AI, ML, Data Science (comma-separated)" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                      </FormItem>
-                  )}
-                  />
-
-                  <FormField
-                  control={form.control}
-                  name="description"
-                  render={({ field }) => (
-                      <FormItem>
-                      <FormLabel>Description</FormLabel>
-                      <FormControl>
-                          <Textarea
-                          placeholder="Provide a detailed description of the event..."
-                          className="min-h-[120px]"
-                          {...field}
-                          />
-                      </FormControl>
-                      <FormMessage />
-                      </FormItem>
-                  )}
-                  />
-
-                  <Button type="submit" disabled={isLoading}>
-                  {isLoading && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  )}
-                  Create Event
-                  </Button>
-              </form>
-              </Form>
-          </CardContent>
-      </Card>
+                    <Button type="submit" disabled={isLoading}>
+                    {isLoading && (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    )}
+                    Create Event
+                    </Button>
+                </form>
+                </Form>
+            </CardContent>
+        </Card>
     </div>
   );
 }
