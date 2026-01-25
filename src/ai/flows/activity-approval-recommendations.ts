@@ -44,6 +44,7 @@ const activityApprovalRecommendationsPrompt = ai.definePrompt({
   name: 'activityApprovalRecommendationsPrompt',
   input: {schema: ActivityApprovalRecommendationsInputSchema},
   output: {schema: ActivityApprovalRecommendationsOutputSchema},
+  model: 'gemini-1.0-pro',
   prompt: `You are an AI assistant that provides recommendations for teachers on whether to approve or reject student activities.
 
   Based on the following information, provide a recommendation with a brief justification:
