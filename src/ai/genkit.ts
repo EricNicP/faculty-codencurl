@@ -1,6 +1,8 @@
-import {genkit} from '@genkit-ai/core';
-import {googleAI} from '@genkit-ai/googleai';
+import { configureGenkit, genkit } from '@genkit-ai/core';
+import { googleAI } from '@genkit-ai/googleai';
 
-export const ai = genkit({
+configureGenkit({
   plugins: [googleAI()],
 });
+
+export const ai = genkit;
