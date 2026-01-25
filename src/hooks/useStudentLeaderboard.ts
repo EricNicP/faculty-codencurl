@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -46,6 +47,10 @@ export function useStudentLeaderboard() {
 
   const leaderboardData = useMemo(() => {
     if (loading) return [];
+
+    const verifiedActivities = activities.filter(
+      (activity) => activity.status === 'Verified'
+    );
     
     const studentScores: { [studentId: string]: { score: number; categoryPoints: { [key: string]: number } } } = {};
 
@@ -53,7 +58,7 @@ export function useStudentLeaderboard() {
         studentScores[student.id] = { score: 0, categoryPoints: {} };
     });
 
-    activities.forEach(activity => {
+    verifiedActivities.forEach(activity => {
       if (studentScores[activity.uid]) {
         const activityScore = calculateActivityScore(activity);
         studentScores[activity.uid].score += activityScore;
