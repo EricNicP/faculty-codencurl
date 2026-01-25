@@ -16,7 +16,7 @@ import { useStudents } from "@/hooks/useStudents";
 import type { Badge as BadgeType } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { rtdb } from "@/lib/firebase";
-import { ref, push, serverTimestamp } from "firebase/database";
+import { ref, push, serverTimestamp, set } from "firebase/database";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -58,10 +58,22 @@ export default function AwardBadgeDialog({ open, onOpenChange, badge }: AwardBad
         awardedAt: serverTimestamp(),
       });
 
+      // Create a notification for the student
+      const studentNotificationsRef = ref(rtdb, `student_notifications/${selectedStudentId}`);
+      const newNotificationRef = push(studentNotificationsRef);
+      await set(newNotificationRef, {
+          type: 'badge_awarded',
+          message: `Congratulations! You've been awarded the "${badge.name}" badge.`,
+          timestamp: serverTimestamp(),
+          read: false,
+          badgeName: badge.name,
+          badgeIcon: badge.icon,
+      });
+
       const student = students.find(s => s.id === selectedStudentId);
       toast({
         title: "Badge Awarded!",
-        description: `The "${badge.name}" badge has been awarded to ${student?.name}.`,
+        description: `The "${badge.name}" badge has been awarded to ${student?.name}. A notification has been sent.`,
       });
       onOpenChange(false);
       setSelectedStudentId(null);

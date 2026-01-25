@@ -1,6 +1,44 @@
+
 {
   "rules": {
-    ".read": "root.child('admins').child(auth.uid).exists()",
-    ".write": "root.child('admins').child(auth.uid).exists()"
+    "admins": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "events": {
+      ".read": "root.child('admins').child(auth.uid).exists()",
+      ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "participated_events": {
+      ".read": "root.child('admins').child(auth.uid).exists()",
+      ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "users": {
+      ".read": "root.child('admins').child(auth.uid).exists()"
+    },
+    "attendance": {
+       ".read": "root.child('admins').child(auth.uid).exists()",
+       ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "gpa": {
+       ".read": "root.child('admins').child(auth.uid).exists()",
+       ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "event_interests": {
+        ".read": "root.child('admins').child(auth.uid).exists()",
+        ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "awarded_badges": {
+      ".read": "root.child('admins').child(auth.uid).exists()",
+      ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "student_notifications": {
+      "$studentId": {
+        ".write": "root.child('admins').child(auth.uid).exists()",
+        ".read": "root.child('admins').child(auth.uid).exists() || $studentId === auth.uid"
+      }
+    }
   }
 }

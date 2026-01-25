@@ -99,6 +99,18 @@ const dbData = {
       "gpa": 7.9,
       "email": "xyz@gmail.com"
     }
+  },
+  "student_notifications": {
+    "NUxHmVwkAghPP9nGKBbqYDJUD6k1": {
+      "-O_dummyNotificationId": {
+        "type": "badge_awarded",
+        "message": "Congratulations! You've been awarded the \\"Star Student\\" badge.",
+        "timestamp": 1672531200000,
+        "read": false,
+        "badgeName": "Star Student",
+        "badgeIcon": "Star"
+      }
+    }
   }
 };
 
