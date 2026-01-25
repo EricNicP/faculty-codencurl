@@ -32,15 +32,16 @@ export default function PortfolioViewer() {
   const { students, loading: studentsLoading } = useStudents();
   const { activities, loading: activitiesLoading } = useActivities();
   const [searchTerm, setSearchTerm] = useState("");
+  const [appliedSearchTerm, setAppliedSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const filteredStudents = useMemo(() => {
     return students.filter(student => 
-      student.name.toLowerCase().includes(searchTerm.toLowerCase())
+      student.name.toLowerCase().includes(appliedSearchTerm.toLowerCase())
     );
-  }, [students, searchTerm]);
+  }, [students, appliedSearchTerm]);
 
   const handleSelectStudent = (student: Student) => {
     setSelectedStudent(student);
@@ -55,6 +56,21 @@ export default function PortfolioViewer() {
     params.delete('studentId');
     router.push(`/portfolios?${params.toString()}`);
   }
+  
+  const handleSearch = () => {
+    setAppliedSearchTerm(searchTerm);
+    const params = new URLSearchParams(searchParams.toString());
+    if (searchTerm) {
+      params.set("q", searchTerm);
+    } else {
+      params.delete("q");
+    }
+    // Remove studentId when performing a new search from the list view
+    if (!selectedStudent) {
+        params.delete('studentId');
+    }
+    router.push(`/portfolios?${params.toString()}`);
+  };
 
   const handleDownloadPdf = () => {
     if (!selectedStudent) {
@@ -135,7 +151,13 @@ export default function PortfolioViewer() {
     const studentId = searchParams.get('studentId');
     const query = searchParams.get('q');
 
-    if(query) setSearchTerm(query);
+    if(query) {
+      setSearchTerm(query);
+      setAppliedSearchTerm(query);
+    } else {
+        setSearchTerm('');
+        setAppliedSearchTerm('');
+    }
 
     if (studentId && students.length > 0) {
       const student = students.find(s => s.id === studentId);
@@ -144,16 +166,6 @@ export default function PortfolioViewer() {
         setSelectedStudent(null);
     }
   }, [searchParams, students]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (searchTerm) {
-        params.set('q', searchTerm);
-    } else {
-        params.delete('q');
-    }
-    router.replace(`/portfolios?${params.toString()}`, {scroll: false});
-  }, [searchTerm, router, searchParams]);
 
 
   const isLoading = studentsLoading || activitiesLoading;
@@ -189,8 +201,14 @@ export default function PortfolioViewer() {
                 className="pl-10"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleSearch();
+                  }
+                }}
                 />
             </div>
+            <Button onClick={handleSearch}>Search</Button>
           </div>
         </CardContent>
       </Card>
