@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -22,12 +23,21 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
 };
 
 const calculateActivityScore = (activity: Activity): number => {
-  const category = activity.category.trim();
-  let score = SCORE_MAP[category] || 0;
+  const activityCategory = activity.category ? activity.category.trim().toLowerCase() : '';
+  
+  // Find the correct key from SCORE_MAP case-insensitively
+  const matchedKey = Object.keys(SCORE_MAP).find(key => key.toLowerCase() === activityCategory);
+
+  if (!matchedKey) {
+    return 0;
+  }
+
+  let score = SCORE_MAP[matchedKey];
+  
   const title = activity.activityTitle.toLowerCase();
 
   // Override score for Seminars to 3 points as requested
-  if (category === 'Conferences and workshops attended' && title.includes('seminar')) {
+  if (matchedKey.toLowerCase() === 'conferences and workshops attended' && title.includes('seminar')) {
     score = 3;
   }
 
@@ -63,10 +73,12 @@ export function useStudentLeaderboard() {
         const activityScore = calculateActivityScore(activity);
         studentScores[activity.uid].score += activityScore;
 
-        if (!studentScores[activity.uid].categoryPoints[activity.category]) {
-          studentScores[activity.uid].categoryPoints[activity.category] = 0;
+        const categoryKey = Object.keys(SCORE_MAP).find(key => key.toLowerCase() === (activity.category || '').trim().toLowerCase()) || 'Other';
+
+        if (!studentScores[activity.uid].categoryPoints[categoryKey]) {
+          studentScores[activity.uid].categoryPoints[categoryKey] = 0;
         }
-        studentScores[activity.uid].categoryPoints[activity.category] += activityScore;
+        studentScores[activity.uid].categoryPoints[categoryKey] += activityScore;
       }
     });
 
