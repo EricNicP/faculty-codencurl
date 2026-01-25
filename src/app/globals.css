@@ -21,8 +21,8 @@
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
+    --border: 255 30% 40%; /* Dark Violet Border */
+    --input: 255 30% 40%; /* Dark Violet Border */
     --ring: 255 70% 80%; /* Light Violet Ring */
     --radius: 0.75rem; /* Sharper corners */
 
@@ -43,7 +43,7 @@
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 255 80% 90%;
     --sidebar-accent-foreground: 255 30% 30%;
-    --sidebar-border: 255 80% 88%;
+    --sidebar-border: 255 30% 40%; /* Dark Violet Border */
     --sidebar-ring: 255 70% 80%;
   }
 
@@ -64,8 +64,8 @@
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 25.5%; /* Lighter border for definition */
-    --input: 217.2 32.6% 17.5%;
+    --border: 217.2 32.6% 30%; /* Lighter border for definition in dark mode */
+    --input: 217.2 32.6% 30%;
     --ring: 255 80% 85%;
     --radius: 0.75rem; /* Sharper corners */
 
@@ -86,7 +86,7 @@
     --sidebar-primary-foreground: 255 20% 15%; /* Active item text */
     --sidebar-accent: 217.2 32.6% 22.5%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 17.5%; /* Visible border */
+    --sidebar-border: 217.2 32.6% 30%; /* Visible border */
     --sidebar-ring: 255 80% 85%;
   }
 }
