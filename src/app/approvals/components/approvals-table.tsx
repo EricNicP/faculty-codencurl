@@ -22,8 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import type { Activity } from "@/lib/types";
-import { MoreHorizontal, Check, X, FileText, Lightbulb } from "lucide-react";
-import AiRecommendationDialog from "./ai-recommendation-dialog";
+import { MoreHorizontal, Check, X, FileText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -37,8 +36,6 @@ type ApprovalsTableProps = {
 };
 
 export default function ApprovalsTable({ activities, loading, selectedIds, setSelectedIds, updateActivityStatus }: ApprovalsTableProps) {
-  const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
-  const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const unverifiedActivities = activities.filter(activity => activity.status === "Not-Verified");
@@ -71,11 +68,6 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
     }
   };
   
-  const handleAiRecommendationClick = (activity: Activity) => {
-    setSelectedActivity(activity);
-    setIsAiDialogOpen(true);
-  };
-
   const handleViewProof = (activity: Activity) => {
     if (activity.proofUrl) {
       window.open(activity.proofUrl, "_blank", "noopener,noreferrer");
@@ -187,10 +179,6 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
                       <DropdownMenuItem onClick={() => handleViewProof(activity)}>
                         <FileText className="mr-2 h-4 w-4" /> View Proof
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => handleAiRecommendationClick(activity)}>
-                        <Lightbulb className="mr-2 h-4 w-4" /> AI Recommendation
-                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -199,11 +187,6 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
           </TableBody>
         </Table>
       </div>
-      <AiRecommendationDialog 
-        open={isAiDialogOpen}
-        onOpenChange={setIsAiDialogOpen}
-        activity={selectedActivity}
-      />
     </>
   );
 }
