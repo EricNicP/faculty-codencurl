@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Download, User, ChevronRight, Lightbulb } from "lucide-react";
+import { Search, Download, User, ChevronRight } from "lucide-react";
 import type { Student, Activity } from "@/lib/types";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
@@ -15,7 +15,6 @@ import { useActivities } from "@/hooks/useActivities";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import jsPDF from 'jspdf';
-import AiRecommendationDialog from "./ai-recommendation-dialog";
 import {
   Table,
   TableBody,
@@ -34,7 +33,6 @@ export default function PortfolioViewer() {
   const [searchTerm, setSearchTerm] = useState("");
   const [appliedSearchTerm, setAppliedSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
-  const [isAiDialogOpen, setIsAiDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const filteredStudents = useMemo(() => {
@@ -246,10 +244,6 @@ export default function PortfolioViewer() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                  <Button onClick={() => setIsAiDialogOpen(true)}>
-                    <Lightbulb className="mr-2 h-4 w-4" />
-                    Get AI Recommendations
-                  </Button>
                   <Button onClick={handleDownloadPdf} disabled={isLoading}>
                     <Download className="mr-2 h-4 w-4" />
                     {isLoading ? "Loading Data..." : "Download PDF"}
@@ -315,13 +309,6 @@ export default function PortfolioViewer() {
                 </Table>
             </CardContent>
           </Card>
-
-           <AiRecommendationDialog
-            open={isAiDialogOpen}
-            onOpenChange={setIsAiDialogOpen}
-            student={selectedStudent}
-            activities={studentActivities}
-          />
         </div>
       ) : !isLoading && (
         <Card className="rounded-2xl border shadow-lg">
