@@ -25,6 +25,11 @@ const calculateActivityScore = (activity: Activity): number => {
   let score = SCORE_MAP[activity.category] || 0;
   const title = activity.activityTitle.toLowerCase();
 
+  // Override score for Seminars to 3 points as requested
+  if (activity.category === 'Conferences and workshops attended' && title.includes('seminar')) {
+    score = 3;
+  }
+
   if (title.includes('national')) {
     score *= 1.5;
   } else if (title.includes('state')) {

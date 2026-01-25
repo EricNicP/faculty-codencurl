@@ -5,12 +5,15 @@ import LeaderboardPodium from "./components/leaderboard-podium";
 import LeaderboardChart from "./components/leaderboard-chart";
 import LeaderboardTable from "./components/leaderboard-table";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent } from "@/components/ui/card";
+import { BarChart } from "lucide-react";
 
 export default function StudentLeaderboardPage() {
     const { leaderboardData, loading } = useStudentLeaderboard();
 
     const topThree = leaderboardData.slice(0, 3);
     const topFiveForChart = leaderboardData.slice(0, 5);
+    const hasScores = leaderboardData.some(d => d.score > 0);
 
     return (
         <div className="space-y-8">
@@ -20,14 +23,14 @@ export default function StudentLeaderboardPage() {
             </div>
 
             {loading ? (
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                     <Skeleton className="h-48 rounded-2xl" />
                     <Skeleton className="h-48 rounded-2xl" />
                     <Skeleton className="h-48 rounded-2xl" />
                 </div>
-            ) : (
+            ) : hasScores ? (
                 <LeaderboardPodium topThreeStudents={topThree} />
-            )}
+            ) : null }
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                 <div className="lg:col-span-2">
@@ -40,8 +43,16 @@ export default function StudentLeaderboardPage() {
                 <div className="lg:col-span-1">
                      {loading ? (
                         <Skeleton className="h-[400px] rounded-2xl" />
-                    ) : (
+                    ) : hasScores ? (
                         <LeaderboardChart chartData={topFiveForChart} />
+                    ) : (
+                        <Card className="rounded-2xl border shadow-lg h-full flex flex-col items-center justify-center">
+                            <CardContent className="text-center text-muted-foreground p-6">
+                                <BarChart className="mx-auto h-12 w-12 mb-4 text-gray-400" />
+                                <h3 className="text-lg font-semibold">No Scores Available</h3>
+                                <p>The chart will be displayed once students have verified activities with scores.</p>
+                            </CardContent>
+                        </Card>
                     )}
                 </div>
             </div>

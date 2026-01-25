@@ -1,12 +1,13 @@
 "use client";
 
 import {
-  RadialBarChart,
-  RadialBar,
-  Legend,
-  ResponsiveContainer,
-  PolarAngleAxis,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
   Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
 } from "recharts";
 import {
   Card,
@@ -21,14 +22,10 @@ type LeaderboardChartProps = {
   chartData: StudentLeaderboardData[];
 };
 
-const COLORS = ["#8884d8", "#83a6ed", "#8dd1e1", "#82ca9d", "#a4de6c"];
-
 export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
-  const data = chartData.map((d, i) => ({
-    name: d.student.name,
-    score: d.score,
-    fill: COLORS[i % COLORS.length],
-  }));
+  // Bar chart expects data with names on one axis and values on the other.
+  // We'll reverse the data to show the highest scorer at the top of a vertical bar chart.
+  const data = chartData.slice(0, 5).reverse();
 
   return (
     <Card className="rounded-2xl border shadow-lg h-full">
@@ -38,27 +35,19 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <RadialBarChart
-            cx="50%"
-            cy="50%"
-            innerRadius="10%"
-            outerRadius="80%"
-            barSize={15}
+          <BarChart
             data={data}
-            startAngle={90}
-            endAngle={-270}
+            layout="vertical"
+            margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
           >
-            <PolarAngleAxis
-              type="number"
-              domain={[0, Math.max(...data.map(d => d.score), 100)]}
-              angleAxisId={0}
-              tick={false}
-            />
-            <RadialBar
-              background
-              dataKey="score"
-              angleAxisId={0}
-              cornerRadius={10}
+            <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+            <XAxis type="number" dataKey="score" />
+            <YAxis
+              dataKey="student.name"
+              type="category"
+              width={80}
+              tick={{ fontSize: 12 }}
+              interval={0}
             />
             <Tooltip
               content={({ payload }) => {
@@ -72,16 +61,14 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
                             Student
                           </span>
                           <span className="font-bold text-muted-foreground">
-                            {item.name}
+                            {item.student.name}
                           </span>
                         </div>
                         <div className="flex flex-col">
                           <span className="text-[0.70rem] uppercase text-muted-foreground">
                             Score
                           </span>
-                          <span className="font-bold">
-                            {item.score}
-                          </span>
+                          <span className="font-bold">{item.score}</span>
                         </div>
                       </div>
                     </div>
@@ -90,14 +77,13 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
                 return null;
               }}
             />
-            <Legend
-              iconSize={10}
-              layout="vertical"
-              verticalAlign="middle"
-              align="right"
-              wrapperStyle={{ right: -20 }}
+            <Bar
+              dataKey="score"
+              fill="hsl(var(--chart-1))"
+              radius={[0, 4, 4, 0]}
+              barSize={20}
             />
-          </RadialBarChart>
+          </BarChart>
         </ResponsiveContainer>
       </CardContent>
     </Card>
