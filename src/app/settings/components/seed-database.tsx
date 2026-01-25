@@ -14,6 +14,7 @@ import { Loader2 } from "lucide-react";
 const dbData = {
   "events": {
     "-O_qtY4J148vLP32fr5P": {
+      "date": "2025-09-24",
       "description": "A workshop on AI and Machine Learning.",
       "image": "",
       "keywords": [ "AI", "ML" ],
