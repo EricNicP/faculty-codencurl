@@ -48,46 +48,46 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
-    --card: 224 71% 8%; /* Slightly lighter card background */
-    --card-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 255 80% 85%; /* Light, vibrant violet for dark mode */
-    --primary-foreground: 255 20% 15%; /* Very dark purple */
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 30%; /* Lighter border for definition in dark mode */
-    --input: 217.2 32.6% 30%;
-    --ring: 255 80% 85%;
-    --radius: 0.75rem; /* Sharper corners */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 120 80% 35%; /* Neon Green for primary actions */
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 95% 45%; /* Neon Green border */
+    --input: 120 95% 45%; /* Neon Green input border */
+    --ring: 120 95% 45%; /* Neon Green ring on focus */
+    --radius: 0.75rem;
 
-    --chart-1: 255 80% 85%;
-    --chart-2: 180 50% 55%;
-    --chart-3: 340 70% 70%;
-    --chart-4: 280 50% 60%;
-    --chart-5: 210 60% 70%;
-    
+    --chart-1: 120 80% 55%;
+    --chart-2: 120 60% 45%;
+    --chart-3: 120 70% 65%;
+    --chart-4: 120 50% 35%;
+    --chart-5: 120 90% 75%;
+
     /* Custom Header/Footer colors for dark theme */
-    --header-background: 224 71% 10%;
-    --header-foreground: 210 40% 98%;
+    --header-background: 0 0% 5%;
+    --header-foreground: 0 0% 98%;
 
     /* Custom Sidebar colors for dark theme */
-    --sidebar-background: 224 71% 10%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 255 80% 85%; /* Active item background */
-    --sidebar-primary-foreground: 255 20% 15%; /* Active item text */
-    --sidebar-accent: 217.2 32.6% 22.5%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 30%; /* Visible border */
-    --sidebar-ring: 255 80% 85%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 120 80% 35%; /* Active item background */
+    --sidebar-primary-foreground: 0 0% 10%; /* Active item text */
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 120 95% 45%; /* Neon Green border */
+    --sidebar-ring: 120 95% 45%;
   }
 }
 
