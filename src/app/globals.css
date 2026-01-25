@@ -11,7 +11,7 @@
     --card-foreground: 222.2 47.4% 11.2%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 245 60% 55%; /* Professional Blue */
+    --primary: 265 60% 55%; /* Professional Violet */
     --primary-foreground: 0 0% 100%;
     --secondary: 220 15% 96%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -23,28 +23,28 @@
     --destructive-foreground: 210 40% 98%;
     --border: 220 15% 90%;
     --input: 220 15% 90%;
-    --ring: 245 60% 55%; /* Professional Blue Ring */
+    --ring: 265 60% 55%; /* Professional Violet Ring */
     --radius: 0.75rem; /* Sharper corners */
 
-    --chart-1: 245 60% 55%;
+    --chart-1: 265 60% 55%;
     --chart-2: 180 50% 45%;
     --chart-3: 340 70% 60%;
     --chart-4: 280 50% 50%;
     --chart-5: 210 60% 60%;
 
     /* Custom Header/Footer colors */
-    --header-background: 245 60% 55%;
+    --header-background: 265 60% 55%;
     --header-foreground: 0 0% 100%;
 
     /* Custom Sidebar colors */
-    --sidebar-background: 245 60% 55%;
+    --sidebar-background: 265 60% 55%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 245 60% 55%;
-    --sidebar-accent: 245 60% 50%; /* Darker blue for hover */
+    --sidebar-primary-foreground: 265 60% 55%;
+    --sidebar-accent: 265 60% 50%; /* Darker violet for hover */
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 245 60% 45%; /* Visible Sidebar Border */
-    --sidebar-ring: 245 60% 55%;
+    --sidebar-border: 265 60% 45%; /* Visible Sidebar Border */
+    --sidebar-ring: 265 60% 55%;
   }
 
   .dark {
@@ -54,7 +54,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
-    --primary: 245 70% 70%; /* Brighter Blue for contrast */
+    --primary: 265 70% 70%; /* Brighter Violet for contrast */
     --primary-foreground: 224 71% 4%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -66,10 +66,10 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 25.5%; /* Lighter border for definition */
     --input: 217.2 32.6% 17.5%;
-    --ring: 245 70% 70%;
+    --ring: 265 70% 70%;
     --radius: 0.75rem; /* Sharper corners */
 
-    --chart-1: 245 70% 70%;
+    --chart-1: 265 70% 70%;
     --chart-2: 180 50% 55%;
     --chart-3: 340 70% 70%;
     --chart-4: 280 50% 60%;
@@ -82,12 +82,12 @@
     /* Custom Sidebar colors for dark theme */
     --sidebar-background: 224 71% 10%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 245 70% 70%; /* Active item background */
+    --sidebar-primary: 265 70% 70%; /* Active item background */
     --sidebar-primary-foreground: 224 71% 4%; /* Active item text */
     --sidebar-accent: 217.2 32.6% 22.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%; /* Visible border */
-    --sidebar-ring: 245 70% 70%;
+    --sidebar-ring: 265 70% 70%;
   }
 }
 
