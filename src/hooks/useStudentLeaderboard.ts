@@ -46,8 +46,6 @@ export function useStudentLeaderboard() {
 
   const leaderboardData = useMemo(() => {
     if (loading) return [];
-
-    const verifiedActivities = activities.filter(a => a.status === 'Verified');
     
     const studentScores: { [studentId: string]: { score: number; categoryPoints: { [key: string]: number } } } = {};
 
@@ -55,7 +53,7 @@ export function useStudentLeaderboard() {
         studentScores[student.id] = { score: 0, categoryPoints: {} };
     });
 
-    verifiedActivities.forEach(activity => {
+    activities.forEach(activity => {
       if (studentScores[activity.uid]) {
         const activityScore = calculateActivityScore(activity);
         studentScores[activity.uid].score += activityScore;
