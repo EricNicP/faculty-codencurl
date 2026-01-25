@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -16,7 +15,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import Image from "next/image"
 import Link from "next/link"
 import { useAuth } from "@/hooks/use-auth"
 import { useRouter } from "next/navigation"
@@ -35,22 +33,15 @@ export default function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
-            <Image 
-              src="https://picsum.photos/seed/10/40/40" 
-              width={40} 
-              height={40} 
-              alt="User avatar" 
-              className="rounded-full"
-              data-ai-hint="teacher portrait" 
-            />
-            <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
+            <AvatarImage src={user?.photoURL || ""} alt={user?.displayName || "User avatar"} />
+            <AvatarFallback>{user?.displayName?.charAt(0).toUpperCase() || 'A'}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user?.displayName || "User"}</p>
+            <p className="text-sm font-medium leading-none">{user?.displayName || "Admin"}</p>
             <p className="text-xs leading-none text-muted-foreground">
               {user?.email || "No email"}
             </p>
