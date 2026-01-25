@@ -55,3 +55,11 @@ export type Event = {
   noOfAttendees: number;
   image: string;
 };
+
+export type StudentLeaderboardData = {
+  student: Student;
+  rank: number;
+  score: number;
+  employabilityIndex: 'Industry Ready' | 'High Potential' | 'Developing' | 'N/A';
+  topCategory: string;
+};

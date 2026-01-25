@@ -18,14 +18,16 @@ import {
   Settings,
   University,
   CalendarPlus,
+  Trophy,
 } from 'lucide-react';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/approvals', label: 'Verification', icon: CheckCircle },
+  { href: '/student-leaderboard', label: 'Leaderboard', icon: Trophy },
+  { href: '/portfolios', label: 'Student Details', icon: FileText },
   { href: '/add-events', label: 'Add Events', icon: CalendarPlus },
   { href: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { href: '/portfolios', label: 'Student Details', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
