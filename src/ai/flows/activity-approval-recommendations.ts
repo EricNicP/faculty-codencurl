@@ -10,13 +10,13 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const ActivityApprovalRecommendationsInputSchema = z.object({
   studentName: z.string().describe('The name of the student submitting the activity.'),
   activityTitle: z.string().describe('The title of the activity submitted.'),
   activityType: z.string().describe('The type of activity (e.g., seminar, certification, internship).'),
-  studentPerformance: z.string().describe('A summary of the student\'s academic performance.'),
+  studentPerformance: z.string().describe("A summary of the student's academic performance."),
   historicalData: z.string().describe('Historical data on similar activity approvals/rejections.'),
 });
 export type ActivityApprovalRecommendationsInput = z.infer<
