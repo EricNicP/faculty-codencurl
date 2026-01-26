@@ -187,7 +187,7 @@ export default function PortfolioViewer() {
 
 
   return (
-    <div className="w-full space-y-6 flex flex-col">
+    <div className="w-full space-y-6 flex flex-col flex-1">
       <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
         <CardContent className="p-6">
           <div className="flex w-full items-center space-x-2">
