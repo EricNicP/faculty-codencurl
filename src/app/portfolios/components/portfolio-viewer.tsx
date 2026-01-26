@@ -225,7 +225,7 @@ export default function PortfolioViewer() {
       )}
 
       {!isLoading && selectedStudent ? (
-        <div className="w-full space-y-6">
+        <div className="w-full space-y-6 flex flex-col flex-1">
           <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-4">
@@ -269,12 +269,12 @@ export default function PortfolioViewer() {
             </CardContent>
           </Card>
           
-          <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
+          <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 flex flex-col flex-1">
             <CardHeader>
                 <CardTitle>Participated Activities</CardTitle>
                 <CardDescription>A list of all activities this student has participated in.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-1">
                 <Table>
                     <TableHeader>
                         <TableRow>

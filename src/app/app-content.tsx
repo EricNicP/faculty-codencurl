@@ -51,7 +51,7 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
         <AppSidebar />
         <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
           <AppHeader />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <main className="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
             {/* Show content skeleton if loading or user not available yet,
                 the useEffect will handle the redirect */}
             {(loading || !user) ? (
