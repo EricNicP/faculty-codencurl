@@ -45,7 +45,7 @@ export function useActivities() {
                   date: activity.date || new Date().toISOString().split('T')[0],
                   description: activity.description || "",
                   status: activity.status || "Not-Verified",
-                  proofUrl: activity.proofUrl || activity.ProofUrl || activity.proof,
+                  proofUrl: activity.certificateDataUrl || activity.proofUrl || activity.ProofUrl || activity.proof,
                   keywords: activity.keywords,
                   image: activity.image,
                   noOfAttendees: activity.noOfAttendees,
