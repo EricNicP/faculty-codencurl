@@ -18,6 +18,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
@@ -35,8 +42,46 @@ type ApprovalsTableProps = {
   updateActivityStatus: (activityId: string, newStatus: Activity["status"]) => void;
 };
 
+
+function ProofViewerDialog({ proofUrl, onOpenChange }: { proofUrl: string | null, onOpenChange: (open: boolean) => void }) {
+  if (!proofUrl) return null;
+
+  const isPdf = proofUrl.startsWith('data:application/pdf');
+  const isImage = proofUrl.startsWith('data:image/');
+
+  return (
+    <Dialog open={!!proofUrl} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
+        <DialogHeader>
+          <DialogTitle>Proof of Activity</DialogTitle>
+          <DialogDescription>
+            Review the proof submitted by the student below. You can also <a href={proofUrl} download="proof" className="underline font-medium">download the file</a>.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="flex-1 border rounded-lg overflow-hidden bg-muted/20">
+          {isPdf ? (
+            <iframe src={proofUrl} className="h-full w-full" title="Proof" />
+          ) : isImage ? (
+            <div className="h-full w-full p-4 overflow-auto flex items-center justify-center">
+              <img src={proofUrl} alt="Proof" className="max-h-full max-w-full object-contain" />
+            </div>
+          ) : (
+            <div className="flex items-center justify-center h-full">
+              <p className="text-muted-foreground text-center">
+                Preview is not available for this file type.
+              </p>
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+
 export default function ApprovalsTable({ activities, loading, selectedIds, setSelectedIds, updateActivityStatus }: ApprovalsTableProps) {
   const { toast } = useToast();
+  const [viewingProofUrl, setViewingProofUrl] = useState<string | null>(null);
 
   const unverifiedActivities = activities.filter(activity => activity.status === "Not-Verified");
 
@@ -70,7 +115,7 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
   
   const handleViewProof = (activity: Activity) => {
     if (activity.proofUrl) {
-      window.open(activity.proofUrl, "_blank", "noopener,noreferrer");
+      setViewingProofUrl(activity.proofUrl);
     } else {
       toast({
         title: "No Proof Available",
@@ -190,6 +235,15 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
           </TableBody>
         </Table>
       </div>
+
+       <ProofViewerDialog
+        proofUrl={viewingProofUrl}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) {
+            setViewingProofUrl(null);
+          }
+        }}
+      />
     </>
   );
 }
