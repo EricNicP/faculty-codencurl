@@ -90,7 +90,7 @@ export default function SettingsPage() {
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
       </div>
       <div className="grid gap-8">
-        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
             <CardHeader>
             <CardTitle>Profile</CardTitle>
             <CardDescription>Manage your account settings.</CardDescription>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
                 </Button>
             </CardContent>
         </Card>
-        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
             <CardHeader>
             <CardTitle>Notifications</CardTitle>
             <CardDescription>Manage your notification preferences.</CardDescription>

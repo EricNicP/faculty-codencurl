@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo } from 'react';
@@ -8,6 +9,7 @@ import { useActivities } from '@/hooks/useActivities';
 import { useStudents } from '@/hooks/useStudents';
 import { useEvents } from '@/hooks/useEvents';
 import { Skeleton } from '../ui/skeleton';
+import AnimatedNumber from '@/components/ui/animated-number';
 
 const iconMap: {[key: string]: React.ElementType} = {
   approvals: Bell,
@@ -92,7 +94,7 @@ export default function DashboardCards() {
                 {isLoading ? (
                   <Skeleton className="h-8 w-1/3 mt-1" />
                 ) : (
-                  <div className="text-3xl font-bold text-foreground">{value}</div>
+                  <AnimatedNumber value={value} className="text-3xl font-bold text-foreground" />
                 )}
                 <p className="text-xs text-muted-foreground">{card.description}</p>
               </div>

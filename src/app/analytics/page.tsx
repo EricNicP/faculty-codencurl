@@ -35,6 +35,7 @@ import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Activity } from "@/lib/types";
 import { ACTIVITY_CATEGORIES } from "@/lib/constants";
+import AnimatedNumber from "@/components/ui/animated-number";
 
 export default function AnalyticsPage() {
   const [activityType, setActivityType] = useState<string>("all");
@@ -139,7 +140,7 @@ export default function AnalyticsPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                {loading ? <Skeleton className="h-8 w-12" /> : <div className="text-2xl font-bold">{stats.students}</div>}
+                {loading ? <Skeleton className="h-8 w-12" /> : <AnimatedNumber value={stats.students} className="text-2xl font-bold" />}
                 <p className="text-xs text-muted-foreground">Unique students for this activity</p>
             </CardContent>
         </Card>
@@ -149,7 +150,7 @@ export default function AnalyticsPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                {loading ? <Skeleton className="h-8 w-12" /> : <div className="text-2xl font-bold">{stats.submissions}</div>}
+                {loading ? <Skeleton className="h-8 w-12" /> : <AnimatedNumber value={stats.submissions} className="text-2xl font-bold" />}
                 <p className="text-xs text-muted-foreground">Total submissions for this activity</p>
             </CardContent>
         </Card>
@@ -159,7 +160,7 @@ export default function AnalyticsPage() {
             <CheckCircle className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
-                {loading ? <Skeleton className="h-8 w-12" /> : <div className="text-2xl font-bold">{stats.approved}</div>}
+                {loading ? <Skeleton className="h-8 w-12" /> : <AnimatedNumber value={stats.approved} className="text-2xl font-bold" />}
                 <p className="text-xs text-muted-foreground">Verified submissions</p>
             </CardContent>
         </Card>
@@ -169,7 +170,7 @@ export default function AnalyticsPage() {
             <Clock className="h-4 w-4 text-yellow-500" />
             </CardHeader>
             <CardContent>
-                {loading ? <Skeleton className="h-8 w-12" /> : <div className="text-2xl font-bold">{stats.pending}</div>}
+                {loading ? <Skeleton className="h-8 w-12" /> : <AnimatedNumber value={stats.pending} className="text-2xl font-bold" />}
                 <p className="text-xs text-muted-foreground">Submissions awaiting review</p>
             </CardContent>
         </Card>
