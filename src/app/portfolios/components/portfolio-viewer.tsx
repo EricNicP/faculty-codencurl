@@ -187,8 +187,8 @@ export default function PortfolioViewer() {
 
 
   return (
-    <div className="space-y-6">
-      <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+    <div className="w-full space-y-6">
+      <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <CardContent className="p-6">
           <div className="flex w-full items-center space-x-2">
             <div className="relative flex-1">
@@ -212,7 +212,7 @@ export default function PortfolioViewer() {
       </Card>
 
       {isLoading && !selectedStudent && (
-          <Card className="rounded-2xl border shadow-lg">
+          <Card className="w-full rounded-2xl border shadow-lg">
               <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
               <CardContent>
                 <div className="space-y-2">
@@ -225,8 +225,8 @@ export default function PortfolioViewer() {
       )}
 
       {!isLoading && selectedStudent ? (
-        <div className="space-y-6">
-          <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+        <div className="w-full space-y-6">
+          <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-4">
                 <Button variant="outline" size="sm" onClick={handleBackToList}>Back to list</Button>
@@ -269,7 +269,7 @@ export default function PortfolioViewer() {
             </CardContent>
           </Card>
           
-          <Card className="rounded-2xl border shadow-lg">
+          <Card className="w-full rounded-2xl border shadow-lg">
             <CardHeader>
                 <CardTitle>Participated Activities</CardTitle>
                 <CardDescription>A list of all activities this student has participated in.</CardDescription>
@@ -311,7 +311,7 @@ export default function PortfolioViewer() {
           </Card>
         </div>
       ) : !isLoading && (
-        <Card className="rounded-2xl border shadow-lg">
+        <Card className="w-full rounded-2xl border shadow-lg">
           <CardHeader>
             <CardTitle>Students</CardTitle>
             <CardDescription>

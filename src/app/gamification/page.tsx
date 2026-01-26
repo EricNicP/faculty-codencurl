@@ -1,7 +1,7 @@
 
 export default function GamificationPage() {
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Gamification & Badges</h1>

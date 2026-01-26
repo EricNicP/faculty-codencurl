@@ -60,9 +60,9 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-        <div className="space-y-8">
+        <div className="w-full space-y-8">
             <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-            <Card className="max-w-2xl rounded-2xl border shadow-lg">
+            <Card className="w-full rounded-2xl border shadow-lg">
                 <CardHeader>
                     <CardTitle><Skeleton className="h-7 w-24" /></CardTitle>
                     <CardDescription><Skeleton className="h-4 w-48" /></CardDescription>
@@ -84,9 +84,9 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-      <Card className="max-w-2xl rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+      <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <CardHeader>
           <CardTitle>Profile</CardTitle>
           <CardDescription>Manage your account settings.</CardDescription>
@@ -127,7 +127,7 @@ export default function SettingsPage() {
             </Button>
         </CardContent>
       </Card>
-       <Card className="max-w-2xl rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+       <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <CardHeader>
           <CardTitle>Notifications</CardTitle>
           <CardDescription>Manage your notification preferences.</CardDescription>
