@@ -18,20 +18,26 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
  * Calculates the score for a single activity based on the centralized scoring guide.
  * This function is case-insensitive and awards a default of 1 point for any verified
  * activity that does not have a specific score defined.
+ * It matches based on the first 4 letters of the category.
  * @param activity The activity to score.
  * @returns The calculated score as a number.
  */
 const calculateActivityScore = (activity: Activity): number => {
-  const category = (activity.category || "Other").trim();
+  const category = (activity.category || "Other").trim().toLowerCase();
 
-  // Find a case-insensitive match in the scoring map entries.
+  if (category.length < 4) {
+    return 1;
+  }
+  const categoryPrefix = category.substring(0, 4);
+
+  // Find a case-insensitive match in the scoring map entries based on the prefix.
   const scoreMapEntries = Object.entries(ACTIVITY_SCORE_MAP);
   const matchedEntry = scoreMapEntries.find(
-    ([key]) => key.toLowerCase() === category.toLowerCase()
+    ([key]) => key.toLowerCase().startsWith(categoryPrefix)
   );
 
   if (matchedEntry) {
-    // If a direct match is found (case-insensitive), return its score.
+    // If a match is found based on the first 4 letters, return its score.
     return matchedEntry[1];
   }
 
@@ -70,22 +76,32 @@ export function useStudentLeaderboard() {
         studentScores[activity.uid].score += activityScore;
         
         const rawCategory = (activity.category || 'Other').trim();
-
-        // Find the canonical category from the scoring map to ensure consistent grouping.
-        const scoreMapEntries = Object.entries(ACTIVITY_SCORE_MAP);
-        const matchedEntry = scoreMapEntries.find(
-            ([key]) => key.toLowerCase() === rawCategory.toLowerCase()
-        );
         
-        // Use the official category name from the map if found, otherwise use the raw category name.
-        // This groups points correctly even if there are casing differences in the data.
-        const canonicalCategory = matchedEntry ? matchedEntry[0] : rawCategory;
+        if (rawCategory.length >= 4) {
+            const categoryPrefix = rawCategory.toLowerCase().substring(0, 4);
 
-        // Track points per category to find the student's top strength and for the tooltip breakdown.
-        if (!studentScores[activity.uid].categoryPoints[canonicalCategory]) {
-          studentScores[activity.uid].categoryPoints[canonicalCategory] = 0;
+            // Find the canonical category from the scoring map to ensure consistent grouping.
+            const scoreMapEntries = Object.entries(ACTIVITY_SCORE_MAP);
+            const matchedEntry = scoreMapEntries.find(
+                ([key]) => key.toLowerCase().startsWith(categoryPrefix)
+            );
+            
+            // Use the official category name from the map if found, otherwise use the raw category name.
+            // This groups points correctly even if there are casing differences in the data.
+            const canonicalCategory = matchedEntry ? matchedEntry[0] : rawCategory;
+
+            // Track points per category to find the student's top strength and for the tooltip breakdown.
+            if (!studentScores[activity.uid].categoryPoints[canonicalCategory]) {
+              studentScores[activity.uid].categoryPoints[canonicalCategory] = 0;
+            }
+            studentScores[activity.uid].categoryPoints[canonicalCategory] += activityScore;
+        } else {
+            const category = 'Other';
+             if (!studentScores[activity.uid].categoryPoints[category]) {
+              studentScores[activity.uid].categoryPoints[category] = 0;
+            }
+            studentScores[activity.uid].categoryPoints[category] += activityScore;
         }
-        studentScores[activity.uid].categoryPoints[canonicalCategory] += activityScore;
       }
     });
 

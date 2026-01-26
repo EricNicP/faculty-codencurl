@@ -3,7 +3,6 @@ export const ACTIVITY_SCORE_MAP: { [key: string]: number } = {
   "Conferences and workshops attended": 8,
   "Certifications earned": 7,
   "Hackathon": 6,
-  "Hackathons": 6,
   "Club activities and volunteering efforts": 5,
   "Competitions and academic contests": 4,
   "Community services done": 3,
