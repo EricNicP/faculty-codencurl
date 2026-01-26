@@ -14,22 +14,31 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
   return 'N/A';
 };
 
-// Simplified logic to calculate the score for a single activity.
+/**
+ * Calculates the score for a single activity based on the centralized scoring guide.
+ * This function is case-insensitive and awards a default of 1 point for any verified
+ * activity that does not have a specific score defined.
+ * @param activity The activity to score.
+ * @returns The calculated score as a number.
+ */
 const calculateActivityScore = (activity: Activity): number => {
-  // Ensure we have a category to work with, trim whitespace, and convert to lower case for consistent matching.
-  const activityCategory = (activity.category || '').trim().toLowerCase();
+  const category = (activity.category || "Other").trim();
 
-  if (!activityCategory) {
-    // If for some reason an activity has no category, let's give it a default of 1 point.
-    return 1;
+  // Find a case-insensitive match in the scoring map entries.
+  const scoreMapEntries = Object.entries(ACTIVITY_SCORE_MAP);
+  const matchedEntry = scoreMapEntries.find(
+    ([key]) => key.toLowerCase() === category.toLowerCase()
+  );
+
+  if (matchedEntry) {
+    // If a direct match is found (case-insensitive), return its score.
+    return matchedEntry[1];
   }
-  
-  // Find the matching category key from our score map, ignoring case.
-  const matchedKey = Object.keys(ACTIVITY_SCORE_MAP).find(key => key.toLowerCase() === activityCategory);
 
-  // If a matching category is found in our map, return its score. Otherwise, return a default of 1 point.
-  return matchedKey ? ACTIVITY_SCORE_MAP[matchedKey] : 1;
+  // If no specific category matches, award a default score of 1 for any verified activity.
+  return 1;
 };
+
 
 export function useStudentLeaderboard() {
   const { activities, loading: activitiesLoading } = useActivities();
@@ -53,7 +62,7 @@ export function useStudentLeaderboard() {
         studentScores[student.id] = { score: 0, categoryPoints: {} };
     });
 
-    // Loop through each verified activity to calculate and assign points.
+    // Loop through each verified activity to calculate and assign points based on the scoring guide.
     verifiedActivities.forEach(activity => {
       // Ensure the student for this activity exists in our records.
       if (studentScores[activity.uid]) {
