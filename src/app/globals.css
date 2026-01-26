@@ -32,8 +32,8 @@
     --chart-5: 210 60% 60%;
 
     /* Custom Header/Footer colors */
-    --header-background: 0 0% 100%;
-    --header-foreground: 222 47% 11%;
+    --header-background: 217 91% 60%;
+    --header-foreground: 210 40% 98%;
 
     /* Custom Sidebar colors */
     --sidebar-background: 222 47% 11%;
@@ -75,8 +75,8 @@
     --chart-5: 210 60% 60%;
 
     /* Custom Header/Footer colors for dark theme */
-    --header-background: 222 47% 11%;
-    --header-foreground: 0 0% 98%;
+    --header-background: 217 91% 60%;
+    --header-foreground: 210 40% 98%;
 
     /* Custom Sidebar colors for dark theme */
     --sidebar-background: 222 47% 11%;
