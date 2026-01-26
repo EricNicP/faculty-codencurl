@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -36,10 +37,18 @@ export function useActivities() {
                 const student = studentMap.get(activity.uid);
                 
                 activitiesData.push({ 
-                  id, 
-                  ...activity,
-                  activityTitle: activity.title,
-                  category: activity.category || activity.type,
+                  id,
+                  uid: activity.uid,
+                  activityTitle: activity.title || "Untitled Activity",
+                  category: activity.category || activity.type || "General",
+                  type: activity.type || "General",
+                  date: activity.date || new Date().toISOString().split('T')[0],
+                  description: activity.description || "",
+                  status: activity.status || "Not-Verified",
+                  proofUrl: activity.proofUrl,
+                  keywords: activity.keywords,
+                  image: activity.image,
+                  noOfAttendees: activity.noOfAttendees,
                   student: {
                     id: activity.uid,
                     name: student?.name || 'Unknown Student',

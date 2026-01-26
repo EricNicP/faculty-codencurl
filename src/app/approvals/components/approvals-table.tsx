@@ -176,7 +176,10 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
                       <DropdownMenuItem onClick={() => handleStatusChange(activity.id, "Not-Verified")}>
                         <X className="mr-2 h-4 w-4" /> Un-verify
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleViewProof(activity)}>
+                      <DropdownMenuItem 
+                        onClick={() => handleViewProof(activity)}
+                        disabled={!activity.proofUrl}
+                      >
                         <FileText className="mr-2 h-4 w-4" /> View Proof
                       </DropdownMenuItem>
                     </DropdownMenuContent>
