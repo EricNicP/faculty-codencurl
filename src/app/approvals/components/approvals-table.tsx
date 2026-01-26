@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -15,7 +15,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -29,7 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import type { Activity } from "@/lib/types";
-import { MoreHorizontal, Check, X, FileText } from "lucide-react";
+import { MoreHorizontal, Check, X, FileText, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -44,84 +43,32 @@ type ApprovalsTableProps = {
 
 
 function ProofViewerDialog({ proofUrl, onOpenChange }: { proofUrl: string | null, onOpenChange: (open: boolean) => void }) {
-  const [objectUrl, setObjectUrl] = useState<string | null>(null);
+    if (!proofUrl) return null;
 
-  useEffect(() => {
-    // This effect handles the creation and cleanup of the object URL.
-    if (!proofUrl) {
-      return;
-    }
-
-    let url: string | null = null;
     const isPdf = proofUrl.startsWith('data:application/pdf');
+    const isImage = proofUrl.startsWith('data:image/');
+    const downloadFileName = isPdf ? "proof.pdf" : isImage ? "proof.png" : "proof";
 
-    if (isPdf) {
-      // For PDFs, create a blob URL to bypass browser security restrictions.
-      try {
-        const byteCharacters = atob(proofUrl.substring(proofUrl.indexOf(',') + 1));
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        const blob = new Blob([byteArray], { type: 'application/pdf' });
-        url = URL.createObjectURL(blob);
-        setObjectUrl(url);
-      } catch (e) {
-        console.error("Failed to parse PDF data URI", e);
-        setObjectUrl(null); // Fallback if parsing fails
-      }
-    } else {
-      // For images and other types, we can use the data URI directly.
-      setObjectUrl(proofUrl);
-    }
-
-    // This is the cleanup function for the effect.
-    return () => {
-      // If we created a blob URL, we must revoke it to prevent memory leaks.
-      if (url) {
-        URL.revokeObjectURL(url);
-        setObjectUrl(null);
-      }
-    };
-  }, [proofUrl]); // Re-run this effect whenever the proofUrl changes.
-
-
-  if (!proofUrl) return null;
-
-  const isPdf = proofUrl.startsWith('data:application/pdf');
-  const isImage = proofUrl.startsWith('data:image/');
-  const downloadFileName = isPdf ? "proof.pdf" : isImage ? "proof.png" : "proof";
-
-  return (
-    <Dialog open={!!proofUrl} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
-        <DialogHeader>
-          <DialogTitle>Proof of Activity</DialogTitle>
-          <DialogDescription>
-            Review the proof submitted by the student below. You can also <a href={proofUrl} download={downloadFileName} className="underline font-medium">download the file</a>.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="flex-1 border rounded-lg overflow-hidden bg-muted/20">
-          {objectUrl && (isPdf || isImage) ? (
-             isPdf ? (
-                <iframe src={objectUrl} className="h-full w-full" title="Proof" />
-             ) : (
-                <div className="h-full w-full p-4 overflow-auto flex items-center justify-center">
-                    <img src={objectUrl} alt="Proof" className="max-h-full max-w-full object-contain" />
+    return (
+        <Dialog open={!!proofUrl} onOpenChange={onOpenChange}>
+            <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                    <DialogTitle>Download Proof</DialogTitle>
+                    <DialogDescription>
+                        A proof of activity was submitted. Click the button below to download the file.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="flex justify-center pt-4">
+                    <Button asChild size="lg">
+                        <a href={proofUrl} download={downloadFileName}>
+                            <Download className="mr-2 h-5 w-5" />
+                            Download File
+                        </a>
+                    </Button>
                 </div>
-             )
-          ) : (
-            <div className="flex items-center justify-center h-full">
-              <p className="text-muted-foreground text-center">
-                Preview is not available for this file type. Please download to view.
-              </p>
-            </div>
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
+            </DialogContent>
+        </Dialog>
+    );
 }
 
 
