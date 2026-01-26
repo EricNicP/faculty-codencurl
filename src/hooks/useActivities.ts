@@ -2,29 +2,29 @@
 
 import { useState, useEffect } from 'react';
 import { rtdb } from '@/lib/firebase';
-import { ref, onValue, update, get } from 'firebase/database';
+import { ref, onValue, update } from 'firebase/database';
 import type { Activity, Student } from '@/lib/types';
 import { useAuth } from './use-auth';
+import { useStudents } from './useStudents';
 
 export function useActivities() {
   const { user } = useAuth();
+  const { students, loading: studentsLoading } = useStudents();
   const [activities, setActivities] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) {
-        setActivities([]);
-        setLoading(false);
-        return;
-    };
+    if (!user || studentsLoading) {
+      setActivities([]);
+      setLoading(true);
+      return;
+    }
 
-    setLoading(true);
-    const activitiesRef = ref(rtdb, `participated_events`);
-    const usersRef = ref(rtdb, 'users');
+    const activitiesRef = ref(rtdb, 'participated_events');
 
-    const unsubscribe = onValue(activitiesRef, async (snapshot) => {
-      const usersSnapshot = await get(usersRef);
-      const usersData = usersSnapshot.val() || {};
+    const unsubscribe = onValue(activitiesRef, (snapshot) => {
+      const studentMap = new Map<string, Student>();
+      students.forEach(student => studentMap.set(student.id, student));
 
       const activitiesData: Activity[] = [];
       const eventsData = snapshot.val();
@@ -32,9 +32,8 @@ export function useActivities() {
       if (eventsData) {
           for (const id in eventsData) {
               const activity = eventsData[id];
-              // Ensure activity and activity.uid exist before processing
               if (activity && activity.uid) {
-                const studentData = usersData[activity.uid] || { fullName: 'Unknown Student' };
+                const student = studentMap.get(activity.uid);
                 
                 activitiesData.push({ 
                   id, 
@@ -43,8 +42,8 @@ export function useActivities() {
                   category: activity.type,
                   student: {
                     id: activity.uid,
-                    name: studentData.fullName,
-                    avatarUrl: `https://picsum.photos/seed/${activity.uid.substring(0,5)}/40/40`,
+                    name: student?.name || 'Unknown Student',
+                    avatarUrl: student?.avatarUrl || `https://picsum.photos/seed/${activity.uid.substring(0,5)}/40/40`,
                   },
                 });
               }
@@ -55,7 +54,7 @@ export function useActivities() {
     });
 
     return () => unsubscribe();
-  }, [user]);
+  }, [user, students, studentsLoading]);
 
   const updateActivityStatus = async (activityId: string, status: 'Verified' | 'Not-Verified') => {
     if (!user) return;
@@ -74,5 +73,5 @@ export function useActivities() {
     }
   };
 
-  return { activities, loading, updateActivityStatus, bulkUpdateActivityStatus };
+  return { activities, loading: loading || studentsLoading, updateActivityStatus, bulkUpdateActivityStatus };
 }
