@@ -39,7 +39,7 @@ export function useActivities() {
                   id, 
                   ...activity,
                   activityTitle: activity.title,
-                  category: activity.type,
+                  category: activity.category || activity.type,
                   student: {
                     id: activity.uid,
                     name: student?.name || 'Unknown Student',
