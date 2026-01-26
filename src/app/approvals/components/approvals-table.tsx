@@ -45,7 +45,7 @@ type ApprovalsTableProps = {
 function ProofViewerDialog({ proofUrl, onOpenChange }: { proofUrl: string | null, onOpenChange: (open: boolean) => void }) {
     if (!proofUrl) return null;
 
-    const isPdf = proofUrl.startsWith('data:application/pdf');
+    const isPdf = proofUrl.includes('application/pdf');
     const isImage = proofUrl.startsWith('data:image/');
     const downloadFileName = isPdf ? "proof.pdf" : isImage ? "proof.png" : "proof";
 
@@ -107,8 +107,15 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
   };
   
   const handleViewProof = (activity: Activity) => {
-    if (activity.proofUrl) {
-        setViewingProofUrl(activity.proofUrl);
+    const proofField = activity.proofUrl;
+    if (proofField) {
+        // Handle Base64 Data URI
+        if (proofField.startsWith('data:')) {
+            setViewingProofUrl(proofField);
+        } else {
+            // Handle regular URLs if needed in the future
+            setViewingProofUrl(proofField);
+        }
     } else {
       toast({
         title: "No Proof Available",
@@ -137,7 +144,7 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
       <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-muted/50">
                <TableHead className="w-[50px]">
                  <Checkbox
                   checked={isAllSelected ? true : isSomeSelected ? 'indeterminate' : false}

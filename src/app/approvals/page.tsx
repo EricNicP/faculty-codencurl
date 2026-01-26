@@ -74,7 +74,7 @@ export default function ApprovalsPage() {
         <h1 className="text-3xl font-bold tracking-tight">Activity Verification</h1>
         <div className="flex items-center space-x-4">
           <Select value={categoryFilter} onValueChange={setCategoryFilter} disabled={isBulkVerifying}>
-            <SelectTrigger className="w-[240px]">
+            <SelectTrigger className="w-[240px] bg-primary/10">
               <SelectValue placeholder="Filter by category" />
             </SelectTrigger>
             <SelectContent>
@@ -85,7 +85,7 @@ export default function ApprovalsPage() {
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter} disabled={isBulkVerifying}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px] bg-primary/10">
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
             <SelectContent>
