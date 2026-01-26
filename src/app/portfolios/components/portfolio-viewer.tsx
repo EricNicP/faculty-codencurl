@@ -188,7 +188,7 @@ export default function PortfolioViewer() {
 
   return (
     <div className="w-full space-y-6 flex flex-col">
-      <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+      <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
         <CardContent className="p-6">
           <div className="flex w-full items-center space-x-2">
             <div className="relative flex-1">
@@ -212,7 +212,7 @@ export default function PortfolioViewer() {
       </Card>
 
       {isLoading && !selectedStudent && (
-          <Card className="w-full rounded-2xl border shadow-lg bg-gradient-to-br from-card to-background flex-1">
+          <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 flex-1">
               <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
               <CardContent>
                 <div className="space-y-2">
@@ -226,7 +226,7 @@ export default function PortfolioViewer() {
 
       {!isLoading && selectedStudent ? (
         <div className="w-full space-y-6">
-          <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+          <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-4">
                 <Button variant="outline" size="sm" onClick={handleBackToList}>Back to list</Button>
@@ -269,7 +269,7 @@ export default function PortfolioViewer() {
             </CardContent>
           </Card>
           
-          <Card className="w-full rounded-2xl border shadow-lg bg-gradient-to-br from-card to-background transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
+          <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
             <CardHeader>
                 <CardTitle>Participated Activities</CardTitle>
                 <CardDescription>A list of all activities this student has participated in.</CardDescription>
@@ -311,7 +311,7 @@ export default function PortfolioViewer() {
           </Card>
         </div>
       ) : !isLoading && (
-        <Card className="w-full rounded-2xl border shadow-lg bg-gradient-to-br from-card to-background transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 flex-1">
+        <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 flex-1">
           <CardHeader>
             <CardTitle>Students</CardTitle>
             <CardDescription>
