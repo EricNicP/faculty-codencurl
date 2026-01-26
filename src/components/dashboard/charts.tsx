@@ -71,7 +71,7 @@ export default function Charts() {
         <CardContent className="p-0 mt-4">
           {loading ? <Skeleton className="h-[250px] w-full" /> : (
             <ChartContainer config={barChartConfig} className="h-[250px] w-full">
-              <AreaChart accessibilityLayer data={monthlyParticipationData} margin={{ left: -20 }}>
+              <AreaChart accessibilityLayer data={monthlyParticipationData} margin={{ left: -20 }} animationDuration={1000}>
                 <defs>
                     <linearGradient id="colorParticipants" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="var(--color-participants)" stopOpacity={0.8}/>
@@ -100,7 +100,7 @@ export default function Charts() {
                   config={pieChartConfig}
                   className="mx-auto aspect-square h-[250px]"
               >
-                  <PieChart>
+                  <PieChart animationDuration={1000}>
                   <ChartTooltip
                       cursor={false}
                       content={<ChartTooltipContent hideLabel />}

@@ -65,7 +65,7 @@ export default function AnalyticsCharts() {
         <CardContent className="pl-2">
           {loading ? <Skeleton className="h-[300px] w-full" /> : (
             <ChartContainer config={barChartConfig} className="h-[300px] w-full">
-              <BarChart accessibilityLayer data={chartData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }}>
+              <BarChart accessibilityLayer data={chartData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }} animationDuration={1000}>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="month"
@@ -92,7 +92,7 @@ export default function AnalyticsCharts() {
         <CardContent className="pl-2">
             {loading ? <Skeleton className="h-[300px] w-full" /> : (
               <ChartContainer config={lineChartConfig} className="h-[300px] w-full">
-                  <LineChart accessibilityLayer data={chartData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }}>
+                  <LineChart accessibilityLayer data={chartData} margin={{ top: 20, right: 20, left: 10, bottom: 5, }} animationDuration={1000}>
                       <CartesianGrid vertical={false} />
                        <XAxis
                           dataKey="month"

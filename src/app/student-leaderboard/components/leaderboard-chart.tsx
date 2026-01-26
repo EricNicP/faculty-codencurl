@@ -39,6 +39,7 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
             data={data}
             layout="vertical"
             margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
+            animationDuration={1000}
           >
             <CartesianGrid strokeDasharray="3 3" horizontal={false} />
             <XAxis type="number" dataKey="score" />
