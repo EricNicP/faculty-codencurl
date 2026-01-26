@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
         </Card>
       </div>
       
-        <Card className="rounded-2xl border-2 shadow-lg">
+        <Card className="rounded-2xl border-2 shadow-lg bg-yellow-100 dark:bg-yellow-950">
             <CardHeader>
                 <CardTitle>Student Submissions</CardTitle>
                 <CardDescription>
