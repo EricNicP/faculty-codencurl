@@ -4,7 +4,7 @@ import RecentActivity from '@/components/dashboard/recent-activity';
 
 export default function DashboardPage() {
   return (
-    <div className="w-full space-y-8 flex flex-col flex-1">
+    <div className="w-full flex flex-1 flex-col gap-8">
       <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
       
       <DashboardCards />

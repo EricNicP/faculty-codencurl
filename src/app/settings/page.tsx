@@ -61,7 +61,7 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-        <div className="w-full space-y-8">
+        <div className="w-full flex flex-1 flex-col gap-8">
             <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
             <Card className="w-full rounded-2xl border shadow-lg bg-gradient-to-br from-card to-background">
                 <CardHeader>
@@ -85,7 +85,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="w-full space-y-8 flex flex-col flex-1">
+    <div className="w-full flex flex-1 flex-col gap-8">
     <div>
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
       </div>

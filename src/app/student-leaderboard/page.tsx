@@ -19,7 +19,7 @@ export default function StudentLeaderboardPage() {
     const hasScores = studentsWithScores.length > 0;
 
     return (
-        <div className="w-full space-y-8 flex flex-col flex-1">
+        <div className="w-full flex flex-1 flex-col gap-8">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">Student Leaderboard</h1>
                 <p className="text-muted-foreground">Ranking students by their "Employability Index" based on verified activities.</p>

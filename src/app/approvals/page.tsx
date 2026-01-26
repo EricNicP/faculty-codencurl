@@ -69,7 +69,7 @@ export default function ApprovalsPage() {
   };
 
   return (
-    <div className="w-full space-y-8 flex flex-col flex-1">
+    <div className="w-full flex flex-1 flex-col gap-8">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight">Activity Verification</h1>
         <div className="flex items-center space-x-4">
