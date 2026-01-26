@@ -86,10 +86,10 @@ export default function SettingsPage() {
 
   return (
     <div className="w-full space-y-8">
-    <div className="grid">
+    <div>
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
       </div>
-      <div className="grid gap-8">
+      <div className="space-y-8">
         <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
             <CardHeader>
             <CardTitle>Profile</CardTitle>
