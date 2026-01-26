@@ -88,7 +88,7 @@ export function useStudentLeaderboard() {
         employabilityIndex: getEmployabilityIndex(score),
         topCategory: topCategory,
       };
-    }).filter((s): s is Omit<StudentLeaderboardData, 'rank'> => s !== null && s.score > 0);
+    }).filter((s): s is Omit<StudentLeaderboardData, 'rank'> => s !== null);
 
     // Sort students by score in descending order and assign a rank.
     return rankedStudents
