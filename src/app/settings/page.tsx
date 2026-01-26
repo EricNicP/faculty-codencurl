@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -86,64 +87,66 @@ export default function SettingsPage() {
   return (
     <div className="w-full space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-      <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
-        <CardHeader>
-          <CardTitle>Profile</CardTitle>
-          <CardDescription>Manage your account settings.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+      <div className="grid gap-8">
+        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+            <CardHeader>
+            <CardTitle>Profile</CardTitle>
+            <CardDescription>Manage your account settings.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                <Label htmlFor="first-name">First Name</Label>
+                <Input 
+                    id="first-name" 
+                    value={firstName} 
+                    onChange={(e) => setFirstName(e.target.value)}
+                    disabled={isSaving}
+                />
+                </div>
+                <div className="space-y-2">
+                <Label htmlFor="last-name">Last Name</Label>
+                <Input 
+                    id="last-name" 
+                    value={lastName} 
+                    onChange={(e) => setLastName(e.target.value)}
+                    disabled={isSaving}
+                />
+                </div>
+            </div>
             <div className="space-y-2">
-              <Label htmlFor="first-name">First Name</Label>
-              <Input 
-                id="first-name" 
-                value={firstName} 
-                onChange={(e) => setFirstName(e.target.value)}
-                disabled={isSaving}
-              />
+                <Label htmlFor="email">Email</Label>
+                <Input 
+                    id="email" 
+                    type="email" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={isSaving}
+                />
             </div>
-             <div className="space-y-2">
-              <Label htmlFor="last-name">Last Name</Label>
-              <Input 
-                id="last-name" 
-                value={lastName} 
-                onChange={(e) => setLastName(e.target.value)}
-                disabled={isSaving}
-              />
+            <Button onClick={handleSaveChanges} disabled={isSaving}>
+                {isSaving ? "Saving..." : "Save Changes"}
+                </Button>
+            </CardContent>
+        </Card>
+        <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+            <CardHeader>
+            <CardTitle>Notifications</CardTitle>
+            <CardDescription>Manage your notification preferences.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+            <div className="flex items-center space-x-2">
+                <input type="checkbox" id="email-notifications" defaultChecked />
+                <Label htmlFor="email-notifications">Email Notifications</Label>
             </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input 
-                id="email" 
-                type="email" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={isSaving}
-             />
-          </div>
-          <Button onClick={handleSaveChanges} disabled={isSaving}>
-            {isSaving ? "Saving..." : "Save Changes"}
-            </Button>
-        </CardContent>
-      </Card>
-       <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
-        <CardHeader>
-          <CardTitle>Notifications</CardTitle>
-          <CardDescription>Manage your notification preferences.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-           <div className="flex items-center space-x-2">
-            <input type="checkbox" id="email-notifications" defaultChecked />
-            <Label htmlFor="email-notifications">Email Notifications</Label>
-          </div>
-           <div className="flex items-center space-x-2">
-            <input type="checkbox" id="push-notifications" defaultChecked />
-            <Label htmlFor="push-notifications">Push Notifications</Label>
-          </div>
-          <Button onClick={handleSavePreferences}>Save Preferences</Button>
-        </CardContent>
-      </Card>
+            <div className="flex items-center space-x-2">
+                <input type="checkbox" id="push-notifications" defaultChecked />
+                <Label htmlFor="push-notifications">Push Notifications</Label>
+            </div>
+            <Button onClick={handleSavePreferences}>Save Preferences</Button>
+            </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
