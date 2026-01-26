@@ -74,7 +74,7 @@ export default function GpaUploader() {
   };
 
   return (
-    <Card className="max-w-2xl rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+    <Card className="max-w-2xl rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
       <CardHeader>
         <CardTitle>Upload GPA Data</CardTitle>
         <CardDescription>

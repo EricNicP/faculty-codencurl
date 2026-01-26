@@ -108,7 +108,23 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
   
   const handleViewProof = (activity: Activity) => {
     if (activity.proofUrl) {
-      setViewingProofUrl(activity.proofUrl);
+        try {
+            // The proofUrl is a Base64 data URI. We need to convert it to a Blob URL
+            // to allow the browser to display it without security issues.
+            const fetchRes = fetch(activity.proofUrl);
+            fetchRes.then(res => res.blob()).then(blob => {
+                const url = URL.createObjectURL(blob);
+                setViewingProofUrl(url);
+            });
+        } catch (e) {
+             toast({
+                title: "Cannot Display Proof",
+                description: "The proof file is not in a format that can be viewed in the browser. You can still download it.",
+                variant: "destructive"
+            });
+            // Fallback to direct link which will trigger download
+            setViewingProofUrl(activity.proofUrl);
+        }
     } else {
       toast({
         title: "No Proof Available",
@@ -134,7 +150,7 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
 
   return (
     <>
-      <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+      <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
         <Table>
           <TableHeader>
             <TableRow>
@@ -233,6 +249,9 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
         proofUrl={viewingProofUrl}
         onOpenChange={(isOpen) => {
           if (!isOpen) {
+            if (viewingProofUrl && viewingProofUrl.startsWith('blob:')) {
+                URL.revokeObjectURL(viewingProofUrl);
+            }
             setViewingProofUrl(null);
           }
         }}

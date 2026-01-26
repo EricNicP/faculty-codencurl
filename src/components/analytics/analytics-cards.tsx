@@ -72,7 +72,7 @@ export default function AnalyticsCards() {
         const description = card.descriptionKey ? cardData[card.descriptionKey as keyof typeof cardData] : card.description;
 
         return (
-          <Card key={card.title} className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
+          <Card key={card.title} className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
                 <Icon className={`h-4 w-4 text-muted-foreground ${card.iconClass ?? ''}`} />

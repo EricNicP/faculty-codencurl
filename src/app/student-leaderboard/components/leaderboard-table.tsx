@@ -29,7 +29,7 @@ const getIndexVariant = (index: StudentLeaderboardData['employabilityIndex']) =>
 
 export default function LeaderboardTable({ leaderboardData }: LeaderboardTableProps) {
   return (
-    <Card className="rounded-2xl border shadow-lg h-full">
+    <Card className="rounded-2xl border shadow-lg h-full bg-gradient-to-br from-card to-background transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
         <CardHeader>
             <CardTitle>Full Student Rankings</CardTitle>
             <CardDescription>

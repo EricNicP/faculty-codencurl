@@ -156,12 +156,14 @@ export default function AddEventsPage() {
 
   return (
     <div className="w-full space-y-8">
+      <div className="grid">
         <div>
             <h1 className="text-3xl font-bold tracking-tight">Add New Event</h1>
             <p className="text-muted-foreground">Create events and see which students are likely to be interested.</p>
         </div>
+        </div>
         <div className="grid">
-            <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
+            <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
                 <CardHeader>
                     <CardTitle>Event Details</CardTitle>
                     <CardDescription>
