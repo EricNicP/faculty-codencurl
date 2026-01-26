@@ -10,7 +10,7 @@ import { ACTIVITY_SCORE_MAP } from '@/lib/constants';
 const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabilityIndex'] => {
   if (score >= 50) return 'Industry Ready';
   if (score >= 25) return 'High Potential';
-  if (score > 10) return 'Developing';
+  if (score > 0) return 'Developing';
   return 'N/A';
 };
 
@@ -20,14 +20,15 @@ const calculateActivityScore = (activity: Activity): number => {
   const activityCategory = (activity.category || '').trim().toLowerCase();
 
   if (!activityCategory) {
-    return 0;
+    // If for some reason an activity has no category, let's give it a default of 1 point.
+    return 1;
   }
   
   // Find the matching category key from our score map, ignoring case.
   const matchedKey = Object.keys(ACTIVITY_SCORE_MAP).find(key => key.toLowerCase() === activityCategory);
 
-  // If a matching category is found in our map, return its score. Otherwise, return 0.
-  return matchedKey ? ACTIVITY_SCORE_MAP[matchedKey] : 0;
+  // If a matching category is found in our map, return its score. Otherwise, return a default of 1 point.
+  return matchedKey ? ACTIVITY_SCORE_MAP[matchedKey] : 1;
 };
 
 export function useStudentLeaderboard() {
