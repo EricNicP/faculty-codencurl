@@ -55,7 +55,7 @@ export default function AppSidebar() {
                 asChild
                 isActive={pathname === href || (href !== '/' && pathname.startsWith(href))}
                 tooltip={{ children: label }}
-                className="rounded-lg text-sidebar-foreground hover:bg-sidebar-accent/80 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
+                className="rounded-lg border-2 border-sidebar-border text-sidebar-foreground hover:bg-sidebar-accent/80 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
               >
                 <Link href={href}>
                   <Icon />
