@@ -62,7 +62,7 @@ export function useStudentLeaderboard() {
     );
     
     // This object will hold the calculated scores and category points for each student.
-    const studentScores: { [studentId: string]: { score: number; categoryPoints: { [key: string]: number } } } = {};
+    const studentScores: { [studentId: string]: { score: number; categoryPoints: { [key: string]: { points: number; count: number } } } } = {};
 
     // Initialize every student with a score of 0.
     students.forEach(student => {
@@ -93,15 +93,17 @@ export function useStudentLeaderboard() {
 
             // Track points per category to find the student's top strength and for the tooltip breakdown.
             if (!studentScores[activity.uid].categoryPoints[canonicalCategory]) {
-              studentScores[activity.uid].categoryPoints[canonicalCategory] = 0;
+              studentScores[activity.uid].categoryPoints[canonicalCategory] = { points: 0, count: 0 };
             }
-            studentScores[activity.uid].categoryPoints[canonicalCategory] += activityScore;
+            studentScores[activity.uid].categoryPoints[canonicalCategory].points += activityScore;
+            studentScores[activity.uid].categoryPoints[canonicalCategory].count += 1;
         } else {
             const category = 'Other';
              if (!studentScores[activity.uid].categoryPoints[category]) {
-              studentScores[activity.uid].categoryPoints[category] = 0;
+              studentScores[activity.uid].categoryPoints[category] = { points: 0, count: 0 };
             }
-            studentScores[activity.uid].categoryPoints[category] += activityScore;
+            studentScores[activity.uid].categoryPoints[category].points += activityScore;
+            studentScores[activity.uid].categoryPoints[category].count += 1;
         }
       }
     });
@@ -116,7 +118,7 @@ export function useStudentLeaderboard() {
 
       // Determine the category where the student earned the most points.
       const topCategory = Object.keys(categoryPoints).length > 0
-        ? Object.entries(categoryPoints).reduce((a, b) => b[1] > a[1] ? b : a)[0]
+        ? Object.entries(categoryPoints).reduce((a, b) => b[1].points > a[1].points ? b : a)[0]
         : 'N/A';
 
       return {

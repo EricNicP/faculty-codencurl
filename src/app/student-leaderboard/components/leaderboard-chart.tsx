@@ -54,8 +54,8 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
                 if (payload && payload.length) {
                   const item = payload[0].payload;
                   const categoryPoints = item.categoryPoints || {};
-                  const pointEntries = Object.entries(categoryPoints).sort(
-                    (a, b) => (b[1] as number) - (a[1] as number)
+                  const pointEntries: [string, { points: number; count: number }][] = Object.entries(categoryPoints).sort(
+                    (a, b) => (b[1].points) - (a[1].points)
                   );
 
                   return (
@@ -70,16 +70,16 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
                       </div>
                       {pointEntries.length > 0 ? (
                         <div className="space-y-1">
-                          {pointEntries.map(([category, points]) => (
+                          {pointEntries.map(([category, data]) => (
                             <div
                               key={category}
                               className="flex justify-between text-xs"
                             >
                               <span className="text-muted-foreground">
-                                {category}
+                                {category} {data.count > 1 ? `(${data.count})` : ''}
                               </span>
                               <span className="font-medium text-card-foreground">
-                                {points as number} pts
+                                {data.points} pts
                               </span>
                             </div>
                           ))}
