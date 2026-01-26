@@ -187,7 +187,7 @@ export default function PortfolioViewer() {
 
 
   return (
-    <div className="w-full space-y-6 flex flex-col flex-1">
+    <div className="w-full flex flex-col flex-1 gap-6">
       <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
         <CardContent className="p-6">
           <div className="flex w-full items-center space-x-2">
@@ -225,7 +225,7 @@ export default function PortfolioViewer() {
       )}
 
       {!isLoading && selectedStudent ? (
-        <div className="w-full space-y-6 flex flex-col flex-1">
+        <div className="w-full flex flex-col flex-1 gap-6">
           <Card className="w-full rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-4">
@@ -311,14 +311,14 @@ export default function PortfolioViewer() {
           </Card>
         </div>
       ) : !isLoading && (
-        <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 flex-1">
+        <Card className="w-full rounded-2xl border shadow-lg bg-sky-100 dark:bg-slate-800 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 flex flex-col flex-1">
           <CardHeader>
             <CardTitle>Students</CardTitle>
             <CardDescription>
               Showing {filteredStudents.length} of {students.length} students. Select a student to view their details.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-1 overflow-y-auto">
             <ul className="divide-y divide-border">
               {filteredStudents.length > 0 ? (
                 filteredStudents.map(student => (
