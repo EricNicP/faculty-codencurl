@@ -190,7 +190,7 @@ export default function PortfolioViewer() {
     <div className="space-y-6">
       <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-primary/50">
         <CardContent className="p-6">
-          <div className="flex w-full max-w-lg items-center space-x-2">
+          <div className="flex w-full items-center space-x-2">
             <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
