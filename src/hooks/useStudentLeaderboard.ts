@@ -97,6 +97,7 @@ export function useStudentLeaderboard() {
         score: Math.round(score),
         employabilityIndex: getEmployabilityIndex(score),
         topCategory: topCategory,
+        categoryPoints: categoryPoints,
       };
     }).filter((s): s is Omit<StudentLeaderboardData, 'rank'> => s !== null);
 

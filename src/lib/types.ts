@@ -1,5 +1,6 @@
 
 
+
 export type Activity = {
   id: string;
   student: {
@@ -62,4 +63,5 @@ export type StudentLeaderboardData = {
   score: number;
   employabilityIndex: 'Industry Ready' | 'High Potential' | 'Developing' | 'N/A';
   topCategory: string;
+  categoryPoints?: { [key: string]: number };
 };

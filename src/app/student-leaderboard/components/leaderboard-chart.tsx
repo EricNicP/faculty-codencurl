@@ -53,24 +53,42 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
               content={({ payload }) => {
                 if (payload && payload.length) {
                   const item = payload[0].payload;
+                  const categoryPoints = item.categoryPoints || {};
+                  const pointEntries = Object.entries(categoryPoints).sort(
+                    (a, b) => (b[1] as number) - (a[1] as number)
+                  );
+
                   return (
-                    <div className="rounded-lg border bg-background p-2 shadow-sm">
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="flex flex-col">
-                          <span className="text-[0.70rem] uppercase text-muted-foreground">
-                            Student
-                          </span>
-                          <span className="font-bold text-muted-foreground">
-                            {item.student.name}
-                          </span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[0.70rem] uppercase text-muted-foreground">
-                            Score
-                          </span>
-                          <span className="font-bold">{item.score}</span>
-                        </div>
+                    <div className="min-w-[180px] rounded-lg border bg-card p-2.5 shadow-lg">
+                      <div className="mb-2 flex items-center justify-between border-b pb-2">
+                        <span className="font-semibold text-card-foreground">
+                          {item.student.name}
+                        </span>
+                        <span className="text-lg font-bold text-primary-foreground">
+                          {item.score} pts
+                        </span>
                       </div>
+                      {pointEntries.length > 0 ? (
+                        <div className="space-y-1">
+                          {pointEntries.map(([category, points]) => (
+                            <div
+                              key={category}
+                              className="flex justify-between text-xs"
+                            >
+                              <span className="text-muted-foreground">
+                                {category}
+                              </span>
+                              <span className="font-medium text-card-foreground">
+                                {points as number} pts
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="py-2 text-center text-xs text-muted-foreground">
+                          No scored activities found.
+                        </div>
+                      )}
                     </div>
                   );
                 }
