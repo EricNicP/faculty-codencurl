@@ -69,13 +69,23 @@ export function useStudentLeaderboard() {
         const activityScore = calculateActivityScore(activity);
         studentScores[activity.uid].score += activityScore;
         
-        const category = activity.category || 'Other';
+        const rawCategory = (activity.category || 'Other').trim();
 
-        // Track points per category to find the student's top strength.
-        if (!studentScores[activity.uid].categoryPoints[category]) {
-          studentScores[activity.uid].categoryPoints[category] = 0;
+        // Find the canonical category from the scoring map to ensure consistent grouping.
+        const scoreMapEntries = Object.entries(ACTIVITY_SCORE_MAP);
+        const matchedEntry = scoreMapEntries.find(
+            ([key]) => key.toLowerCase() === rawCategory.toLowerCase()
+        );
+        
+        // Use the official category name from the map if found, otherwise use the raw category name.
+        // This groups points correctly even if there are casing differences in the data.
+        const canonicalCategory = matchedEntry ? matchedEntry[0] : rawCategory;
+
+        // Track points per category to find the student's top strength and for the tooltip breakdown.
+        if (!studentScores[activity.uid].categoryPoints[canonicalCategory]) {
+          studentScores[activity.uid].categoryPoints[canonicalCategory] = 0;
         }
-        studentScores[activity.uid].categoryPoints[category] += activityScore;
+        studentScores[activity.uid].categoryPoints[canonicalCategory] += activityScore;
       }
     });
 
