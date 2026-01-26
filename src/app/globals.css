@@ -1,50 +1,49 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 222.2 47.4% 11.2%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 255 90% 95%; /* Very Light Violet */
-    --primary-foreground: 255 30% 30%; /* Muted Dark Violet */
-    --secondary: 220 15% 96%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 220 15% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 220 15% 96%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 255 30% 40%; /* Dark Violet Border */
-    --input: 255 30% 40%; /* Dark Violet Border */
-    --ring: 255 70% 80%; /* Light Violet Ring */
-    --radius: 0.75rem; /* Sharper corners */
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
 
-    --chart-1: 255 60% 75%;
-    --chart-2: 180 50% 45%;
-    --chart-3: 340 70% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 190 91% 60%;
+    --chart-3: 170 91% 60%;
     --chart-4: 280 50% 50%;
     --chart-5: 210 60% 60%;
 
     /* Custom Header/Footer colors */
-    --header-background: 255 90% 95%;
-    --header-foreground: 255 30% 30%;
+    --header-background: 222 47% 11%;
+    --header-foreground: 210 40% 98%;
 
     /* Custom Sidebar colors */
-    --sidebar-background: 255 90% 95%;
-    --sidebar-foreground: 255 30% 30%;
-    --sidebar-primary: 255 60% 75%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 255 80% 90%;
-    --sidebar-accent-foreground: 255 30% 30%;
-    --sidebar-border: 255 30% 40%; /* Dark Violet Border */
-    --sidebar-ring: 255 70% 80%;
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 217 33% 22%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 25%;
+    --sidebar-ring: 217 91% 60%;
   }
 
   .dark {
