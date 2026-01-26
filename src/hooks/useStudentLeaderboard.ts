@@ -25,6 +25,7 @@ const getEmployabilityIndex = (score: number): StudentLeaderboardData['employabi
 const calculateActivityScore = (activity: Activity): number => {
   const category = (activity.category || "Other").trim().toLowerCase();
 
+  // If there's no category or it's too short, it can't be matched reliably.
   if (category.length < 4) {
     return 1;
   }
