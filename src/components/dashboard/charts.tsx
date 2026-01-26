@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useMemo } from 'react';
@@ -63,7 +62,7 @@ export default function Charts() {
 
   return (
     <div className="grid gap-8">
-      <Card className="rounded-2xl border shadow-lg p-6 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+      <Card className="rounded-2xl border shadow-lg p-6 transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
         <CardHeader className="p-0">
           <CardTitle>Student Participation</CardTitle>
           <CardDescription>Monthly student participation trends</CardDescription>
@@ -89,7 +88,7 @@ export default function Charts() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+      <Card className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
         <CardHeader>
           <CardTitle>Activity Distribution</CardTitle>
           <CardDescription>Distribution of various activity types</CardDescription>

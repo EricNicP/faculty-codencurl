@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo } from 'react';
@@ -82,7 +81,7 @@ export default function DashboardCards() {
         const value = dynamicCardValues[card.valueKey as keyof typeof dynamicCardValues];
 
         return (
-          <Card key={card.title} className="rounded-2xl border p-6 shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+          <Card key={card.title} className="rounded-2xl border p-6 shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
             <Link href={card.link}>
               <div className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <h3 className="text-sm font-medium text-muted-foreground">{card.title}</h3>

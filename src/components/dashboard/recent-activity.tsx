@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo } from 'react';
@@ -47,7 +46,7 @@ export default function RecentActivity() {
   }, [activities]);
 
   return (
-    <Card className="rounded-2xl border shadow-lg h-full transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+    <Card className="rounded-2xl border shadow-lg h-full transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-sky-100 dark:bg-slate-800">
       <CardHeader className="flex flex-row items-center">
         <div className="grid gap-2">
             <CardTitle>Recent Activity</CardTitle>
