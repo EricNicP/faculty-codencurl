@@ -28,7 +28,7 @@ export default function LeaderboardChart({ chartData }: LeaderboardChartProps) {
   const data = chartData.slice(0, 5).reverse();
 
   return (
-    <Card className="rounded-2xl border shadow-lg h-full bg-gradient-to-br from-card to-background transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
+    <Card className="rounded-2xl border shadow-lg bg-gradient-to-br from-card to-background transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
       <CardHeader>
         <CardTitle>Top 5 Performers</CardTitle>
         <CardDescription>A score comparison of the leading students.</CardDescription>

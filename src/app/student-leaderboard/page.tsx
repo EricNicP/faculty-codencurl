@@ -54,7 +54,7 @@ export default function StudentLeaderboardPage() {
                             {hasScores ? (
                                 <LeaderboardChart chartData={topFiveForChart} />
                             ) : (
-                                <Card className="rounded-2xl border shadow-lg h-full flex flex-col items-center justify-center">
+                                <Card className="rounded-2xl border shadow-lg flex flex-col items-center justify-center">
                                     <CardContent className="text-center text-muted-foreground p-6">
                                         <BarChart className="mx-auto h-12 w-12 mb-4 text-gray-400" />
                                         <h3 className="text-lg font-semibold">No Scores Available</h3>
