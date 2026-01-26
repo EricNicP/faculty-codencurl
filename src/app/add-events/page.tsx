@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -75,34 +75,40 @@ export default function AddEventsPage() {
     },
   });
 
-  const findAndSaveInterestedStudents = async (eventKeywords: string[], eventId: string) => {
-    const matched: Student[] = [];
-    const lowerCaseKeywords = eventKeywords.map(k => k.toLowerCase().trim());
+  const keywordsValue = form.watch('keywords');
 
-    if (!students || students.length === 0) {
-        setMatchedStudents([]);
-        return;
+  useEffect(() => {
+    if (!keywordsValue || keywordsValue.trim() === '') {
+      setMatchedStudents([]);
+      return;
     }
 
-    students.forEach(student => {
-      const lowerCaseInterests = (student.interests || []).map(i => i.toLowerCase().trim());
-      const isMatch = lowerCaseKeywords.some(keyword => lowerCaseInterests.includes(keyword));
+    const searchKeywords = keywordsValue.split(',').map(k => k.trim().toLowerCase()).filter(Boolean);
+    
+    if (searchKeywords.length === 0) {
+      setMatchedStudents([]);
+      return;
+    }
 
-      if (isMatch) {
-        matched.push(student);
-      }
+    if (!students || students.length === 0) return;
+
+    const matched = students.filter(student => {
+      const studentInterests = (student.interests || []).map(i => i.toLowerCase().trim());
+      return searchKeywords.some(keyword => studentInterests.includes(keyword));
     });
 
     setMatchedStudents(matched);
+  }, [keywordsValue, students]);
 
-    if (matched.length > 0) {
-      const studentIds = matched.map(s => s.id);
+  const saveInterestedStudents = async (eventId: string) => {
+    if (matchedStudents.length > 0) {
+      const studentIds = matchedStudents.map(s => s.id);
       const eventInterestsRef = ref(rtdb, `event_interests/${eventId}`);
       await set(eventInterestsRef, studentIds);
 
       toast({
         title: "Students Matched",
-        description: `${matched.length} interested students found and saved for this event.`,
+        description: `${matchedStudents.length} interested students were found and saved for this event.`,
       });
     } else {
         toast({
@@ -147,8 +153,9 @@ export default function AddEventsPage() {
         description: "The event has been successfully added.",
       });
 
-      await findAndSaveInterestedStudents(eventKeywords, eventId);
+      await saveInterestedStudents(eventId);
       form.reset();
+      setMatchedStudents([]);
     } catch (error) {
       console.error("Error adding event: ", error);
       toast({
@@ -282,13 +289,7 @@ export default function AddEventsPage() {
                             <FormLabel>Keywords</FormLabel>
                             <FormControl>
                                 <Input 
-                                  placeholder="AI, ML, Data Science (comma-separated)" {...field} 
-                                  onChange={(e) => {
-                                    field.onChange(e);
-                                    if(matchedStudents.length > 0) {
-                                        setMatchedStudents([]);
-                                    }
-                                  }}
+                                  placeholder="AI, ML, Data Science (comma-separated)" {...field}
                                 />
                             </FormControl>
                             <FormMessage />
@@ -357,7 +358,7 @@ export default function AddEventsPage() {
                         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground p-8">
                             <Users className="h-12 w-12 mb-4" />
                             <h3 className="font-semibold">No Matches Found Yet</h3>
-                            <p className="text-sm">Interested students will appear here after you create an event.</p>
+                            <p className="text-sm">Enter keywords to see interested students.</p>
                         </div>
                     )}
                 </CardContent>
