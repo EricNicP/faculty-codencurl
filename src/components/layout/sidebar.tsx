@@ -41,10 +41,10 @@ export default function AppSidebar() {
       className="hidden border-r bg-sidebar text-sidebar-foreground sm:flex"
     >
       <SidebarHeader className="p-4">
-        <Link href="/" className="flex items-center gap-2"
+        <Link href="/" className="inline-flex items-center gap-2 rounded-md bg-lime-400 p-2"
             aria-label="Faculty Hub Home">
-          <University className="size-7 text-sidebar-primary" />
-          <span className="text-lg font-semibold text-sidebar-foreground">Faculty Hub</span>
+          <University className="size-7 text-lime-950" />
+          <span className="text-lg font-semibold text-lime-950">Faculty Hub</span>
         </Link>
       </SidebarHeader>
       <SidebarContent className="p-4">
