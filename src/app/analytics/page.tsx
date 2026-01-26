@@ -134,7 +134,7 @@ export default function AnalyticsPage() {
       </div>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="border-2">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Students Logged</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -144,7 +144,7 @@ export default function AnalyticsPage() {
                 <p className="text-xs text-muted-foreground">Unique students for this activity</p>
             </CardContent>
         </Card>
-        <Card>
+        <Card className="border-2">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Submissions</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -154,7 +154,7 @@ export default function AnalyticsPage() {
                 <p className="text-xs text-muted-foreground">Total submissions for this activity</p>
             </CardContent>
         </Card>
-        <Card>
+        <Card className="border-2">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Approved</CardTitle>
             <CheckCircle className="h-4 w-4 text-blue-500" />
@@ -164,7 +164,7 @@ export default function AnalyticsPage() {
                 <p className="text-xs text-muted-foreground">Verified submissions</p>
             </CardContent>
         </Card>
-        <Card>
+        <Card className="border-2">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending</CardTitle>
             <Clock className="h-4 w-4 text-yellow-500" />
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
         </Card>
       </div>
       
-        <Card className="rounded-2xl border shadow-lg">
+        <Card className="rounded-2xl border-2 shadow-lg">
             <CardHeader>
                 <CardTitle>Student Submissions</CardTitle>
                 <CardDescription>
