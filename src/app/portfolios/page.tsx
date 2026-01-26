@@ -9,7 +9,7 @@ function PortfolioPageContent() {
         <h1 className="text-3xl font-bold tracking-tight">Student Details</h1>
         <p className="text-muted-foreground">Search for students and view their comprehensive portfolios.</p>
       </div>
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1">
         <PortfolioViewer />
       </div>
     </div>
