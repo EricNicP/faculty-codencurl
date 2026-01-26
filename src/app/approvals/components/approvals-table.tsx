@@ -141,7 +141,7 @@ export default function ApprovalsTable({ activities, loading, selectedIds, setSe
 
   return (
     <>
-      <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-gradient-to-br from-card to-background">
+      <div className="rounded-2xl border shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50 bg-green-100 dark:bg-green-950">
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/50">
