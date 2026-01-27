@@ -9,13 +9,9 @@ export default function DashboardPage() {
       
       <DashboardCards />
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1">
-        <div className="lg:col-span-2">
-          <Charts />
-        </div>
-        <div className="lg:col-span-1">
-          <RecentActivity />
-        </div>
+      <div className="grid grid-cols-1 gap-8">
+        <Charts />
+        <RecentActivity />
       </div>
     </div>
   );
